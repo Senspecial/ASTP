@@ -1,0 +1,89 @@
+\section{Implementation Details}
+\label{app:implementation}
+
+\subsection{Candidate Edge Construction}
+
+Given a set of role-specialized agents $\cA$, we enumerate all non-self directed agent-to-agent channels as routing candidates:
+\begin{equation}
+    \Omega_{\mathrm{agent}}=\{a_j\rightarrow a_i\mid a_i,a_j\in\cA,\;i\neq j\}.
+\end{equation}
+Each candidate edge denotes a potential information-access channel. The paper uses the sender-to-receiver convention $a_j\rightarrow a_i$, meaning that receiver $a_i$ may condition on sender $a_j$ when the edge is active. Readout channels to the final decision operation are treated as stable final-access channels and are separated from the stochastic route set optimized by \sata{}.
+
+\subsection{Access-Constrained Propagation Protocol Contract}
+
+The propagation protocol executes the active topology through five access-constrained rules: access, transmission, aggregation, update, and cross-round propagation. In the GraphTransformer implementation, the aggregator receives a graph-level prompt containing the problem, all current agent thoughts, each agent's hard in-neighbor whitelist, and a strict output format. The whitelist for receiver $a_i$ is derived from $\cN_i^{(t)}=\{a_j:(a_j\rightarrow a_i)\in\cE^{(t)}\}$.
+
+The contract is: when producing the aggregated context for $a_i$, the aggregator may use only $a_i$'s own thought and the thoughts of agents in $\cN_i^{(t)}$. It may observe the full active graph for coordination, but the agent-specific output must remain constrained by the corresponding whitelist. Agents with empty in-neighbor sets receive no external information in that round; they may still self-update from the task and their own state. If an aggregator output is missing or malformed, the system falls back to the agent's self-message.
+
+\subsection{Hyperparameters}
+
+\Cref{tab:hyperparams} summarizes the common hyperparameter setting. Arithmetic and math-family datasets share the four math agents; MMLU uses nine domain agents; HumanEval uses programming-oriented agents.
+
+\begin{table}[h]
+\caption{Common hyperparameters for current \samas{} runs.}
+\label{tab:hyperparams}
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+Communication rounds $\T$ & 2 \\
+Training iterations $I$ & 30 \\
+Batch size $B$ & 4 \\
+Embedding dimension $d$ & 64 \\
+Automatic Top-$K$ routing & enabled \\
+Backup routes & 2 \\
+Sparsity $\alpha_1$ & 0.01 \\
+Balance $\alpha_2$ & 0.005 \\
+Pool bonus & 0.5 \\
+Route EMA & 0.95 \\
+Backbone model & DeepSeek-V4-Flash \\
+Aggregation implementation & GraphTransformer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Agent Role Definitions}
+
+\paragraph{Arithmetic and math agents.}
+GSM8K, MultiArith, SVAMP, MATH, and AQUA use four math-oriented agents:
+\begin{itemize}
+    \item \textbf{Inspector}: Verifies solution correctness, checks intermediate steps, identifies errors.
+    \item \textbf{MathSolver}: Solves problems using algebraic and arithmetic reasoning.
+    \item \textbf{MathematicalAnalyst}: Provides alternative solution strategies and cross-validates results.
+    \item \textbf{MathProgrammingExpert}: Translates problems into code-based solutions for numerical verification.
+\end{itemize}
+
+\paragraph{MMLU agents.}
+The 9-agent MMLU system covers: Critic (logical analysis), Doctor (biomedical knowledge), Economist (economics and finance), Historian (historical facts and context), Lawyer (legal reasoning), Mathematician (quantitative reasoning), Programmer (computational thinking), Psychologist (behavioral science), and KnowledgeableExpert (broad general knowledge).
+
+\paragraph{HumanEval agents.}
+The programming-oriented setting uses agents for algorithm design, implementation, testing, debugging, and project-level review, together with a final decision operation that produces the submitted code.
+
+\subsection{Analysis Pipeline}
+
+For each benchmark, the analysis pipeline produces:
+\begin{itemize}
+    \item \texttt{analysis\_summary.json}: agent roles, evaluation counts, accuracy, and figure paths;
+    \item \texttt{training\_history.json}: per-iteration accuracy, loss, and edge-probability snapshots;
+    \item \texttt{pool\_discovery.json}: discovered expert pools from embedding clustering;
+    \item \texttt{cost\_records.json}: token and cost accounting;
+    \item Topology visualization figures: edge heatmaps, centrality plots, topology evolution, correct-vs.-incorrect edge comparisons, \sata{} routing diagnostics, and embedding space projections.
+\end{itemize}
+
+\section{Additional Topology Analysis}
+\label{app:topology}
+
+\subsection{Routing Probability Evolution}
+
+On GSM8K, optimized inter-agent route probabilities evolve from moderate initial values to highly confident routing patterns after 30 iterations. The convergence suggests that the structural policy can identify stable communication circuits for arithmetic reasoning. On MATH, the pattern is similar, with strong route confidence emerging among math-specialized agents.
+
+On MMLU, route probabilities show more variation because the candidate edge space is larger and the question distribution spans more domains. The strongest final edges include Mathematician$\to$Programmer and Economist$\to$Mathematician, suggesting that quantitative and computational expertise often interact in the learned communication structure. The larger candidate edge space and more diverse question distribution produce less decisive topology convergence than in the 4-agent math systems.
+
+\subsection{Correct vs.\ Incorrect Topology Comparison}
+
+The analysis pipeline compares edge activation patterns on correctly and incorrectly answered questions. On GSM8K, the topology differences between correct and incorrect subsets are small because the overall accuracy is high. On MMLU, where more incorrect cases remain, the topology comparison reveals that incorrect questions tend to activate edges with lower average probability, suggesting that routing confidence correlates with answer quality.
+
+\subsection{Protocol-Fidelity Diagnostics}
+
+To diagnose whether topology is executed as a real communication constraint, we inspect active in-neighbor counts and the aggregated contexts produced for each receiver. A faithful execution should ensure that receiver-specific contexts reference only active predecessors. This diagnostic is especially important for distinguishing \samas{} from dense graph-level aggregation, where the aggregator may see all thoughts but is not constrained by per-agent whitelists.

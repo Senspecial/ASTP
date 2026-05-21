@@ -1,0 +1,37 @@
+% math_commands.tex — shared notation for SAMAS paper
+
+% Sets
+\newcommand{\cA}{\mathcal{A}}   % agent set
+\newcommand{\cE}{\mathcal{E}}   % edge set
+\newcommand{\cG}{\mathcal{G}}   % graph
+\newcommand{\cP}{\mathcal{P}}   % pool set
+\newcommand{\cD}{\mathcal{D}}   % dataset
+\newcommand{\cL}{\mathcal{L}}   % loss
+\newcommand{\cR}{\mathcal{R}}   % reward / utility
+\newcommand{\cN}{\mathcal{N}}   % neighborhood
+\newcommand{\cQ}{\mathcal{Q}}   % query set
+
+% Vectors
+\newcommand{\vz}{\mathbf{z}}    % agent embedding
+\newcommand{\vq}{\mathbf{q}}    % query embedding
+\newcommand{\ve}{\mathbf{e}}    % edge embedding
+\newcommand{\vh}{\mathbf{h}}    % hidden / thought vector
+\newcommand{\vb}{\mathbf{b}}    % bias vector
+
+% Operators
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator{\sigmoid}{sigmoid}
+\DeclareMathOperator{\topK}{Top\text{-}K}
+\DeclareMathOperator{\softmax}{softmax}
+\DeclareMathOperator{\MLP}{MLP}
+
+% Scalars and shortcuts
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\T}{T}             % number of rounds
+\newcommand{\K}{K}             % top-K value
+
+% SAMAS-specific
+\newcommand{\samas}{\textsc{Samas}}
+\newcommand{\sata}{\textsc{Sata}}

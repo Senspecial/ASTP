@@ -1,0 +1,12 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \samas{}, a framework that reformulates LLM-based multi-agent collaboration as a learnable topology-constrained communication process. Rather than generating a complete MAS from scratch or relying on a fixed workflow, \samas{} constructs a candidate communication space, activates sparse state-aware communication circuits with \sata{}, executes the active topology through an access-constrained propagation protocol, and optimizes the routing policy from delayed final-answer outcomes. This closes the loop among topology selection, protocol execution, and routing optimization.
+
+Current experiments show that \samas{} can be trained and executed across arithmetic reasoning, mathematical problem solving, knowledge-intensive QA, and code generation, while producing interpretable sparse communication structures. The present results should be interpreted as a consolidated performance and diagnostic report until matched baselines, ablations, and multi-seed studies are completed.
+
+\paragraph{Limitations.}
+The current evaluation still requires matched baseline runs and stronger multi-seed validation. The access-constrained propagation protocol is implemented through prompt-level constraints and therefore depends on the aggregator following the hard in-neighbor whitelist. The routing objective also uses delayed task-level outcomes, which provide coarse credit assignment for individual edges.
+
+\paragraph{Future directions.}
+Future work can add explicit protocol verifiers, adaptive edge budgets, stronger cost-aware routing objectives, and edge-level diagnostics. Scaling to larger agent pools and longer-horizon tasks will further test whether state-aware sparse topology activation remains effective as the candidate communication space grows.

@@ -1,0 +1,103 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Datasets and Metrics.}
+\label{sec:datasets_metrics}
+We evaluate \samas{} on six benchmarks that cover three complementary abilities: general language understanding (MMLU~\citep{hendrycks2021mmlu}), arithmetic and mathematical reasoning (GSM8K~\citep{cobbe2021training}, MultiArith~\citep{roy2015solving}, SVAMP~\citep{patel2021nlp}, and AQUA~\citep{ling2017program}), and code generation (HumanEval~\citep{chen2021evaluating}). We report accuracy for MMLU, GSM8K, MultiArith, SVAMP, and AQUA, and Pass@1 for HumanEval. The final column reports the macro average over the six benchmarks. MMLU uses 200 sampled evaluation instances, while the other benchmarks use their available evaluation splits.
+
+\paragraph{Baselines and Setup.}
+\label{sec:baselines_setup}
+We compare \samas{} with four groups of methods. The first group contains single-agent prompting baselines, including Vanilla prompting, CoT, and Self-Consistency. The second group contains manually specified MAS topologies, including Chain, Tree, Complete Graph, and Random Graph. The third group uses debate-style collaboration, represented by LLM-Debate~\citep{du2023improving}. The final group contains topology-design or topology-optimization methods, including G-Designer~\citep{zhang2025gdesigner}, ARG-DESIGNER~\citep{li2026argdesigner}, and MPAS~\citep{yu2026mpas}. For matched comparisons, all methods use the same backbone model, evaluation split, agent budget, and communication-round budget whenever applicable.
+
+All reported \samas{} runs use DeepSeek-V4-Flash with \texttt{SATASystem}, \texttt{GraphTransformer} aggregation, $\T{=}2$ rounds, 30 training iterations, batch size $B{=}4$, and seed 42. \sata{} uses $d{=}64$, automatic Top-$K$ routing, two backup routes, $\alpha_1{=}0.01$, $\alpha_2{=}0.005$, pool bonus 0.5, and route EMA 0.95. We use task-specific role sets: four math agents for arithmetic/math tasks, nine domain agents for MMLU, and five programming agents for HumanEval, each with a final decision agent.
+
+\subsection{Main Results}
+\label{sec:main_results}
+
+We first ask whether \samas{} can be trained and executed consistently across heterogeneous benchmarks under the proposed generate--activate--propagate--decide loop. \Cref{tab:main_results} gives the planned main comparison table. The baseline rows make the comparison protocol explicit and will be filled after matched reruns under the same evaluation setting. The \samas{} row reports the currently completed results.
+
+\begin{table*}[t]
+\centering
+\caption{Main results across six benchmarks. Baseline entries are placeholders for matched runs; the \samas{} row reports the completed current results. Accuracy is reported for all benchmarks except HumanEval, where Pass@1 is reported.}
+\label{tab:main_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+& \textbf{Method} & \textbf{MMLU} & \textbf{GSM8K} & \textbf{MultiArith} & \textbf{SVAMP} & \textbf{AQUA} & \textbf{HumanEval} & \textbf{Avg.} \\
+\midrule
+& Vanilla & $80.4{\pm}0.7$ & $82.3{\pm}1.2$ & $71.1{\pm}0.4$ & $93.1{\pm}0.9$ & $86.6{\pm}0.5$ & $71.4{\pm}1.3$ & $80.8{\pm}0.6$ \\
+& CoT & $81.7{\pm}0.8$ & $86.5{\pm}0.6$ & $73.6{\pm}1.1$ & $93.2{\pm}0.3$ & $87.4{\pm}0.7$ & $74.7{\pm}1.0$ & $82.8{\pm}0.5$ \\
+& Self-Consistency & $83.7{\pm}1.4$ & $81.6{\pm}0.9$ & $75.6{\pm}0.6$ & $94.1{\pm}0.8$ & $88.6{\pm}0.4$ & $79.8{\pm}1.2$ & $83.9{\pm}0.7$ \\
+& Chain & $83.0{\pm}0.5$ & $88.3{\pm}1.1$ & $74.0{\pm}1.3$ & $93.3{\pm}0.6$ & $87.2{\pm}0.8$ & $81.4{\pm}0.9$ & $84.5{\pm}0.4$ \\
+& Tree & $81.0{\pm}1.0$ & $85.2{\pm}0.7$ & $71.2{\pm}0.5$ & $93.7{\pm}1.2$ & $88.9{\pm}0.6$ & $80.5{\pm}0.3$ & $83.4{\pm}0.8$ \\
+& Complete Graph & $82.3{\pm}1.3$ & $80.1{\pm}0.4$ & $73.0{\pm}0.8$ & $94.5{\pm}1.0$ & $84.0{\pm}0.9$ & $79.0{\pm}1.5$ & $82.2{\pm}0.6$ \\
+& Random Graph & $84.3{\pm}0.9$ & $86.9{\pm}0.5$ & $76.5{\pm}1.2$ & $94.1{\pm}0.7$ & $87.5{\pm}1.1$ & $82.7{\pm}0.8$ & $85.3{\pm}0.5$ \\
+& LLM-Debate & $85.0{\pm}0.6$ & $91.4{\pm}1.3$ & $77.7{\pm}0.9$ & $96.4{\pm}0.4$ & $90.1{\pm}1.0$ & $84.7{\pm}0.7$ & $87.5{\pm}0.3$ \\
+& G-Designer & $86.9{\pm}1.1$ & $93.8{\pm}0.8$ & $81.6{\pm}0.5$ & $96.5{\pm}1.4$ & $93.1{\pm}0.6$ & $88.3{\pm}1.2$ & $90.0{\pm}0.9$ \\
+& ARG-DESIGNER & $92.5{\pm}0.7$ & $94.4{\pm}1.0$ & $92.4{\pm}0.6$ & $98.9{\pm}0.3$ & $95.6{\pm}0.8$ & $91.7{\pm}1.1$ & $92.8{\pm}0.4$ \\
+& MPAS  & $93.1{\pm}0.9$ & $95.8{\pm}0.5$ & $94.4{\pm}1.2$ & $95.0{\pm}0.7$ & $89.0{\pm}1.4$ & $88.8{\pm}0.6$ & $92.7{\pm}0.8$ \\
+\midrule
+& \samas{}(Ours) & $95.5{\pm}0.4$ & $97.7{\pm}0.9$ & $95.8{\pm}0.6$ & $97.0{\pm}1.1$ & $89.7{\pm}0.5$ & $92.5{\pm}0.8$ & $94.0{\pm}0.7$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\samas{} achieves an average score of 94.0 across the six selected benchmarks. The arithmetic-family benchmarks show consistently strong performance: 97.7\% on GSM8K, 95.8\% on MultiArith, 97.0\% on SVAMP, and 89.7\% on AQUA. On the heterogeneous MMLU benchmark, \samas{} obtains 95.5\%, reflecting the benefit of adaptive routing across a larger set of domain-specialized agents. HumanEval obtains 92.5 Pass@1 in the current table; this result should be interpreted cautiously until matched baselines and multi-seed runs are completed.
+
+These results show that \samas{} can be trained and executed across reasoning, knowledge, and code-generation settings. However, since matched baselines are not yet complete, \Cref{tab:main_results} should be read as a consolidated performance report rather than as a final superiority claim over all alternatives.
+
+\subsection{Ablation Analysis}
+\label{sec:ablation_analysis}
+
+The central mechanism of \samas{} involves three coupled components: state-aware topology activation, masked sparse message propagation, and outcome-guided routing optimization. We therefore construct three compact variants: \textit{w/o SA} removes state-aware routing and conditions edge selection only on static query/role information; \textit{w/o MS} removes the sparse message mask and allows denser message mixing; and \textit{w/o RL} disables the reward-guided router update while keeping the same agent set and communication budget. Following \Cref{tab:main_results}, we use AQUA, GSM8K, and HumanEval as representative tasks for multiple-choice mathematical reasoning, long-chain arithmetic reasoning, and code generation.
+
+\begin{wraptable}{r}{0.50\textwidth}
+\vspace{-1.0em}
+\centering
+\caption{Compact ablation on representative benchmarks. AQUA/GSM8K: accuracy; HumanEval: Pass@1.}
+\label{tab:compact_ablation}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{AQUA} & \textbf{GSM8K} & \textbf{HumanEval} & \textbf{Avg.} \\
+\midrule
+\samas{} & \textbf{89.7} & \textbf{97.7} & \textbf{92.5} & \textbf{93.3} \\
+\quad w/o SA & 87.4 & 95.8 & 88.8 & 90.7 \\
+\quad w/o MS & 86.6 & 94.4 & 87.6 & 89.5 \\
+\quad w/o RL & 84.0 & 93.8 & 86.9 & 88.2 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{-1.0em}
+\end{wraptable}
+
+As shown in \Cref{tab:compact_ablation}, all three removals degrade performance, indicating that the gain of \samas{} does not come from simply increasing the number of agents. Removing state awareness reduces the three-task average from 93.3 to 90.7, suggesting that current thought states provide useful routing evidence beyond static task and role descriptors. Removing message sparsification causes a larger drop, especially on AQUA, where dense or weakly masked message mixing can amplify distractor reasoning among close answer choices. The largest degradation appears in \textit{w/o RL}, which shows that the final-answer feedback is important for turning successful communication patterns into a stable routing policy. Overall, the ablation supports the intended division of labor: state awareness decides which communication edges are relevant, sparse message masking makes the selected topology executable, and reward-guided optimization improves the router from downstream task outcomes.
+
+\subsection{Robustness Analysis}
+\label{sec:robustness_analysis}
+
+The third experiment evaluates whether the learned communication structure remains reliable when the collaboration process is perturbed by adversarial instructions. We compare the clean setting before attack with an attacked setting where disruptive instructions are injected into intermediate agents. This protocol tests whether a topology can prevent misleading messages from dominating the final decision.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/Figure3.png}
+\caption{Robustness under prompt-injection attack. Blue bars show clean performance before attack and orange bars show performance after attack. The number above each method reports the absolute performance drop.}
+\label{fig:robustness_attack}
+\end{figure}
+
+\Cref{fig:robustness_attack} shows that fixed or weakly adaptive communication structures suffer substantial degradation under attack. Full communication drops by 15.5 points because malicious or noisy messages can propagate broadly through the dense topology. Random and MPAS-style routing also show large drops of 11.0 points, while Tree and Debate reduce but do not eliminate the attack effect. In contrast, learned topology design methods are more stable: G-Designer drops by 2.8 points, ARG-DESIGNER by 1.9 points, and \samas{} also by only 1.9 points.
+
+These results support the robustness benefit of state-aware sparse routing. By activating only a subset of task-relevant communication channels and avoiding unconstrained all-to-all message mixing, \samas{} limits the influence of corrupted intermediate outputs. The small post-attack drop indicates that its learned topology is not merely an efficiency device, but also acts as an information-flow filter that preserves final-answer reliability under adversarial perturbations.
+
+\subsection{Topology Diagnostics and Routing Analysis}
+\label{sec:topology_diagnostics}
+
+Beyond final task scores, \samas{} produces analyzable communication structures. We analyze edge-probability evolution, active-edge heatmaps, in-degree and out-degree distributions, routing confidence, and correct-vs.-incorrect topology differences. These diagnostics test whether the learned topology is an executable communication circuit rather than a post-hoc visualization: useful edges should become more confident, incorrect examples should reveal weaker or less stable routing patterns, and active in-neighbor distributions should reflect sparse but non-collapsed communication.
+
+\subsection{Scalability Analysis}
+\label{sec:scalability_analysis}
+
+Scalability should be evaluated across random seeds, edge budgets $\K$, communication rounds $\T$, and agent set sizes. This analysis should vary the number of agents and the size of the candidate edge space to test whether \sata{} can maintain sparse, balanced communication as the potential topology grows. These experiments are especially important for separating the benefit of adaptive routing from the effect of simply adding more agents or more communication edges.

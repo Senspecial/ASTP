@@ -1,0 +1,252 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{du2023improving,liang2023encouraging,wu2023autogen,hong2023metagpt,li2023camel}
+\citation{chen2024optimizing}
+\citation{zhuge2024gptswarm}
+\citation{wu2026card}
+\citation{li2026argdesigner}
+\citation{zhang2025gdesigner}
+\citation{zhou2025mass}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\newlabel{sec:intro@cref}{{[section][1][]1}{[1][1][]1}}
+\citation{shen2025eiblearner,yu2026mpas,leong2025amas}
+\citation{chen2024optimizing}
+\citation{liu2023dynamic}
+\citation{chen2023agentverse}
+\citation{leong2025amas}
+\citation{zhuge2024gptswarm}
+\citation{zhang2025gdesigner}
+\citation{wu2026card}
+\citation{li2026argdesigner}
+\citation{zhou2025mass}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Predefined propagation versus state-aware topology activation in LLM-based multi-agent collaboration. Existing workflows reuse fixed communication links and predefined propagation orders, while \textsc  {Samas}{} activates dynamic links from current agent states and routes intermediate thoughts along the active topology.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:intro_comparison}{{1}{2}{Predefined propagation versus state-aware topology activation in LLM-based multi-agent collaboration. Existing workflows reuse fixed communication links and predefined propagation orders, while \samas {} activates dynamic links from current agent states and routes intermediate thoughts along the active topology}{figure.1}{}}
+\newlabel{fig:intro_comparison@cref}{{[figure][1][]1}{[1][2][]2}}
+\citation{gilmer2017neural}
+\citation{velickovic2018graph}
+\citation{ying2021transformers}
+\citation{yu2026mpas}
+\citation{shen2025eiblearner}
+\citation{du2023improving}
+\citation{liang2023encouraging}
+\citation{wu2023autogen}
+\citation{hong2023metagpt}
+\citation{li2023camel}
+\citation{chan2023chateval}
+\citation{chen2023reconcile}
+\citation{shazeer2017outrageously,fedus2022switch,lepikhin2021gshard}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{3}{Related Work}{section.2}{}}
+\newlabel{sec:related@cref}{{[section][2][]2}{[1][2][]3}}
+\@writefile{toc}{\contentsline {paragraph}{Multi-agent topology design.}{3}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Multi-agent communication protocols.}{3}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Collaborative LLM agents.}{3}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Problem Formulation}{3}{section.3}\protected@file@percent }
+\newlabel{sec:problem}{{3}{3}{Problem Formulation}{section.3}{}}
+\newlabel{sec:problem@cref}{{[section][3][]3}{[1][3][]3}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Candidate Communication Space}{4}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:mas_communication_topology}{{3.1}{4}{Candidate Communication Space}{subsection.3.1}{}}
+\newlabel{sec:mas_communication_topology@cref}{{[subsection][1][3]3.1}{[1][4][]4}}
+\newlabel{eq:candidate_agent_edges}{{1}{4}{Candidate Communication Space}{equation.3.1}{}}
+\newlabel{eq:candidate_agent_edges@cref}{{[equation][1][]1}{[1][4][]4}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Communication Protocol}{4}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:mas_collaboration_protocol}{{3.2}{4}{Communication Protocol}{subsection.3.2}{}}
+\newlabel{sec:mas_collaboration_protocol@cref}{{[subsection][2][3]3.2}{[1][4][]4}}
+\newlabel{eq:problem_active_neighbors}{{2}{4}{Communication Protocol}{equation.3.2}{}}
+\newlabel{eq:problem_active_neighbors@cref}{{[equation][2][]2}{[1][4][]4}}
+\newlabel{eq:protocol_mapping}{{3}{4}{Communication Protocol}{equation.3.3}{}}
+\newlabel{eq:protocol_mapping@cref}{{[equation][3][]3}{[1][4][]4}}
+\newlabel{eq:problem_edge_message}{{4}{4}{Communication Protocol}{equation.3.4}{}}
+\newlabel{eq:problem_edge_message@cref}{{[equation][4][]4}{[1][4][]4}}
+\newlabel{eq:problem_message_set}{{5}{4}{Communication Protocol}{equation.3.5}{}}
+\newlabel{eq:problem_message_set@cref}{{[equation][5][]5}{[1][4][]4}}
+\newlabel{eq:problem_message_aggregation}{{6}{4}{Communication Protocol}{equation.3.6}{}}
+\newlabel{eq:problem_message_aggregation@cref}{{[equation][6][]6}{[1][4][]4}}
+\newlabel{eq:topology_constrained_update}{{7}{4}{Communication Protocol}{equation.3.7}{}}
+\newlabel{eq:topology_constrained_update@cref}{{[equation][7][]7}{[1][4][]4}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Outcome-Guided Routing Optimization Problem}{4}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:mas_structure_optimization}{{3.3}{4}{Outcome-Guided Routing Optimization Problem}{subsection.3.3}{}}
+\newlabel{sec:mas_structure_optimization@cref}{{[subsection][3][3]3.3}{[1][4][]4}}
+\newlabel{eq:active_edge_set_problem}{{8}{4}{Outcome-Guided Routing Optimization Problem}{equation.3.8}{}}
+\newlabel{eq:active_edge_set_problem@cref}{{[equation][8][]8}{[1][4][]4}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Overview of \textsc  {Samas}{}. Given a query and an agentic expert pool, \textsc  {Samas}{} activates sparse communication channels from a fixed candidate space according to current agent states, propagates intermediate thoughts along the active topology, and optimizes the routing policy with task outcomes and structural regularization.}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:method_overview}{{2}{5}{Overview of \samas {}. Given a query and an agentic expert pool, \samas {} activates sparse communication channels from a fixed candidate space according to current agent states, propagates intermediate thoughts along the active topology, and optimizes the routing policy with task outcomes and structural regularization}{figure.2}{}}
+\newlabel{fig:method_overview@cref}{{[figure][2][]2}{[1][5][]5}}
+\newlabel{eq:objective}{{9}{5}{Outcome-Guided Routing Optimization Problem}{equation.3.9}{}}
+\newlabel{eq:objective@cref}{{[equation][9][]9}{[1][5][]5}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Method}{5}{section.4}\protected@file@percent }
+\newlabel{sec:method}{{4}{5}{Method}{section.4}{}}
+\newlabel{sec:method@cref}{{[section][4][]4}{[1][5][]5}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}State-Aware Topology Activation}{5}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:state_aware_topology_activation}{{4.1}{5}{State-Aware Topology Activation}{subsection.4.1}{}}
+\newlabel{sec:state_aware_topology_activation@cref}{{[subsection][1][4]4.1}{[1][5][]5}}
+\newlabel{sec:sata}{{4.1}{5}{State-Aware Topology Activation}{subsection.4.1}{}}
+\newlabel{sec:sata@cref}{{[subsection][1][4]4.1}{[1][5][]5}}
+\newlabel{eq:edge_score}{{10}{6}{State-Aware Topology Activation}{equation.4.10}{}}
+\newlabel{eq:edge_score@cref}{{[equation][10][]10}{[1][6][]6}}
+\newlabel{eq:edge_probability}{{11}{6}{State-Aware Topology Activation}{equation.4.11}{}}
+\newlabel{eq:edge_probability@cref}{{[equation][11][]11}{[1][6][]6}}
+\newlabel{eq:topk}{{12}{6}{State-Aware Topology Activation}{equation.4.12}{}}
+\newlabel{eq:topk@cref}{{[equation][12][]12}{[1][6][]6}}
+\newlabel{eq:active_graph}{{13}{6}{State-Aware Topology Activation}{equation.4.13}{}}
+\newlabel{eq:active_graph@cref}{{[equation][13][]13}{[1][6][]6}}
+\newlabel{eq:balance}{{14}{6}{State-Aware Topology Activation}{equation.4.14}{}}
+\newlabel{eq:balance@cref}{{[equation][14][]14}{[1][6][]6}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Topology-Aligned Communication Protocol}{6}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:access_constrained_propagation}{{4.2}{6}{Topology-Aligned Communication Protocol}{subsection.4.2}{}}
+\newlabel{sec:access_constrained_propagation@cref}{{[subsection][2][4]4.2}{[1][6][]6}}
+\newlabel{sec:aggregation}{{4.2}{6}{Topology-Aligned Communication Protocol}{subsection.4.2}{}}
+\newlabel{sec:aggregation@cref}{{[subsection][2][4]4.2}{[1][6][]6}}
+\@writefile{toc}{\contentsline {paragraph}{Active in-neighbor set.}{6}{section*.4}\protected@file@percent }
+\newlabel{eq:active_neighbors}{{15}{6}{Active in-neighbor set}{equation.4.15}{}}
+\newlabel{eq:active_neighbors@cref}{{[equation][15][]15}{[1][6][]6}}
+\newlabel{eq:admissible_information}{{16}{6}{Active in-neighbor set}{equation.4.16}{}}
+\newlabel{eq:admissible_information@cref}{{[equation][16][]16}{[1][6][]6}}
+\@writefile{toc}{\contentsline {paragraph}{Message generation.}{6}{section*.5}\protected@file@percent }
+\newlabel{eq:edge_message}{{17}{6}{Message generation}{equation.4.17}{}}
+\newlabel{eq:edge_message@cref}{{[equation][17][]17}{[1][6][]6}}
+\@writefile{toc}{\contentsline {paragraph}{Message aggregation.}{7}{section*.6}\protected@file@percent }
+\newlabel{eq:incoming_messages}{{18}{7}{Message aggregation}{equation.4.18}{}}
+\newlabel{eq:incoming_messages@cref}{{[equation][18][]18}{[1][6][]7}}
+\newlabel{eq:access_constrained_aggregation}{{19}{7}{Message aggregation}{equation.4.19}{}}
+\newlabel{eq:access_constrained_aggregation@cref}{{[equation][19][]19}{[1][6][]7}}
+\@writefile{toc}{\contentsline {paragraph}{State update.}{7}{section*.7}\protected@file@percent }
+\newlabel{eq:access_constrained_update}{{20}{7}{State update}{equation.4.20}{}}
+\newlabel{eq:access_constrained_update@cref}{{[equation][20][]20}{[1][7][]7}}
+\@writefile{toc}{\contentsline {paragraph}{Propagation.}{7}{section*.8}\protected@file@percent }
+\newlabel{eq:next_state_collection}{{21}{7}{Propagation}{equation.4.21}{}}
+\newlabel{eq:next_state_collection@cref}{{[equation][21][]21}{[1][7][]7}}
+\newlabel{eq:next_round_routing}{{22}{7}{Propagation}{equation.4.22}{}}
+\newlabel{eq:next_round_routing@cref}{{[equation][22][]22}{[1][7][]7}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Outcome-Guided Routing Optimization}{7}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:outcome_guided_routing_optimization}{{4.3}{7}{Outcome-Guided Routing Optimization}{subsection.4.3}{}}
+\newlabel{sec:outcome_guided_routing_optimization@cref}{{[subsection][3][4]4.3}{[1][7][]7}}
+\newlabel{sec:training}{{4.3}{7}{Outcome-Guided Routing Optimization}{subsection.4.3}{}}
+\newlabel{sec:training@cref}{{[subsection][3][4]4.3}{[1][7][]7}}
+\newlabel{eq:reward}{{23}{7}{Outcome-Guided Routing Optimization}{equation.4.23}{}}
+\newlabel{eq:reward@cref}{{[equation][23][]23}{[1][7][]7}}
+\newlabel{eq:route_logprob}{{24}{7}{Outcome-Guided Routing Optimization}{equation.4.24}{}}
+\newlabel{eq:route_logprob@cref}{{[equation][24][]24}{[1][7][]7}}
+\newlabel{eq:reinforce}{{25}{7}{Outcome-Guided Routing Optimization}{equation.4.25}{}}
+\newlabel{eq:reinforce@cref}{{[equation][25][]25}{[1][7][]7}}
+\citation{hendrycks2021mmlu}
+\citation{cobbe2021training}
+\citation{roy2015solving}
+\citation{patel2021nlp}
+\citation{ling2017program}
+\citation{chen2021evaluating}
+\citation{du2023improving}
+\citation{zhang2025gdesigner}
+\citation{li2026argdesigner}
+\citation{yu2026mpas}
+\newlabel{eq:regularizers}{{26}{8}{Outcome-Guided Routing Optimization}{equation.4.26}{}}
+\newlabel{eq:regularizers@cref}{{[equation][26][]26}{[1][7][]8}}
+\newlabel{eq:weighted_indegree}{{27}{8}{Outcome-Guided Routing Optimization}{equation.4.27}{}}
+\newlabel{eq:weighted_indegree@cref}{{[equation][27][]27}{[1][7][]8}}
+\newlabel{eq:full_loss}{{28}{8}{Outcome-Guided Routing Optimization}{equation.4.28}{}}
+\newlabel{eq:full_loss@cref}{{[equation][28][]28}{[1][8][]8}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experiments}{8}{section.5}\protected@file@percent }
+\newlabel{sec:experiments}{{5}{8}{Experiments}{section.5}{}}
+\newlabel{sec:experiments@cref}{{[section][5][]5}{[1][8][]8}}
+\newlabel{sec:datasets_metrics}{{5}{8}{Datasets and Metrics}{section*.9}{}}
+\newlabel{sec:datasets_metrics@cref}{{[section][5][]5}{[1][8][]8}}
+\@writefile{toc}{\contentsline {paragraph}{Datasets and Metrics.}{8}{section*.9}\protected@file@percent }
+\newlabel{sec:baselines_setup}{{5}{8}{Baselines and Setup}{section*.10}{}}
+\newlabel{sec:baselines_setup@cref}{{[section][5][]5}{[1][8][]8}}
+\@writefile{toc}{\contentsline {paragraph}{Baselines and Setup.}{8}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Main Results}{8}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:main_results}{{5.1}{8}{Main Results}{subsection.5.1}{}}
+\newlabel{sec:main_results@cref}{{[subsection][1][5]5.1}{[1][8][]8}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Main results across six benchmarks. Baseline entries are placeholders for matched runs; the \textsc  {Samas}{} row reports the completed current results. Accuracy is reported for all benchmarks except HumanEval, where Pass@1 is reported.}}{9}{table.1}\protected@file@percent }
+\newlabel{tab:main_results}{{1}{9}{Main results across six benchmarks. Baseline entries are placeholders for matched runs; the \samas {} row reports the completed current results. Accuracy is reported for all benchmarks except HumanEval, where Pass@1 is reported}{table.1}{}}
+\newlabel{tab:main_results@cref}{{[table][1][]1}{[1][8][]9}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Ablation Analysis}{9}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:ablation_analysis}{{5.2}{9}{Ablation Analysis}{subsection.5.2}{}}
+\newlabel{sec:ablation_analysis@cref}{{[subsection][2][5]5.2}{[1][8][]9}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Compact ablation on representative benchmarks. AQUA/GSM8K: accuracy; HumanEval: Pass@1.}}{9}{table.2}\protected@file@percent }
+\newlabel{tab:compact_ablation}{{2}{9}{Compact ablation on representative benchmarks. AQUA/GSM8K: accuracy; HumanEval: Pass@1}{table.2}{}}
+\newlabel{tab:compact_ablation@cref}{{[table][2][]2}{[1][9][]9}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Robustness Analysis}{9}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:robustness_analysis}{{5.3}{9}{Robustness Analysis}{subsection.5.3}{}}
+\newlabel{sec:robustness_analysis@cref}{{[subsection][3][5]5.3}{[1][9][]9}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Robustness under prompt-injection attack. Blue bars show clean performance before attack and orange bars show performance after attack. The number above each method reports the absolute performance drop.}}{10}{figure.3}\protected@file@percent }
+\newlabel{fig:robustness_attack}{{3}{10}{Robustness under prompt-injection attack. Blue bars show clean performance before attack and orange bars show performance after attack. The number above each method reports the absolute performance drop}{figure.3}{}}
+\newlabel{fig:robustness_attack@cref}{{[figure][3][]3}{[1][9][]10}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Topology Diagnostics and Routing Analysis}{10}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:topology_diagnostics}{{5.4}{10}{Topology Diagnostics and Routing Analysis}{subsection.5.4}{}}
+\newlabel{sec:topology_diagnostics@cref}{{[subsection][4][5]5.4}{[1][10][]10}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Scalability Analysis}{10}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:scalability_analysis}{{5.5}{10}{Scalability Analysis}{subsection.5.5}{}}
+\newlabel{sec:scalability_analysis@cref}{{[subsection][5][5]5.5}{[1][10][]10}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{10}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{10}{Conclusion}{section.6}{}}
+\newlabel{sec:conclusion@cref}{{[section][6][]6}{[1][10][]10}}
+\bibstyle{plainnat}
+\bibdata{references}
+\bibcite{chan2023chateval}{{1}{2024}{{Chan et~al.}}{{}}}
+\bibcite{chen2023reconcile}{{2}{2024}{{Chen et~al.}}{{Chen, Saha, and Bansal}}}
+\bibcite{chen2021evaluating}{{3}{2021}{{Chen et~al.}}{{}}}
+\bibcite{chen2023agentverse}{{4}{2023}{{Chen et~al.}}{{}}}
+\bibcite{cobbe2021training}{{5}{2021}{{Cobbe et~al.}}{{}}}
+\bibcite{du2023improving}{{6}{2024}{{Du et~al.}}{{Du, Li, Torralba, Tenenbaum, and Mordatch}}}
+\bibcite{fedus2022switch}{{7}{2022}{{Fedus et~al.}}{{Fedus, Zoph, and Shazeer}}}
+\bibcite{gilmer2017neural}{{8}{2017}{{Gilmer et~al.}}{{Gilmer, Schoenholz, Riley, Vinyals, and Dahl}}}
+\bibcite{hendrycks2021mmlu}{{9}{2021}{{Hendrycks et~al.}}{{Hendrycks, Burns, Basart, Zou, Mazeika, Song, and Steinhardt}}}
+\bibcite{hong2023metagpt}{{10}{2023}{{Hong et~al.}}{{}}}
+\bibcite{leong2025amas}{{11}{2025}{{Leong et~al.}}{{}}}
+\bibcite{lepikhin2021gshard}{{12}{2020}{{Lepikhin et~al.}}{{Lepikhin, Lee, Xu, Chen, Firat, Huang, Krikun, Shazeer, and Chen}}}
+\@writefile{toc}{\contentsline {paragraph}{Limitations.}{11}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Future directions.}{11}{section*.12}\protected@file@percent }
+\bibcite{li2023camel}{{13}{2023}{{Li et~al.}}{{Li, Hammoud, Itani, Khizbullin, and Ghanem}}}
+\bibcite{li2026argdesigner}{{14}{2026}{{Li et~al.}}{{Li, Liu, Wen, Zhang, and Pan}}}
+\bibcite{chen2024optimizing}{{15}{2024}{{Li et~al.}}{{Li, Du, Zhang, Hou, Grabowski, Li, and Ie}}}
+\bibcite{liang2023encouraging}{{16}{2023}{{Liang et~al.}}{{Liang, He, Jiao, Wang, Wang, Wang, Yang, Shi, and Tu}}}
+\bibcite{ling2017program}{{17}{2017}{{Ling et~al.}}{{Ling, Yogatama, Dyer, and Blunsom}}}
+\bibcite{liu2023dynamic}{{18}{2024}{{Liu et~al.}}{{Liu, Zhang, Li, Liu, and Yang}}}
+\bibcite{patel2021nlp}{{19}{2021}{{Patel et~al.}}{{Patel, Bhattamishra, and Goyal}}}
+\bibcite{roy2015solving}{{20}{2015}{{Roy and Roth}}{{}}}
+\bibcite{shazeer2017outrageously}{{21}{2017}{{Shazeer et~al.}}{{Shazeer, Mirhoseini, Maziarz, Davis, Le, Hinton, and Dean}}}
+\bibcite{shen2025eiblearner}{{22}{2025}{{Shen et~al.}}{{}}}
+\bibcite{yu2026mpas}{{23}{2026}{{Shen et~al.}}{{}}}
+\bibcite{velickovic2018graph}{{24}{2018}{{Veli{\v {c}}kovi{\'{c}} et~al.}}{{Veli{\v {c}}kovi{\'{c}}, Cucurull, Casanova, Romero, Li{\`o}, and Bengio}}}
+\bibcite{wu2023autogen}{{25}{2023}{{Wu et~al.}}{{Wu, Bansal, Zhang, Wu, Li, Zhu, Jiang, Zhang, Zhang, Liu, Awadallah, White, Burger, and Wang}}}
+\bibcite{wu2026card}{{26}{2026}{{Wu et~al.}}{{}}}
+\bibcite{ying2021transformers}{{27}{2021}{{Ying et~al.}}{{Ying, Cai, Luo, Zheng, Ke, He, Shen, and Liu}}}
+\bibcite{zhang2025gdesigner}{{28}{2025}{{Zhang et~al.}}{{Zhang, Yue, Sun, Wan, Yu, Fang, Wang, Chen, and Cheng}}}
+\bibcite{zhou2025mass}{{29}{2025}{{Zhou et~al.}}{{}}}
+\bibcite{zhuge2024gptswarm}{{30}{2024}{{Zhuge et~al.}}{{Zhuge, Wang, Kirsch, Faccio, Khizbullin, and Schmidhuber}}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Implementation Details}{14}{appendix.A}\protected@file@percent }
+\newlabel{app:implementation}{{A}{14}{Implementation Details}{appendix.A}{}}
+\newlabel{app:implementation@cref}{{[appendix][1][2147483647]A}{[1][14][]14}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Candidate Edge Construction}{14}{subsection.A.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Access-Constrained Propagation Protocol Contract}{14}{subsection.A.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Hyperparameters}{14}{subsection.A.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Common hyperparameters for current \textsc  {Samas}{} runs.}}{14}{table.3}\protected@file@percent }
+\newlabel{tab:hyperparams}{{3}{14}{Common hyperparameters for current \samas {} runs}{table.3}{}}
+\newlabel{tab:hyperparams@cref}{{[table][3][2147483647]3}{[1][14][]14}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}Agent Role Definitions}{14}{subsection.A.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Arithmetic and math agents.}{14}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{MMLU agents.}{15}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{HumanEval agents.}{15}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.5}Analysis Pipeline}{15}{subsection.A.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Additional Topology Analysis}{15}{appendix.B}\protected@file@percent }
+\newlabel{app:topology}{{B}{15}{Additional Topology Analysis}{appendix.B}{}}
+\newlabel{app:topology@cref}{{[appendix][2][2147483647]B}{[1][15][]15}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}Routing Probability Evolution}{15}{subsection.B.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.2}Correct vs.\ Incorrect Topology Comparison}{15}{subsection.B.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.3}Protocol-Fidelity Diagnostics}{15}{subsection.B.3}\protected@file@percent }
+\gdef \@abspage@last{15}

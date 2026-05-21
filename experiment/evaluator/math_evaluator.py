@@ -1,0 +1,337 @@
+import os
+import asyncio
+import pandas as pd
+from typing import Iterable, Optional, Iterator, Union, Literal, List, Dict, Any
+from tqdm import tqdm
+import torch
+import time
+import numpy as np
+import json
+import math
+import shortuuid
+
+from mpma.system import Agent
+from mpma.system import System
+from mpma.optimizer.edge_optimizer.parameterization import SATADistribution
+from mpma.environment.agents import MathSolver
+from mpma.utils.log import result_logger
+from experiment.evaluator.accuracy import Accuracy
+from experiment.evaluator.datasets.math_dataset import (
+    math_get_predict,
+    math_is_equiv,
+    record_to_system_input,
+)
+
+
+class Evaluator():
+    def __init__(
+            self,
+            system: System,
+            logger: result_logger,
+            train_dataset: List,
+            val_dataset: List,
+            model_name: Optional[str] = None,
+            analyzer=None,
+            cost_tracker=None,
+    ) -> None:
+
+        self._system: System = system
+        self._logger = logger
+        self._train_dataset: List = train_dataset
+        self._val_dataset: List = val_dataset
+        self._model_name: Optional[str] = model_name
+        self._analyzer = analyzer
+        self._cost_tracker = cost_tracker
+
+    async def evaluate_direct_answer(
+        self,
+        limit_questions: Optional[int] = None,
+    ) -> float:
+
+        dataset = self._val_dataset
+        print("Evaluating DirectAnswer on MATH split test")
+
+        math_agent = MathSolver("math", self._model_name)
+
+        accuracy = Accuracy()
+        for i_question, record in enumerate(dataset):
+            math_agent.flush_memory()
+            print(f"Evaluation sample {i_question}:")
+            if limit_questions is not None and i_question >= limit_questions:
+                break
+
+            raw_inputs = record_to_system_input(record)
+            task_id = shortuuid.ShortUUID().random(length=5)
+            math_agent.create_memory(task_id)
+            answers = await math_agent.run(task_id, raw_inputs)
+            answer = math_get_predict(answers)
+            correct_answer = record["answer"]
+            is_correct = math_is_equiv(answer, correct_answer)
+            accuracy.direct_update(int(is_correct))
+            accuracy.print()
+
+        print("Done!")
+        accuracy = accuracy.get()
+        self._logger.get_eval_accuracy(accuracy)
+        return accuracy
+
+    async def evaluate_system(
+            self,
+            mode: Union[
+                Literal['full_connected_system'],
+                Literal['star_connected_system'],
+                Literal['chain_connected_system'],
+                Literal['tree_connected_system'],
+                Literal['randomly_connected_system'],
+                Literal['external_edge_probs'],
+                Literal['sata_system'],
+            ],
+            edge_probs: Optional[torch.Tensor] = None,
+            limit_questions: Optional[int] = None,
+            batch_size: int = 4,
+    ) -> float:
+
+        assert self._system is not None
+
+        dataset = self._val_dataset
+        print("Evaluating system on MATH split test")
+
+        edgelist: Optional[Dict[str, List[str]]]
+        if mode == 'full_connected_system':
+            edgelist = self._system.connection_dist.realize_full()
+        elif mode == 'star_connected_system':
+            edgelist = self._system.connection_dist.realize_star()
+        elif mode == 'chain_connected_system':
+            edgelist = self._system.connection_dist.realize_chain()
+        elif mode == 'tree_connected_system':
+            edgelist = self._system.connection_dist.realize_tree()
+        elif mode == 'cycle_connected_system':
+            edgelist = self._system.connection_dist.realize_cycle()
+        elif mode == 'bicycle_connected_system':
+            edgelist = self._system.connection_dist.realize_bicycle()
+        elif mode == 'external_edge_probs':
+            assert edge_probs is not None
+            edge_mask = edge_probs > 0.5
+            edgelist = self._system.connection_dist.realize_mask(edge_mask)
+        elif mode == 'sata_system':
+            edgelist = None
+        else:
+            edgelist = None
+
+        accuracy = Accuracy()
+
+        def eval_loader(bs: int) -> Iterator[List[Any]]:
+            records = []
+            for i_record, record in enumerate(dataset):
+                if limit_questions is not None and i_record >= limit_questions:
+                    break
+                records.append(record)
+                if len(records) >= bs:
+                    yield records
+                    records = []
+            if records:
+                yield records
+
+        data_len = min(len(dataset), limit_questions) if limit_questions is not None else len(dataset)
+        num_batches = int(math.ceil(data_len / batch_size))
+
+        total_time = 0
+        for i_batch, record_batch in enumerate(eval_loader(batch_size)):
+            self._system.flush_memory()
+            print(f"Evaluation batch: {i_batch+1}/{num_batches}", end=" | ")
+            start_ts = time.time()
+            tasks = []
+            edgelists_for_batch = []
+            for record in record_batch:
+                raw_inputs = record_to_system_input(record)
+                if mode == 'randomly_connected_system':
+                    edgelist, _, _, _, _ = self._system.connection_dist.realize()
+                    assert edgelist is not None, "edgelist is None"
+                    edgelists_for_batch.append(edgelist)
+                    tasks.append(self._system.arun(raw_inputs, edgelist))
+                elif mode == 'sata_system':
+                    edgelists_for_batch.append(None)
+                    tasks.append(self._system.arun(raw_inputs, None))
+                else:
+                    assert edgelist is not None, "edgelist is None"
+                    edgelists_for_batch.append(edgelist)
+                    tasks.append(self._system.arun(raw_inputs, edgelist))
+
+            answers_batch = await asyncio.gather(*tasks)
+            batch_time = time.time() - start_ts
+            print("time: {:.3f}".format(batch_time), end=" | ")
+            total_time += batch_time
+
+            if self._cost_tracker:
+                self._cost_tracker.record_eval_batch(i_batch)
+
+            for answers, record, batch_edgelist in zip(
+                answers_batch, record_batch, edgelists_for_batch
+            ):
+                answer = math_get_predict(answers)
+                correct_answer = record["answer"]
+                is_correct = math_is_equiv(answer, correct_answer)
+                accuracy.direct_update(int(is_correct))
+
+                if self._analyzer:
+                    raw_inputs = record_to_system_input(record)
+                    self._analyzer.record_eval_sample(
+                        question=raw_inputs.task,
+                        predicted=answer,
+                        correct=correct_answer,
+                        is_correct=is_correct,
+                        edgelist=batch_edgelist,
+                    )
+            accuracy.print()
+
+        print("Done!")
+        accuracy = accuracy.get()
+        self._logger.get_eval_accuracy(accuracy)
+        self._logger.get_eval_time(total_time)
+        return accuracy
+
+    async def optimize_system(
+            self,
+            num_iters: int,
+            lr: float,
+            batch_size: int = 4,
+            alpha1: float = 0.0,
+            alpha2: float = 0.0,
+            beta_entropy: float = 0.0,
+            grad_clip: float = 1.0,
+    ) -> torch.Tensor:
+
+        assert self._system is not None
+
+        dataset = self._train_dataset
+        print("Optimizing system on MATH split train")
+
+        optimizer = torch.optim.Adam(self._system.connection_dist.parameters(), lr=lr)
+        is_sata = isinstance(self._system.connection_dist, SATADistribution)
+
+        def infinite_data_loader():
+            perm = np.random.permutation(len(dataset))
+            while True:
+                for idx in perm:
+                    yield dataset[idx.item()]
+
+        loader = infinite_data_loader()
+
+        edge_probs = None
+        total_time = 0
+        for i_batch in range(num_iters):
+            self._system.flush_memory()
+            i_batch_info = f"Training batch: {i_batch+1}/{num_iters}"
+            print(i_batch_info, end=" | ")
+
+            start_ts = time.time()
+
+            tasks = []
+            log_probs = []
+            correct_answers = []
+            sparse_losses = []
+            balance_losses = []
+            entropies = []
+            for i_record, record in zip(range(batch_size), loader):
+                input_dict = record_to_system_input(record)
+                if is_sata:
+                    tasks.append(self._system.arun(
+                        input_dict,
+                        None,
+                        return_routing_stats=True,
+                        sample_routing=True,
+                    ))
+                else:
+                    edgelist, log_prob, sparse, balance, entropy = self._system.connection_dist.realize()
+                    tasks.append(self._system.arun(input_dict, edgelist))
+                    log_probs.append(log_prob)
+                    sparse_losses.append(sparse)
+                    balance_losses.append(balance)
+                    entropies.append(entropy)
+                correct_answers.append(record["answer"])
+            answers_batch = await asyncio.gather(*tasks)
+            if is_sata:
+                routing_outputs = answers_batch
+                answers_batch = []
+                for answers, log_prob, sparse, balance, entropy in routing_outputs:
+                    answers_batch.append(answers)
+                    log_probs.append(log_prob)
+                    sparse_losses.append(sparse)
+                    balance_losses.append(balance)
+                    entropies.append(entropy)
+
+            batch_time = time.time() - start_ts
+            print("time: {:.3f}".format(batch_time), end=" | ")
+            total_time += batch_time
+
+            # First pass: collect utilities for the batch baseline.
+            utilities: List[float] = []
+            for answers, correct_answer in zip(answers_batch, correct_answers):
+                answer = math_get_predict(answers)
+                is_correct = math_is_equiv(answer, correct_answer)
+                utilities.append(1.0 if is_correct else 0.0)
+            mean_utility = float(np.mean(utilities)) if utilities else 0.0
+
+            loss_list: List[torch.Tensor] = []
+            for log_prob, sparse, balance, entropy, utility in zip(
+                log_probs, sparse_losses, balance_losses, entropies, utilities
+            ):
+                advantage = utility - mean_utility
+                single_loss = (
+                    - log_prob * advantage
+                    + alpha1 * sparse
+                    + alpha2 * balance
+                    - beta_entropy * entropy
+                )
+                loss_list.append(single_loss)
+
+            total_loss = torch.mean(torch.stack(loss_list))
+            optimizer.zero_grad()
+            total_loss.backward()
+            if grad_clip > 0:
+                torch.nn.utils.clip_grad_norm_(
+                    self._system.connection_dist.parameters(),
+                    max_norm=grad_clip,
+                )
+            optimizer.step()
+
+            if is_sata:
+                # DeepSeek-V4 predictive routing: EMA-sync slow routing params.
+                self._system.connection_dist._sync_slow_params()
+                with torch.no_grad():
+                    _, _gating = self._system.connection_dist._compute_edge_scores(
+                        self._system.connection_dist.default_query_embed
+                    )
+                    edge_probs = torch.sigmoid(_gating)
+            else:
+                edge_probs = torch.sigmoid(self._system.connection_dist.edge_logits)
+
+            accuracy_info = f"accuracy:{mean_utility}"
+            loss_info = f"loss:{total_loss.item()}"
+            print(accuracy_info, end=" | ")
+            print(loss_info)
+            self._logger.get_train_batch_record(
+                i_batch_info + " | " + accuracy_info + " | " + loss_info
+            )
+
+            if self._analyzer:
+                self._analyzer.record_training_snapshot(
+                    iteration=i_batch + 1,
+                    edge_probs=edge_probs,
+                    accuracy=mean_utility,
+                    loss=total_loss.item(),
+                )
+            if self._cost_tracker:
+                self._cost_tracker.record_train_batch(i_batch + 1, mean_utility)
+
+        print("Done!")
+        self._logger.get_train_time(total_time)
+        if isinstance(self._system.connection_dist, SATADistribution):
+            with torch.no_grad():
+                _, gating = self._system.connection_dist._compute_edge_scores(
+                    self._system.connection_dist.default_query_embed
+                )
+                edge_probs = torch.sigmoid(gating)
+        else:
+            edge_probs = torch.sigmoid(self._system.connection_dist.edge_logits)
+        return edge_probs

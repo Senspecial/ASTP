@@ -1,0 +1,67 @@
+# ========================
+# Python
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ========================
+# Environment & Secrets
+# ========================
+.env
+.env.*
+*.key
+
+# ========================
+# IDE & Editor
+# ========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ========================
+# OS files
+# ========================
+.DS_Store
+Thumbs.db
+
+# ========================
+# Logs & Runtime
+# ========================
+logs/
+*.log
+nohup.out
+
+# ========================
+# Experiment runs (results)
+# ========================
+run/
+
+
+
+# ========================
+# AI tool configs (personal)
+# ========================
+.claude/
+.codex/
+.codebuddy/
+.aris/
+
+# ========================
+# Nested repos
+# ========================
+Auto-claude-code-research-in-sleep/
+
+# ========================
+# Large / generated files
+# ========================
+*.pptx
+
+analysis/

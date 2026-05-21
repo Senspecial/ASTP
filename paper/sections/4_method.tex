@@ -1,0 +1,175 @@
+\section{Method}
+\label{sec:method}
+
+\Cref{fig:method_overview} summarizes \samas{} from the input query to final decision. Given a query $x$, role-specialized agents first produce state embeddings over a fixed candidate communication space. \sata{} then activates a sparse topology from the current states, the communication protocol routes and aggregates messages along the active topology, and outcome-guided optimization updates the routing policy from final task feedback together with sparsity and balance regularization.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/Figure2.png}
+    \caption{Overview of \samas{}. Given a query and an agentic expert pool, \samas{} activates sparse communication channels from a fixed candidate space according to current agent states, propagates intermediate thoughts along the active topology, and optimizes the routing policy with task outcomes and structural regularization.}
+    \label{fig:method_overview}
+\end{figure}
+
+\subsection{State-Aware Topology Activation}
+\label{sec:state_aware_topology_activation}
+\label{sec:sata}
+
+The first component, State-Aware Topology Activation (\sata{}), converts the candidate communication space into a sparse round-level topology. Instead of generating a new multi-agent graph from scratch, \sata{} decides which existing agent-to-agent channels should be opened under the current query and the evolving thought states. Given the route candidate set $\Omega_{\mathrm{r}}$, it scores each candidate edge, maps the score to an activation probability, and realizes a hard sparse topology for subsequent communication.
+
+At communication round $t$, let $\mathbf{H}^{(t)}=\{\vh_i^{(t)}\}_{i=1}^{N}$ denote the current agent states. For each directed edge $e=(a_j\rightarrow a_i)\in\Omega_{\mathrm{r}}$, \sata{} computes a state-aware structural utility:
+\begin{equation}
+\label{eq:edge_score}
+    u_\theta^{(t)}(e;x)
+    =\Gamma_\theta(\vq_x,\vz_j,\vz_i,\vh_j^{(t)},\vh_i^{(t)})
+    +\beta_e+\lambda_s\phi(e)+\rho_i .
+\end{equation}
+Here $\Gamma_\theta$ measures the compatibility among the query representation, sender and receiver roles, and their current states. The remaining terms provide structural priors: $\beta_e$ records the historical utility of edge $e$, $\phi(e)$ encodes role-level affinity or complementarity, and $\rho_i$ adjusts the tendency of routing information to receiver $a_i$.
+
+The utility induces an activation probability
+\begin{equation}
+\label{eq:edge_probability}
+    p_\theta(e\mid x,\mathbf{H}^{(t)})
+    =\sigma\big(u_\theta^{(t)}(e;x)\big),
+\end{equation}
+which is used to parameterize stochastic structural decisions during training. During communication, however, \sata{} does not treat these probabilities as dense attention weights. It projects them into a sparse active topology so that message propagation follows selected channels rather than all possible edges.
+
+Specifically, \sata{} selects a small set of high-confidence route edges with noisy Top-$K$ selection:
+\begin{equation}
+\label{eq:topk}
+    \cE_{\mathrm{route}}^{(t)}
+    = \topK_{e \in \Omega_{\mathrm{r}}}
+    \big(u_\theta^{(t)}(e;x) + g_e;\, \K\big),
+    \qquad g_e \sim \operatorname{Gumbel}(0, \tau).
+\end{equation}
+If deterministic readout channels are used for the final decision operation, the executed edge set is
+\begin{equation}
+\label{eq:active_graph}
+    \cE^{(t)} = \cE_{\mathrm{readout}} \cup \cE_{\mathrm{route}}^{(t)} .
+\end{equation}
+The resulting graph is a sparse communication circuit: agents exchange intermediate thoughts only through activated channels, while the decision operation retains stable access to the routed evidence.
+
+To avoid routing collapse, \sata{} updates the receiver-side pressure term $\rho_i$ according to recent loads. Let $f_i$ be the fraction of activated route edges targeting $a_i$ and $\bar{f}$ be the average load:
+\begin{equation}
+\label{eq:balance}
+    \rho_i \leftarrow \rho_i + \gamma \cdot \operatorname{sgn}(\bar{f} - f_i).
+\end{equation}
+This feedback makes under-used agents easier to reach and over-used agents less attractive, encouraging diverse participation while preserving the same score--select--communicate procedure.
+
+\subsection{Topology-Aligned Communication Protocol}
+\label{sec:access_constrained_propagation}
+\label{sec:aggregation}
+
+After \sata{} activates $\cG^{(t)}=(\cA,\cE^{(t)})$, the communication protocol specifies how messages are generated, aggregated, and propagated along this active topology. The goal is to replace a fixed temporal or sequential dependency chain with topology-aligned communication: at each round, a receiver incorporates messages only from its currently active in-neighbors.
+
+\paragraph{Active in-neighbor set.}
+For each receiver $a_i$, the active topology defines
+\begin{equation}
+\label{eq:active_neighbors}
+    \cN_i^{(t)}=\{a_j\in\cA \mid (a_j\rightarrow a_i)\in\cE^{(t)}\}.
+\end{equation}
+The corresponding admissible sender states are
+\begin{equation}
+\label{eq:admissible_information}
+    \mathcal{I}_i^{(t)}=\{\vh_j^{(t)}\mid a_j\in\cN_i^{(t)}\}.
+\end{equation}
+Thus, the active topology determines which intermediate thoughts can enter each receiver's context in the current round.
+
+\paragraph{Message generation.}
+Each active edge produces a receiver-specific message from the sender state:
+\begin{equation}
+\label{eq:edge_message}
+    \mathbf{m}_{j\rightarrow i}^{(t)}
+    = \operatorname{Msg}_{j\rightarrow i}\big(x,\vh_j^{(t)},\vh_i^{(t)}\big),
+    \qquad a_j\in\cN_i^{(t)} .
+\end{equation}
+If $a_j\notin\cN_i^{(t)}$, then $\vh_j^{(t)}$ is not used to construct a message for $a_i$ in this round. Message generation is therefore edge-conditioned rather than globally broadcast.
+
+\paragraph{Message aggregation.}
+The incoming message set for receiver $a_i$ is
+\begin{equation}
+\label{eq:incoming_messages}
+    \mathcal{M}_i^{(t)}=\{\mathbf{m}_{j\rightarrow i}^{(t)} \mid a_j\in\cN_i^{(t)}\}.
+\end{equation}
+These messages are aggregated into an agent-specific context:
+\begin{equation}
+\label{eq:access_constrained_aggregation}
+    \tilde{\vh}_i^{(t)}
+    = \operatorname{Agg}_{\phi}\big(x,\vh_i^{(t)},\mathcal{M}_i^{(t)};\cG^{(t)}\big).
+\end{equation}
+As shown in \Cref{fig:method_overview}, the aggregator may operate with a graph-level view for coordination, but each output remains receiver-specific because its input message set is determined by the active in-neighbor set. This allows global aggregation to support coordination without reducing communication to dense all-to-all fusion.
+
+\paragraph{State update.}
+The aggregated context guides the receiver's next reasoning step:
+\begin{equation}
+\label{eq:access_constrained_update}
+    \vh_i^{(t+1)}
+    = \operatorname{Update}_i\big(x,\vh_i^{(t)},\tilde{\vh}_i^{(t)}\big).
+\end{equation}
+If $\cN_i^{(t)}=\emptyset$, then $a_i$ receives no external messages and performs a self-conditioned update from $x$ and $\vh_i^{(t)}$. Thus, each receiver updates from its own state and the topology-aligned context available in the current round.
+
+\paragraph{Propagation.}
+After all agents update, the system obtains
+\begin{equation}
+\label{eq:next_state_collection}
+    \mathbf{H}^{(t+1)}=\{\vh_i^{(t+1)}\}_{i=1}^{N}.
+\end{equation}
+These updated states are propagated to the next round and become the input to the next topology activation step:
+\begin{equation}
+\label{eq:next_round_routing}
+    \cE_{\mathrm{route}}^{(t+1)}\sim \pi_\theta(\cdot\mid x,\mathbf{H}^{(t+1)},\Omega_{\mathrm{r}}).
+\end{equation}
+In this way, topology-aligned communication relaxes fixed speaking orders and predefined upstream dependencies while still preserving explicit control over which thoughts are aggregated by each agent.
+
+\subsection{Outcome-Guided Routing Optimization}
+\label{sec:outcome_guided_routing_optimization}
+\label{sec:training}
+
+The active topology in \Cref{eq:topk,eq:active_graph} is a discrete communication structure: each route edge is either opened or blocked before messages are propagated. Since the final answer is produced by black-box LLM agents, individual edges do not receive differentiable supervision. We therefore optimize the router as an outcome-guided structural policy over candidate communication edges.
+
+For a query--answer pair $(x,y)$, \samas{} executes $\T$ rounds of generation, topology activation, topology-aligned communication, and final decision, yielding a prediction $\hat{y}$. The evaluator returns a scalar utility
+\begin{equation}
+\label{eq:reward}
+    \cR(x,y)=\operatorname{Eval}(\hat{y},y)=\mathbb{1}[\hat{y}=y].
+\end{equation}
+This utility is delayed and task-level: it evaluates the communication trajectory as a whole rather than assigning labels to individual edges or intermediate thoughts.
+
+Let $z_e^{(t)}=\mathbb{1}[e\in\cE_{\mathrm{route}}^{(t)}]$ indicate whether candidate route edge $e\in\Omega_{\mathrm{r}}$ is activated at round $t$. Although communication uses the hard Top-$K$ topology, the routing policy is optimized through the Bernoulli surrogate induced by the activation probabilities:
+\begin{equation}
+\label{eq:route_logprob}
+    \log \pi_\theta(\cE_{\mathrm{route}}^{(t)}\mid x,\mathbf{H}^{(t)})
+    = \sum_{e\in\Omega_{\mathrm{r}}}
+    \left[z_e^{(t)}\log p_\theta(e\mid x,\mathbf{H}^{(t)})
+    + \big(1-z_e^{(t)}\big)\log\big(1-p_\theta(e\mid x,\mathbf{H}^{(t)})\big)\right].
+\end{equation}
+We use a REINFORCE-style objective to assign the final outcome to all sampled routing decisions:
+\begin{equation}
+\label{eq:reinforce}
+    \cL_{\mathrm{pg}}
+    = -\E_{(x,y)\sim\cD}\left[
+    \cR(x,y)\sum_{t=1}^{\T}
+    \log \pi_\theta(\cE_{\mathrm{route}}^{(t)}\mid x,\mathbf{H}^{(t)})
+    \right].
+\end{equation}
+This loss encourages communication circuits that lead to correct answers and suppresses routes that repeatedly lead to poor outcomes.
+
+To keep the learned topology efficient and stable, we add sparsity and balance regularization. The sparsity term discourages uniformly high activation probabilities, while the balance term penalizes uneven incoming loads across agents:
+\begin{equation}
+\label{eq:regularizers}
+    \cL_{\mathrm{sparse}}
+    =\sum_{e\in\Omega_{\mathrm{r}}}p_\theta(e\mid x,\mathbf{H}^{(t)})^2,
+    \qquad
+    \cL_{\mathrm{balance}}
+    =\operatorname{Var}_{a_i\in\cA}\big(d_i^{(t)}\big),
+\end{equation}
+\begin{equation}
+\label{eq:weighted_indegree}
+    d_i^{(t)}
+    =\sum_{(a_j\rightarrow a_i)\in\cE_{\mathrm{route}}^{(t)}}
+    p_\theta(a_j\rightarrow a_i\mid x,\mathbf{H}^{(t)}),
+\end{equation}
+where $d_i^{(t)}$ denotes the probability-weighted incoming load of agent $a_i$. The overall objective is
+\begin{equation}
+\label{eq:full_loss}
+    \cL = \cL_{\mathrm{pg}} + \alpha_1 \cL_{\mathrm{sparse}} + \alpha_2 \cL_{\mathrm{balance}}.
+\end{equation}
+Through outcome-guided optimization, \samas{} learns to activate communication channels that are useful for the final answer while maintaining sparse, balanced, and topology-aligned message flow.

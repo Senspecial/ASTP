@@ -1,0 +1,56 @@
+# Narrative Report: 方法名 — 一句话标题
+
+## Core Story
+这项工作的背景是什么？现有方法有什么问题？你的核心洞察是什么？
+你的方法解决了什么问题？
+
+## Main Contributions
+1. Contribution 1: ...
+2. Contribution 2: ...
+3. Contribution 3: ...
+
+## Claims
+哪些 claim 是当前实验已经支持的？
+哪些 claim 还需要补实验？
+
+## Experiments
+### Setup
+模型、数据集、训练设置、baseline、指标。
+
+### Main Results
+主结果表格。
+
+### Ablation Studies
+消融实验。
+
+### Analysis
+训练曲线、拓扑图、case study、可解释性分析。
+
+## Figures and Tables
+论文里准备放哪些图表，每个图表说明什么。
+
+## Known Weaknesses and Action Items
+目前证据缺什么？哪些实验还没补？哪些 claim 不能说太满？
+
+## Recommended Paper Framing
+一句话 pitch、abstract skeleton、title。
+
+
+/auto-review-loop "read this repo and generate NARRATIVE_REPORT.md for SATA + GraphTransformer"
+/paper-write "NARRATIVE_REPORT.md" — venue: NeurIPS
+/research-lit "multi-agent LLM reasoning communication topology sparse routing graph aggregation message passing" — sources: web, semantic-scholar
+/research-review "review /data/MPAS/paper/main.tex and /data/MPAS/paper/main.pdf"
+/auto-review-loop "review and improve the  paper in /data/MPAS/paper"
+
+
+你想改什么	用哪个 skill
+改论文整体故事线、大纲、claim	/paper-plan
+改某一节正文，比如 Introduction / Method / Experiments	/paper-write
+改完整论文质量，自动审稿 + 修改 + 编译	/auto-paper-improvement-loop
+检查论文里的数字、结果、claim 是否和实验一致	/paper-claim-audit
+检查引用是否真实、是否支持上下文	/citation-audit
+修改图表、生成图表计划	/paper-figure 或 /figure-spec
+编译 LaTeX / 修编译错误	/paper-compile
+
+
+Problem 1: Static Topology  Problem 2: Inefficient Message Fusion
