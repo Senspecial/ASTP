@@ -2,6 +2,7 @@ import os
 import asyncio
 import pandas as pd
 from typing import Iterable, Optional, Iterator, Union, Literal, List, Dict, Any
+from collections import Counter
 from tqdm import tqdm
 import torch
 import time
@@ -84,6 +85,7 @@ class Evaluator():
             edge_probs: Optional[torch.Tensor] = None,
             limit_questions: Optional[int] = None,
             batch_size: int = 4,
+            n_ensemble: int = 1,
     ) -> float:
 
         assert self._system is not None
@@ -133,6 +135,14 @@ class Evaluator():
         data_len = min(len(dataset), limit_questions) if limit_questions is not None else len(dataset)
         num_batches = int(math.ceil(data_len / batch_size))
 
+        # When n_ensemble > 1, each question is solved n_ensemble times with
+        # independently sampled topologies (for SATA) / independently sampled
+        # LLM outputs, and the final answer is chosen by majority vote on the
+        # postprocessed numeric answer.  This is the topology analogue of
+        # self-consistency (Wang et al. 2022).  Costs n_ensemble x LLM calls.
+        n_per_q = max(1, int(n_ensemble))
+        use_ensemble = n_per_q > 1
+
         total_time = 0
         for i_batch, record_batch in enumerate(eval_loader(batch_size=batch_size)):
             self._system.flush_memory()
@@ -142,18 +152,25 @@ class Evaluator():
             edgelists_for_batch = []
             for record in record_batch:
                 raw_inputs = record_to_system_input(record)
-                if mode == 'randomly_connected_system':
-                    edgelist, _, _, _, _ = self._system.connection_dist.realize()
-                    assert edgelist is not None, "edgelist is None"
-                    edgelists_for_batch.append(edgelist)
-                    tasks.append(self._system.arun(raw_inputs, edgelist))
-                elif mode == 'sata_system':
-                    edgelists_for_batch.append(None)
-                    tasks.append(self._system.arun(raw_inputs, None))
-                else:
-                    assert edgelist is not None, "edgelist is None"
-                    edgelists_for_batch.append(edgelist)
-                    tasks.append(self._system.arun(raw_inputs, edgelist))
+                for _ in range(n_per_q):
+                    if mode == 'randomly_connected_system':
+                        edgelist, _, _, _, _ = self._system.connection_dist.realize()
+                        assert edgelist is not None, "edgelist is None"
+                        edgelists_for_batch.append(edgelist)
+                        tasks.append(self._system.arun(raw_inputs, edgelist))
+                    elif mode == 'sata_system':
+                        edgelists_for_batch.append(None)
+                        # Force stochastic routing in ensemble mode so we
+                        # actually get topology diversity; deterministic
+                        # Top-K otherwise returns identical edges.
+                        tasks.append(self._system.arun(
+                            raw_inputs, None,
+                            sample_routing=use_ensemble,
+                        ))
+                    else:
+                        assert edgelist is not None, "edgelist is None"
+                        edgelists_for_batch.append(edgelist)
+                        tasks.append(self._system.arun(raw_inputs, edgelist))
 
             answers_batch = await asyncio.gather(*tasks)
             batch_time = time.time() - start_ts
@@ -163,8 +180,42 @@ class Evaluator():
             if self._cost_tracker:
                 self._cost_tracker.record_eval_batch(i_batch)
 
-            for answers, record, batch_edgelist in zip(answers_batch, record_batch, edgelists_for_batch):
-                answer = gsm_get_predict(answers)
+            for q_idx, record in enumerate(record_batch):
+                start = q_idx * n_per_q
+                end = start + n_per_q
+                group_answers = answers_batch[start:end]
+                group_edges = edgelists_for_batch[start:end]
+
+                # Postprocess each sample independently. gsm_get_predict can
+                # raise on empty output; treat it as a void vote.
+                preds: List[str] = []
+                for ans in group_answers:
+                    try:
+                        preds.append(gsm_get_predict(ans))
+                    except Exception:
+                        preds.append("")
+
+                if use_ensemble:
+                    # Normalize numeric strings before voting (e.g. "12.0"
+                    # and "12" collide), drop empty votes, keep the most
+                    # common; ties broken by Counter's stable order.
+                    def _norm(p: str) -> str:
+                        if not p:
+                            return ""
+                        try:
+                            f = float(p)
+                            return ("{:.6g}".format(f))
+                        except Exception:
+                            return p
+                    votes = [_norm(p) for p in preds]
+                    non_empty = [v for v in votes if v]
+                    if non_empty:
+                        answer = Counter(non_empty).most_common(1)[0][0]
+                    else:
+                        answer = preds[0] if preds else ""
+                else:
+                    answer = preds[0]
+
                 correct_answer = record["answer"]
                 is_correct = False
                 try:
@@ -180,7 +231,7 @@ class Evaluator():
                         predicted=answer,
                         correct=correct_answer,
                         is_correct=is_correct,
-                        edgelist=batch_edgelist,
+                        edgelist=group_edges[0] if group_edges else None,
                     )
             accuracy.print()
 
@@ -292,11 +343,16 @@ class Evaluator():
                 utilities.append(accuracy.get())
             mean_utility = float(np.mean(utilities)) if utilities else 0.0
 
+            # Advantage normalization for REINFORCE (see evaluator.py).
+            util_arr = np.asarray(utilities, dtype=np.float64)
+            adv_std = float(util_arr.std())
+            adv_denom = adv_std if adv_std > 1e-6 else 1.0
+
             loss_list: List[torch.Tensor] = []
             for log_prob, sparse, balance, entropy, utility in zip(
                 log_probs, sparse_losses, balance_losses, entropies, utilities
             ):
-                advantage = utility - mean_utility
+                advantage = (utility - mean_utility) / adv_denom
                 single_loss = (
                     - log_prob * advantage
                     + alpha1 * sparse
@@ -315,8 +371,6 @@ class Evaluator():
                 )
             optimizer.step()
             if is_sata:
-                # DeepSeek-V4 predictive routing: EMA-sync slow routing params.
-                self._system.connection_dist._sync_slow_params()
                 with torch.no_grad():
                     _, _gating = self._system.connection_dist._compute_edge_scores(
                         self._system.connection_dist.default_query_embed

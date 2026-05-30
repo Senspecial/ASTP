@@ -557,8 +557,6 @@ sata_bias_step = 0.01
 alpha1 = 0.01
 alpha2 = 0.005
 round_adaptive = True
-sata_predictive_routing = True 或按脚本具体设置
-sata_route_ema = 0.95
 seed = 42
 ```
 

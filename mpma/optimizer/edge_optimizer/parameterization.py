@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
+import math
 import torch
 import torch.nn as nn
-from copy import deepcopy
 from typing import Any, List, Tuple, Dict, Optional
 import hashlib
 import random
@@ -285,12 +285,10 @@ class SATADistribution(ConnectDistribution):
         per_receiver_k: int = 2,
         expert_pools: Optional[Dict[str, List[str]]] = None,
         pool_bonus: float = 0.5,
-        initial_probability: float = 0.5,
+        initial_probability: float = 0.2,
         use_text_embeddings: bool = False,
         domain: str = 'mmlu',
         bias_step: float = 0.01,
-        predictive_routing: bool = False,
-        route_ema: float = 0.95,
     ):
         super().__init__(potential_connections)
 
@@ -304,15 +302,6 @@ class SATADistribution(ConnectDistribution):
         # senders (MoE-token-style, every agent guaranteed >=1 in-edge).
         # When 0, fall back to legacy global Top-K over all non-decision edges.
         self.per_receiver_k = max(0, int(per_receiver_k))
-        # --- DeepSeek-V4 inspired predictive routing ---
-        # Keep a "slow" EMA copy of routing parameters for sampling/selection,
-        # while gradients still flow through the "fast" (trainable) copy used
-        # for log-prob computation.  This decouples the sampling policy from
-        # the online gradient update, removing the feedback oscillation
-        # between router and sampled topology that plagues small-batch
-        # REINFORCE training.
-        self.predictive_routing = predictive_routing
-        self.route_ema = float(route_ema)
 
         agent_id_set = set()
         for c in potential_connections:
@@ -340,11 +329,17 @@ class SATADistribution(ConnectDistribution):
         # and avoids one global gain coupling everything.
         self.state_weights = nn.Parameter(torch.full((5,), 0.1))
 
-        init_logit = torch.log(
-            torch.tensor(initial_probability / (1 - initial_probability))
-        )
+        # Real sparse-prior init: edge_bias logit corresponds to
+        # initial_probability directly (the previous `* 0.1` collapsed the
+        # prior to ~0.5 regardless of the requested probability, so the
+        # router could not distinguish "open" vs "closed" before training
+        # produced any signal and the first ~5 steps were effectively
+        # random topology).  Default initial_probability=0.2 gives a
+        # sparse-leaning prior so REINFORCE has a meaningful starting
+        # point on the very first batch.
+        init_logit_val = math.log(initial_probability / (1.0 - initial_probability))
         self.edge_bias = nn.Parameter(
-            torch.ones(len(potential_connections)) * init_logit * 0.1
+            torch.full((len(potential_connections),), init_logit_val)
         )
 
         src_idx_list = [self.agent_id_to_idx[c[0]] for c in potential_connections]
@@ -381,22 +376,6 @@ class SATADistribution(ConnectDistribution):
 
         self.register_buffer('routing_bias', torch.zeros(n_agents))
         self.bias_step = bias_step
-
-        # Slow (EMA) copies of the routing parameters used for Top-K
-        # selection when predictive_routing is enabled.  Initialized to
-        # match the fast parameters so that behavior is identical at step 0.
-        self.register_buffer(
-            'agent_embeddings_slow', self.agent_embeddings.data.clone()
-        )
-        self.register_buffer(
-            'default_query_embed_slow', self.default_query_embed.data.clone()
-        )
-        self.register_buffer(
-            'edge_bias_slow', self.edge_bias.data.clone()
-        )
-        self.register_buffer(
-            'state_weights_slow', self.state_weights.data.clone()
-        )
 
     def _init_text_encoder(self):
         try:
@@ -654,7 +633,6 @@ class SATADistribution(ConnectDistribution):
     def _encode_query(
         self,
         query_text: Optional[str] = None,
-        use_slow: bool = False,
     ) -> torch.Tensor:
         if (
             query_text
@@ -665,23 +643,18 @@ class SATADistribution(ConnectDistribution):
                 raw = self._text_encoder.encode(
                     query_text, convert_to_tensor=True
                 )
-            # text_projection is always the fast / trainable path; under
-            # predictive routing we still allow gradients through it via
-            # the fast branch only.  Clone to demote the inference-mode
-            # tensor produced by sentence-transformers (else autograd
-            # raises "Inference tensors cannot be saved for backward").
+            # Clone to demote the inference-mode tensor produced by
+            # sentence-transformers (else autograd raises "Inference
+            # tensors cannot be saved for backward").
             raw = raw.detach().clone().float()
             return self.text_projection(raw)
 
-        if use_slow and self.predictive_routing:
-            return self.default_query_embed_slow
         return self.default_query_embed
 
     def _compute_edge_scores(
         self,
         query_embed: torch.Tensor,
         agent_state_embeds: Optional[torch.Tensor] = None,
-        use_slow: bool = False,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         """Compute decoupled routing and gating scores for each edge.
 
@@ -691,33 +664,29 @@ class SATADistribution(ConnectDistribution):
                 shape [num_agents, embedding_dim].  When provided, edge scores
                 become state-aware and can change after agents generate their
                 current thoughts.
-            use_slow: If True and predictive_routing is enabled, use the slow
-                EMA copy of routing parameters (no gradient).  Used for
-                Top-K *selection* to avoid feedback oscillation between
-                router updates and sampled topology.
 
         Returns:
             routing_scores: used for Top-K selection (includes dynamic bias).
             gating_scores:  used for edge weight computation (no dynamic bias).
         """
-        if use_slow and self.predictive_routing:
-            src_embeds = self.agent_embeddings_slow[self.src_indices]
-            dst_embeds = self.agent_embeddings_slow[self.dst_indices]
-            edge_bias = self.edge_bias_slow
-            state_weights = self.state_weights_slow
-        else:
-            src_embeds = self.agent_embeddings[self.src_indices]
-            dst_embeds = self.agent_embeddings[self.dst_indices]
-            edge_bias = self.edge_bias
-            state_weights = self.state_weights
+        src_embeds = self.agent_embeddings[self.src_indices]
+        dst_embeds = self.agent_embeddings[self.dst_indices]
+        edge_bias = self.edge_bias
+        state_weights = self.state_weights
 
         query_embed = query_embed.to(
             device=src_embeds.device,
             dtype=src_embeds.dtype,
         )
-        query_src = torch.mv(src_embeds, query_embed)
-        query_dst = torch.mv(dst_embeds, query_embed)
-        synergy = (src_embeds * dst_embeds).sum(dim=1)
+        # 1/sqrt(d) scaled dot-product (Transformer/MoE convention). Without
+        # this, the sum of 5+ unscaled inner products easily reaches O(10),
+        # sigmoid saturates, and gradients vanish on most edges.  Explicit
+        # logit biases (edge_bias, pool_bonus, routing_bias) are NOT scaled
+        # so they remain meaningful in log-odds space.
+        scale = 1.0 / math.sqrt(self.embedding_dim)
+        query_src = torch.mv(src_embeds, query_embed) * scale
+        query_dst = torch.mv(dst_embeds, query_embed) * scale
+        synergy = (src_embeds * dst_embeds).sum(dim=1) * scale
 
         gating_scores = query_src + query_dst + synergy + edge_bias
 
@@ -728,11 +697,11 @@ class SATADistribution(ConnectDistribution):
             )
             src_states = agent_state_embeds[self.src_indices]
             dst_states = agent_state_embeds[self.dst_indices]
-            state_src = (src_states * query_embed).sum(dim=1)
-            state_dst = (dst_states * query_embed).sum(dim=1)
-            state_pair = (src_states * dst_states).sum(dim=1)
-            state_role = (src_states * dst_embeds).sum(dim=1)
-            state_receiver = (dst_states * src_embeds).sum(dim=1)
+            state_src = (src_states * query_embed).sum(dim=1) * scale
+            state_dst = (dst_states * query_embed).sum(dim=1) * scale
+            state_pair = (src_states * dst_states).sum(dim=1) * scale
+            state_role = (src_states * dst_embeds).sum(dim=1) * scale
+            state_receiver = (dst_states * src_embeds).sum(dim=1) * scale
             # Independent weights per cross term, so we can inspect/ablate
             # which interactions actually drive the routing.
             state_scores = (
@@ -748,31 +717,6 @@ class SATADistribution(ConnectDistribution):
 
         routing_scores = gating_scores + self.routing_bias[self.dst_indices]
         return routing_scores, gating_scores
-
-    def _sync_slow_params(self):
-        """EMA-update the slow routing parameters from the fast ones.
-
-        Should be called once per optimizer step (after optimizer.step()).
-        Implements DeepSeek-V4's predictive-routing idea: the slow copy
-        provides a stable reference for edge selection while gradients
-        continue to flow through the fast copy used in log_prob.
-        """
-        if not self.predictive_routing:
-            return
-        ema = self.route_ema
-        with torch.no_grad():
-            self.agent_embeddings_slow.mul_(ema).add_(
-                self.agent_embeddings.data, alpha=1.0 - ema
-            )
-            self.default_query_embed_slow.mul_(ema).add_(
-                self.default_query_embed.data, alpha=1.0 - ema
-            )
-            self.edge_bias_slow.mul_(ema).add_(
-                self.edge_bias.data, alpha=1.0 - ema
-            )
-            self.state_weights_slow.mul_(ema).add_(
-                self.state_weights.data, alpha=1.0 - ema
-            )
 
     def _update_routing_bias(self):
         """DeepSeek-V3 style auxiliary-loss-free load balancing.
@@ -816,33 +760,32 @@ class SATADistribution(ConnectDistribution):
           gating_scores (without bias) for weight computation
         - Dynamic bias update: auxiliary-loss-free load balancing
 
-        When ``predictive_routing`` is enabled (DeepSeek-V4 inspired),
-        edge *selection* uses slow-EMA routing parameters while the
-        log-probability / sparse / balance losses use the fast trainable
-        parameters.  This stabilizes REINFORCE training by decoupling the
-        sampling distribution from the on-policy gradient update.
-
         Returns (edgelist, log_prob, sparse_loss, balance_loss, entropy).
 
         ``entropy`` is the sum of per-edge Bernoulli entropies on non-decision
-        edges (computed from the fast/gradient-path edge_probs). Callers can
-        add ``-beta * entropy`` to the policy loss to keep exploration alive
-        and prevent early routing collapse.
+        edges. Callers can add ``-beta * entropy`` to the policy loss to keep
+        exploration alive and prevent early routing collapse.
         """
-        # --- Selection path: slow params when predictive routing is on ---
+        # Compute scores once on the (fast) trainable parameters; selection
+        # is then done under no_grad on a detached view so the Top-K decision
+        # itself does not propagate gradient, while log_prob / sparse /
+        # balance still flow back through the original differentiable
+        # gating_scores.
+        query_embed = self._encode_query(query_text)
+        state_embeds = self._encode_agent_states(agent_messages)
+        routing_scores_grad, gating_scores = self._compute_edge_scores(
+            query_embed,
+            agent_state_embeds=state_embeds,
+        )
+        routing_scores_grad = routing_scores_grad / temperature
+        gating_scores = gating_scores / temperature
+        edge_probs = torch.sigmoid(gating_scores)
+
+        non_dec_idx = torch.where(self.decision_mask < 0.5)[0]
+        dec_idx = torch.where(self.decision_mask > 0.5)[0]
+
         with torch.no_grad():
-            sel_query_embed = self._encode_query(query_text, use_slow=True)
-            sel_state_embeds = self._encode_agent_states(agent_messages)
-            sel_routing_scores, _ = self._compute_edge_scores(
-                sel_query_embed,
-                agent_state_embeds=sel_state_embeds,
-                use_slow=True,
-            )
-            sel_routing_scores = sel_routing_scores / temperature
-
-            non_dec_idx = torch.where(self.decision_mask < 0.5)[0]
-            dec_idx = torch.where(self.decision_mask > 0.5)[0]
-
+            sel_routing_scores = routing_scores_grad.detach()
             edgelist = defaultdict(list)
             selected = torch.zeros(len(self.potential_connections))
 
@@ -894,17 +837,6 @@ class SATADistribution(ConnectDistribution):
                     src, dst = self.potential_connections[idx.item()]
                     edgelist[src].append(dst)
 
-        # --- Gradient path: fast params produce log_prob / sparse / balance ---
-        query_embed = self._encode_query(query_text, use_slow=False)
-        state_embeds = self._encode_agent_states(agent_messages)
-        _, gating_scores = self._compute_edge_scores(
-            query_embed,
-            agent_state_embeds=state_embeds,
-            use_slow=False,
-        )
-        gating_scores = gating_scores / temperature
-        edge_probs = torch.sigmoid(gating_scores)
-
         non_dec_log = (
             selected[non_dec_idx] * torch.log(edge_probs[non_dec_idx] + 1e-8)
             + (1 - selected[non_dec_idx])
@@ -912,7 +844,11 @@ class SATADistribution(ConnectDistribution):
         ).sum()
         log_prob = non_dec_log
 
-        sparse = torch.norm(edge_probs, p=2) ** 2
+        # Exclude readout (decision) edges from the sparsity penalty: they
+        # are always activated, so penalizing their probability simply
+        # pushes the decision logit to -inf and destabilizes
+        # `system_answer()`.  Only route edges should be sparsified.
+        sparse = torch.norm(edge_probs[non_dec_idx], p=2) ** 2
 
         in_degrees = torch.zeros(len(self.agent_ids))
         for i in range(len(self.potential_connections)):
@@ -936,13 +872,20 @@ class SATADistribution(ConnectDistribution):
 
         # --- Update load EMA and dynamic routing bias (uses selected) ---
         with torch.no_grad():
-            load = torch.zeros(len(self.agent_ids))
+            load = torch.zeros(
+                len(self.agent_ids), device=self.agent_load_ema.device
+            )
             for i in range(len(self.potential_connections)):
                 if selected[i] > 0:
                     load[self.dst_indices[i]] += 1
-            self.agent_load_ema = (
-                self.load_momentum * self.agent_load_ema
-                + (1 - self.load_momentum) * load
+            # In-place EMA update so the buffer registration is preserved.
+            # The previous `self.agent_load_ema = (...)` rebound the
+            # attribute to a fresh tensor, silently detaching it from
+            # nn.Module's buffer machinery — checkpoint resume reset it to
+            # zero on every load, so the dynamic routing bias driven by
+            # this EMA was effectively never persistent.
+            self.agent_load_ema.mul_(self.load_momentum).add_(
+                load, alpha=1.0 - self.load_momentum
             )
         self._update_routing_bias()
 
@@ -956,19 +899,15 @@ class SATADistribution(ConnectDistribution):
     ) -> Dict[str, List[str]]:
         """Deterministic topology for evaluation (no Gumbel noise).
         Uses routing_scores for selection. SystemDecision edges always active.
-
-        Under predictive routing, uses the slow EMA parameters so that
-        evaluation matches the distribution that was actually sampled
-        from during training.
         """
-        query_embed = self._encode_query(query_text, use_slow=True)
-        state_embeds = self._encode_agent_states(agent_messages)
-        routing_scores, _ = self._compute_edge_scores(
-            query_embed,
-            agent_state_embeds=state_embeds,
-            use_slow=True,
-        )
-        routing_scores = routing_scores / temperature
+        with torch.no_grad():
+            query_embed = self._encode_query(query_text)
+            state_embeds = self._encode_agent_states(agent_messages)
+            routing_scores, _ = self._compute_edge_scores(
+                query_embed,
+                agent_state_embeds=state_embeds,
+            )
+            routing_scores = routing_scores / temperature
 
         non_dec_idx = torch.where(self.decision_mask < 0.5)[0]
         dec_idx = torch.where(self.decision_mask > 0.5)[0]

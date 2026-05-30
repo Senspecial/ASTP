@@ -84,7 +84,10 @@ class Evaluator():
             edge_probs: Optional[torch.Tensor] = None,
             limit_questions: Optional[int] = None,
             batch_size: int = 4,
+            n_ensemble: int = 1,
     ) -> float:
+
+        from collections import Counter
 
         assert self._system is not None
 
@@ -133,6 +136,17 @@ class Evaluator():
         data_len = min(len(dataset), limit_questions) if limit_questions is not None else len(dataset)
         num_batches = int(math.ceil(data_len / batch_size))
 
+        n_per_q = max(1, int(n_ensemble))
+        use_ensemble = n_per_q > 1
+
+        def _norm_num(p: str) -> str:
+            if not p:
+                return ""
+            try:
+                return "{:.6g}".format(float(p))
+            except Exception:
+                return p
+
         total_time = 0
         for i_batch, record_batch in enumerate(eval_loader(batch_size=batch_size)):
             self._system.flush_memory()
@@ -141,22 +155,44 @@ class Evaluator():
             tasks = []
             for record in record_batch:
                 raw_inputs = record_to_system_input(record)
-                if mode == 'randomly_connected_system':
-                    edgelist, _, _, _, _ = self._system.connection_dist.realize()
-                    assert edgelist is not None, "edgelist is None"
-                    tasks.append(self._system.arun(raw_inputs, edgelist))
-                elif mode == 'sata_system':
-                    tasks.append(self._system.arun(raw_inputs, None))
-                else:
-                    assert edgelist is not None, "edgelist is None"
-                    tasks.append(self._system.arun(raw_inputs, edgelist))
+                for _ in range(n_per_q):
+                    if mode == 'randomly_connected_system':
+                        edgelist, _, _, _, _ = self._system.connection_dist.realize()
+                        assert edgelist is not None, "edgelist is None"
+                        tasks.append(self._system.arun(raw_inputs, edgelist))
+                    elif mode == 'sata_system':
+                        tasks.append(self._system.arun(
+                            raw_inputs, None,
+                            sample_routing=use_ensemble,
+                        ))
+                    else:
+                        assert edgelist is not None, "edgelist is None"
+                        tasks.append(self._system.arun(raw_inputs, edgelist))
 
             answers_batch = await asyncio.gather(*tasks)
             batch_time = time.time() - start_ts
             print("time: {:.3f}".format(batch_time), end=" | ")
             total_time += batch_time
-            for answers, record in zip(answers_batch, record_batch):
-                answer = svamp_get_predict(answers)
+            for q_idx, record in enumerate(record_batch):
+                start = q_idx * n_per_q
+                end = start + n_per_q
+                group_answers = answers_batch[start:end]
+                preds: List[str] = []
+                for ans in group_answers:
+                    try:
+                        preds.append(svamp_get_predict(ans))
+                    except Exception:
+                        preds.append("")
+                if use_ensemble:
+                    votes = [_norm_num(p) for p in preds]
+                    non_empty = [v for v in votes if v]
+                    answer = (
+                        Counter(non_empty).most_common(1)[0][0]
+                        if non_empty
+                        else (preds[0] if preds else "")
+                    )
+                else:
+                    answer = preds[0]
                 correct_answer = record["answer"]
                 accuracy.math_update(answer, correct_answer)
             accuracy.print()
@@ -267,11 +303,16 @@ class Evaluator():
                 utilities.append(accuracy.get())
             mean_utility = float(np.mean(utilities)) if utilities else 0.0
 
+            # Advantage normalization for REINFORCE (see evaluator.py).
+            util_arr = np.asarray(utilities, dtype=np.float64)
+            adv_std = float(util_arr.std())
+            adv_denom = adv_std if adv_std > 1e-6 else 1.0
+
             loss_list: List[torch.Tensor] = []
             for log_prob, sparse, balance, entropy, utility in zip(
                 log_probs, sparse_losses, balance_losses, entropies, utilities
             ):
-                advantage = utility - mean_utility
+                advantage = (utility - mean_utility) / adv_denom
                 single_loss = (
                     - log_prob * advantage
                     + alpha1 * sparse
@@ -291,8 +332,6 @@ class Evaluator():
             optimizer.step()
 
             if is_sata:
-                # DeepSeek-V4 predictive routing: EMA-sync slow routing params.
-                self._system.connection_dist._sync_slow_params()
                 with torch.no_grad():
                     _, _gating = self._system.connection_dist._compute_edge_scores(
                         self._system.connection_dist.default_query_embed

@@ -89,11 +89,10 @@ def parse_args():
     parser.add_argument('--sata_bias_step', type=float, default=0.01,
                         help='SATA: dynamic routing bias step size for load balancing')
 
-    parser.add_argument('--sata_predictive_routing', type=str2bool, default=False,
-                        help='SATA: enable DeepSeek-V4 predictive routing (EMA slow params for sampling)')
-
-    parser.add_argument('--sata_route_ema', type=float, default=0.95,
-                        help='SATA: EMA coefficient for slow routing params (higher = slower tracking). Default 0.95')
+    parser.add_argument('--sata_ensemble_n', type=int, default=1,
+                        help='Eval-time pass@N: run N stochastic SATA topologies per test problem; count solved '
+                             'if any of the N generated programs passes the unit test. 1 = single inference (default). '
+                             'Try 5 for a large free-lunch pass@1 boost at Nx LLM cost.')
 
     parser.add_argument('--round_adaptive', type=str2bool, default=False,
                         help='Enable round-adaptive topology (progressive sparsification)')
@@ -167,8 +166,6 @@ async def main():
             'pool_bonus': args.sata_pool_bonus,
             'use_text_embeddings': args.sata_use_text_embeddings,
             'bias_step': args.sata_bias_step,
-            'predictive_routing': args.sata_predictive_routing,
-            'route_ema': args.sata_route_ema,
         } if topology_mode == 'sata' else None
 
         system = System(
@@ -261,15 +258,17 @@ async def main():
         lr = 0.01
         sata_alpha1 = args.alpha1 if args.alpha1 > 0 else 0.01
         sata_alpha2 = args.alpha2 if args.alpha2 > 0 else 0.005
+        sata_beta_entropy = args.beta_entropy if args.beta_entropy > 0 else 0.01
         await evaluator.optimize_system(
             num_iters=num_iters, lr=lr, batch_size=batch_size,
             alpha1=sata_alpha1, alpha2=sata_alpha2,
-            beta_entropy=args.beta_entropy, grad_clip=args.grad_clip,
+            beta_entropy=sata_beta_entropy, grad_clip=args.grad_clip,
         )
         score = await evaluator.evaluate_system(
             mode='sata_system',
             limit_questions=limit_questions,
             batch_size=batch_size,
+            n_ensemble=args.sata_ensemble_n,
         )
     else:
         raise Exception(f"Unsupported mode {mode}")

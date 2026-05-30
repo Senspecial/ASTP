@@ -157,10 +157,6 @@ class System():
                 ),
                 domain=self.domain,
                 bias_step=self.sata_config.get('bias_step', 0.01),
-                predictive_routing=self.sata_config.get(
-                    'predictive_routing', False
-                ),
-                route_ema=self.sata_config.get('route_ema', 0.95),
             )
         else:
             self.connection_dist = EdgeWiseDistribution(

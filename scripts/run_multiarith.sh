@@ -23,8 +23,6 @@ nohup python3 -u experiment/run_multiarith.py \
   --alpha1 0.01 \
   --alpha2 0.005 \
   --round_adaptive True \
-  --sata_predictive_routing True \
-  --sata_route_ema 0.95 \
   --seed 42 \
   >> "$LOG_FILE" 2>&1 &
 
