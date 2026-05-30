@@ -74,7 +74,11 @@ def parse_args():
                         help='SATA: top-K edges to activate (0 = auto). Default 0')
 
     parser.add_argument('--sata_n_backup', type=int, default=2,
-                        help='SATA: number of backup paths. Default 2')
+                        help='SATA: number of backup paths (only used when --sata_per_receiver_k 0). Default 2')
+
+    parser.add_argument('--sata_per_receiver_k', type=int, default=2,
+                        help='SATA: per-receiver Top-k. Each non-decision agent independently picks this many '
+                             'incoming senders. Set 0 to fall back to legacy global Top-K. Default 2.')
 
     parser.add_argument('--sata_pool_bonus', type=float, default=0.5,
                         help='SATA: intra-pool edge score bonus. Default 0.5')
@@ -159,6 +163,7 @@ async def main():
             'embedding_dim': args.sata_embedding_dim,
             'top_k': args.sata_top_k if args.sata_top_k > 0 else None,
             'n_backup': args.sata_n_backup,
+            'per_receiver_k': args.sata_per_receiver_k,
             'pool_bonus': args.sata_pool_bonus,
             'use_text_embeddings': args.sata_use_text_embeddings,
             'bias_step': args.sata_bias_step,

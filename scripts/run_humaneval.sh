@@ -13,9 +13,9 @@ nohup python3 -u experiment/run_humaneval.py \
   --model_name gpt-4o-mini \
   --aggregation_strategy GraphTransformer \
   --domain humaneval \
-  --num_iterations 30 \
+  --num_iterations 50 \
   --batch_size 4 \
-  --rounds 2 \
+  --rounds 3 \
   --sata_embedding_dim 64 \
   --sata_n_backup 2 \
   --sata_pool_bonus 0.5 \

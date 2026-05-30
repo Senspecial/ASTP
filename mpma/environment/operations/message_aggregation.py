@@ -20,6 +20,45 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
+_FENCE_RE = re.compile(r'```[a-zA-Z]*\s*\n.*?\n```', re.DOTALL)
+_VERDICT_MARKER = '[Real execution verdict:'
+_VERDICT_FEEDBACK_CHAR_LIMIT = 1200  # cap forwarded verdict block to keep prompt size bounded
+
+
+def _extract_code_fences(text: str) -> List[str]:
+    """Return all fenced ```...``` blocks in *text*, preserving the original
+    fence including the language tag. Empty list if none found."""
+    if not text:
+        return []
+    return _FENCE_RE.findall(text)
+
+
+def _pick_primary_fence(fences: List[str]) -> Optional[str]:
+    """From a list of code fences, return the most likely "primary
+    implementation" fence: prefer the longest fence that contains ``def `` or
+    ``class `` (likely an implementation), else the longest overall."""
+    if not fences:
+        return None
+    impl = [f for f in fences if 'def ' in f or 'class ' in f]
+    pool = impl if impl else fences
+    pool = sorted(pool, key=len, reverse=True)
+    return pool[0]
+
+
+def _extract_verdict_block(text: str) -> Optional[str]:
+    """Extract the structured verdict block written by TestAnalyst's executor:
+    everything from ``[Real execution verdict:`` to end-of-text. Truncated to
+    ``_VERDICT_FEEDBACK_CHAR_LIMIT`` characters so a single bloated traceback
+    cannot dominate the aggregator prompt."""
+    if not text or _VERDICT_MARKER not in text:
+        return None
+    idx = text.find(_VERDICT_MARKER)
+    block = text[idx:].strip()
+    if len(block) > _VERDICT_FEEDBACK_CHAR_LIMIT:
+        block = block[:_VERDICT_FEEDBACK_CHAR_LIMIT].rstrip() + '\n[...truncated...]'
+    return block
+
+
 @OperationRegistry.register("MessageAggregation")
 class MessageAggregation(Operation):
     def __init__(self,
@@ -194,6 +233,83 @@ class MessageAggregation(Operation):
             1 if n_participating > 0 else 0,
         )
 
+        # Pre-compute per-short_id raw thought + role for code-fence/verdict bypass.
+        thought_by_short: Dict[str, str] = {sid: th for (sid, _r, _aid, th) in agents_view}
+        role_by_short: Dict[str, str] = {sid: r for (sid, r, _aid, _th) in agents_view}
+
+        def _bypass_payload_for(target_short: str) -> str:
+            """Build a verbatim payload from *target_short*'s in-neighbors that
+            survives the aggregator's prose-only constraint.
+
+            The aggregator strips fences down to a single prose line, which is
+            fatal for downstream code execution (TestAnalyst gets no code) and
+            for downstream debugging (BugFixer/ProgrammingExpert lose the
+            structured ``[Real execution verdict: ...]`` signal that
+            TestAnalyst wrote). We re-attach two kinds of artifacts verbatim:
+              1) the most likely implementation fence (def/class) from each
+                 in-neighbor, so anyone consuming code can see real Python.
+              2) any ``[Real execution verdict: ...]`` block from each
+                 in-neighbor, so BugFixer sees the exact verdict + feedback
+                 lines TestAnalyst produced (truncated for prompt budget).
+
+            Returns '' if no in-neighbor carries forwardable content.
+            """
+            neighbors = in_neighbors_by_short.get(target_short, []) or []
+            if not neighbors:
+                return ''
+            chunks: List[str] = []
+            seen_codes: set = set()
+            seen_verdicts: set = set()
+            for nb in neighbors:
+                if nb == target_short:
+                    continue
+                nb_thought = thought_by_short.get(nb, '')
+                nb_role = role_by_short.get(nb, nb)
+
+                fence = _pick_primary_fence(_extract_code_fences(nb_thought))
+                if fence:
+                    key = fence.strip()
+                    if key not in seen_codes:
+                        seen_codes.add(key)
+                        chunks.append(f"\n\n--- code from {nb_role} ({nb}) ---\n{fence}")
+
+                verdict = _extract_verdict_block(nb_thought)
+                if verdict:
+                    vkey = verdict[:200]
+                    if vkey not in seen_verdicts:
+                        seen_verdicts.add(vkey)
+                        chunks.append(
+                            f"\n\n--- execution verdict from {nb_role} ({nb}) ---\n{verdict}"
+                        )
+            return ''.join(chunks)
+
+        import os as _os
+        if _os.environ.get('MPAS_TESTANALYST_DEBUG') == '1':
+            print(f"[GraphTransformer] === pre-aggregator agent thoughts (task={task_id}) ===", flush=True)
+            for short_id, role, agent_id, thought in agents_view:
+                full = thought or ''
+                t = full[:200]
+                has_fence = '```' in full
+                has_def = 'def ' in full
+                has_verdict = _VERDICT_MARKER in full
+                print(
+                    f"[GraphTransformer]   {short_id} {role!r} "
+                    f"len={len(full)} fence={has_fence} def={has_def} verdict={has_verdict} | "
+                    f"head={t!r}",
+                    flush=True,
+                )
+            print(f"[GraphTransformer] === bypass payloads ===", flush=True)
+            for sid, _r, _aid, _th in agents_view:
+                pl = _bypass_payload_for(sid)
+                if pl:
+                    has_v = _VERDICT_MARKER in pl
+                    has_d = 'def ' in pl
+                    print(
+                        f"[GraphTransformer]   bypass→{sid} ({role_by_short.get(sid, sid)}) "
+                        f"len={len(pl)} def={has_d} verdict={has_v}",
+                        flush=True,
+                    )
+
         # 3) Short-circuit transparently (Critic / EOF agents): reuse self messages.
         for agent_id in transparent_ids:
             agent = agents[agent_id]
@@ -248,28 +364,35 @@ class MessageAggregation(Operation):
 
         # 7) Write back for every participating agent — parsed or fallback.
         n_fallback = 0
+        n_bypassed = 0
         for agent_id in participating_ids:
             agent = agents[agent_id]
             short_id = short_by_agent_id[agent_id]
             self_msgs = messages_by_agent.get(agent_id) or [Message(1)]
             head = self_msgs[0]
 
+            bypass = _bypass_payload_for(short_id)
+            if bypass:
+                n_bypassed += 1
+
             if short_id in parsed:
-                # Build an updated Message preserving the agent identity so
-                # downstream ``update`` / ``message2text`` keep attributions.
+                textual = parsed[short_id] + bypass
                 new_msg = Message(
                     EOF=False,
                     agent_id=head.agent_id,
                     agent_role=head.agent_role,
                     id=head.id,
                     task=head.task,
-                    textual_output=parsed[short_id],
+                    textual_output=textual,
                     confidence=head.confidence,
                 )
                 output_messages = [new_msg]
             else:
                 output_messages = deepcopy(self_msgs)
                 n_fallback += 1
+                if bypass and output_messages:
+                    h = output_messages[0]
+                    h.textual_output = (h.textual_output or '') + bypass
 
             self._write_back(
                 agent=agent, task_id=task_id, raw_inputs=raw_inputs,
@@ -281,6 +404,11 @@ class MessageAggregation(Operation):
             logger.warning(
                 "[GraphTransformer] parse fallback used for %d/%d participating agents",
                 n_fallback, n_participating,
+            )
+        if n_bypassed:
+            logger.info(
+                "[GraphTransformer] code-fence bypass: %d/%d participating agents received verbatim neighbor fences",
+                n_bypassed, n_participating,
             )
 
     @staticmethod

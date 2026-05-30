@@ -282,6 +282,7 @@ class SATADistribution(ConnectDistribution):
         embedding_dim: int = 64,
         top_k: Optional[int] = None,
         n_backup: int = 2,
+        per_receiver_k: int = 2,
         expert_pools: Optional[Dict[str, List[str]]] = None,
         pool_bonus: float = 0.5,
         initial_probability: float = 0.5,
@@ -299,6 +300,10 @@ class SATADistribution(ConnectDistribution):
         self.n_backup = n_backup
         self.pool_bonus = pool_bonus
         self.domain = domain
+        # When > 0, each non-decision receiver picks its own Top-k incoming
+        # senders (MoE-token-style, every agent guaranteed >=1 in-edge).
+        # When 0, fall back to legacy global Top-K over all non-decision edges.
+        self.per_receiver_k = max(0, int(per_receiver_k))
         # --- DeepSeek-V4 inspired predictive routing ---
         # Keep a "slow" EMA copy of routing parameters for sampling/selection,
         # while gradients still flow through the "fast" (trainable) copy used
@@ -397,7 +402,15 @@ class SATADistribution(ConnectDistribution):
         try:
             from sentence_transformers import SentenceTransformer
             self._text_encoder = SentenceTransformer('all-MiniLM-L6-v2')
-            text_dim = self._text_encoder.get_sentence_embedding_dimension()
+            # ``get_embedding_dimension`` is the new name in sentence-transformers
+            # >= 3.x; fall back to the deprecated ``get_sentence_embedding_dimension``
+            # for older versions to keep the code portable.
+            get_dim = getattr(
+                self._text_encoder,
+                'get_embedding_dimension',
+                None,
+            ) or self._text_encoder.get_sentence_embedding_dimension
+            text_dim = get_dim()
             self.text_projection = nn.Linear(text_dim, self.embedding_dim)
         except ImportError:
             warnings.warn(
@@ -616,7 +629,13 @@ class SATADistribution(ConnectDistribution):
                     raw = self._text_encoder.encode(
                         text, convert_to_tensor=True
                     )
-                emb = self.text_projection(raw.float()).to(
+                # sentence-transformers internally uses torch.inference_mode(),
+                # which produces "inference tensors" that cannot participate in
+                # autograd even after a learnable Linear is applied.  Cloning
+                # demotes them to regular tensors so text_projection's grads
+                # flow correctly.
+                raw = raw.detach().clone().float()
+                emb = self.text_projection(raw).to(
                     device=self.agent_embeddings.device,
                     dtype=self.agent_embeddings.dtype,
                 )
@@ -648,8 +667,11 @@ class SATADistribution(ConnectDistribution):
                 )
             # text_projection is always the fast / trainable path; under
             # predictive routing we still allow gradients through it via
-            # the fast branch only.
-            return self.text_projection(raw.float())
+            # the fast branch only.  Clone to demote the inference-mode
+            # tensor produced by sentence-transformers (else autograd
+            # raises "Inference tensors cannot be saved for backward").
+            raw = raw.detach().clone().float()
+            return self.text_projection(raw)
 
         if use_slow and self.predictive_routing:
             return self.default_query_embed_slow
@@ -830,22 +852,47 @@ class SATADistribution(ConnectDistribution):
                 edgelist[src].append(dst)
                 selected[gi] = 1.0
 
-            # Sparse routing for non-decision edges via Gumbel Top-K
-            non_dec_routing = sel_routing_scores[non_dec_idx]
-            n_select = min(self.top_k + self.n_backup, len(non_dec_idx))
+            if self.per_receiver_k > 0:
+                # Per-receiver Top-k (MoE-token-style): every non-decision
+                # receiver independently picks ``per_receiver_k`` incoming
+                # senders, so no agent is starved of in-edges.  Edges in this
+                # codebase are stored as (receiver, sender) → group by
+                # ``src_indices`` (= receiver index).
+                non_dec_mask = self.decision_mask < 0.5
+                for r in range(len(self.agent_ids)):
+                    cand_mask = (self.src_indices == r) & non_dec_mask
+                    candidate_idx = torch.where(cand_mask)[0]
+                    if len(candidate_idx) == 0:
+                        continue
+                    scores = sel_routing_scores[candidate_idx]
+                    gumbel = -torch.log(
+                        -torch.log(torch.rand_like(scores) + 1e-8) + 1e-8
+                    )
+                    noisy = scores + gumbel * temperature
+                    k = min(self.per_receiver_k, len(candidate_idx))
+                    _, top_local = torch.topk(noisy, k)
+                    top_global = candidate_idx[top_local]
+                    selected[top_global] = 1.0
+                    for gi in top_global:
+                        src, dst = self.potential_connections[gi.item()]
+                        edgelist[src].append(dst)
+            else:
+                # Legacy global Top-K over all non-decision edges.
+                non_dec_routing = sel_routing_scores[non_dec_idx]
+                n_select = min(self.top_k + self.n_backup, len(non_dec_idx))
 
-            gumbel = -torch.log(
-                -torch.log(torch.rand_like(non_dec_routing) + 1e-8) + 1e-8
-            )
-            noisy = non_dec_routing + gumbel * temperature
+                gumbel = -torch.log(
+                    -torch.log(torch.rand_like(non_dec_routing) + 1e-8) + 1e-8
+                )
+                noisy = non_dec_routing + gumbel * temperature
 
-            _, top_local = torch.topk(noisy, n_select)
-            top_global = non_dec_idx[top_local]
-            selected[top_global] = 1.0
+                _, top_local = torch.topk(noisy, n_select)
+                top_global = non_dec_idx[top_local]
+                selected[top_global] = 1.0
 
-            for idx in top_global:
-                src, dst = self.potential_connections[idx.item()]
-                edgelist[src].append(dst)
+                for idx in top_global:
+                    src, dst = self.potential_connections[idx.item()]
+                    edgelist[src].append(dst)
 
         # --- Gradient path: fast params produce log_prob / sparse / balance ---
         query_embed = self._encode_query(query_text, use_slow=False)
@@ -933,7 +980,24 @@ class SATADistribution(ConnectDistribution):
             src, dst = self.potential_connections[gi.item()]
             edgelist[src].append(dst)
 
-        # Sparse routing for non-decision edges
+        if self.per_receiver_k > 0:
+            # Per-receiver deterministic Top-k (no Gumbel noise).
+            non_dec_mask = self.decision_mask < 0.5
+            for r in range(len(self.agent_ids)):
+                cand_mask = (self.src_indices == r) & non_dec_mask
+                candidate_idx = torch.where(cand_mask)[0]
+                if len(candidate_idx) == 0:
+                    continue
+                scores = routing_scores[candidate_idx]
+                k = min(self.per_receiver_k, len(candidate_idx))
+                _, top_local = torch.topk(scores, k)
+                top_global = candidate_idx[top_local]
+                for gi in top_global:
+                    src, dst = self.potential_connections[gi.item()]
+                    edgelist[src].append(dst)
+            return edgelist
+
+        # Legacy global Top-K (deterministic).
         effective_k = max(1, int((self.top_k + self.n_backup) * temperature))
         n_select = min(effective_k, len(non_dec_idx))
         _, top_local = torch.topk(routing_scores[non_dec_idx], n_select)

@@ -72,10 +72,18 @@ ROLE2CONSTRAINT = {
         "Do not change function names and input variable types in tasks."
     ),
         "TestAnalyst":(
-        "You need to provide problems in the current code or solution based on the test data and possible test feedback in the question. "
-        "You need to provide additional special use cases, boundary conditions, etc. that should be paid attention to when writing code. "
-        "You can point out any potential errors in the code."
-        "I hope your reply will be more concise. Preferably within fifty words. Don’t list too many points."
+        "You verify the candidate code by writing EXECUTABLE assertions. "
+        "Output 3 to 6 concrete `assert` statements that the function must satisfy, in a single Python code block:\n"
+        "```python\n"
+        "assert function_name(args) == expected_result\n"
+        "...\n"
+        "```\n"
+        "Cover edge cases (empty/None/zero input, negatives, large or unicode values, "
+        "off-by-one boundaries, type variations) — not just the docstring examples. "
+        "Do NOT write the function implementation itself. "
+        "After the code block, in 1-2 short sentences, name the failure mode each assert is targeting. "
+        "Note: your assertions will be executed automatically against the latest candidate code, "
+        "so make sure they are syntactically valid and use the exact function signature from the task."
     ),
         "BugFixer":(
         "You need to provide modified and improved python code based on the current overall code design, algorithm framework, code implementation or test problems. "

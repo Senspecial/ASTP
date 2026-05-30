@@ -148,6 +148,7 @@ class System():
                 embedding_dim=self.sata_config.get('embedding_dim', 64),
                 top_k=self.sata_config.get('top_k', None),
                 n_backup=self.sata_config.get('n_backup', 2),
+                per_receiver_k=self.sata_config.get('per_receiver_k', 2),
                 expert_pools=self.sata_config.get('expert_pools', None),
                 pool_bonus=self.sata_config.get('pool_bonus', 0.5),
                 initial_probability=self.init_connection_probability,
