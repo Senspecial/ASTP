@@ -4,6 +4,7 @@
 import math
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 from typing import Any, List, Tuple, Dict, Optional
 import hashlib
 import random
@@ -323,11 +324,32 @@ class SATADistribution(ConnectDistribution):
             torch.randn(n_agents, embedding_dim) * 0.1
         )
         self.default_query_embed = nn.Parameter(torch.randn(embedding_dim) * 0.1)
-        # Five independent scalars for the five state-aware cross terms
-        # (src_state·q, dst_state·q, src_state·dst_state, src_state·dst_embed,
-        #  dst_state·src_embed). Splitting lets us ablate which terms matter
-        # and avoids one global gain coupling everything.
-        self.state_weights = nn.Parameter(torch.full((5,), 0.1))
+        # Small MLP head for the state-aware edge term.  Replaces the previous
+        # 5 weighted dot products (src_state·q, dst_state·q, src·dst,
+        # src_state·dst_embed, dst_state·src_embed), which had no non-linearity
+        # and capped the state-aware contribution at O(0.1/√d) per term so it
+        # could not steer routing within a 30-50 iter REINFORCE budget.
+        #
+        # Architecture:
+        #   LayerNorm(5*d, affine=False)  → standardise heterogeneous inputs
+        #   Linear(5*d → d), GELU
+        #   Linear(d → 1)                  per-edge scalar contribution
+        #
+        # ``elementwise_affine=False`` keeps LayerNorm parameter-free so the
+        # state-head Parameter set is exactly {lin1.weight, lin1.bias,
+        # lin2.weight, lin2.bias}.  At forward time we clone each of these
+        # exactly like ``agent_embeddings`` to stay safe under cross-batch
+        # pipelining (optimizer.step() between launch and backward bumps
+        # version counters; CloneBackward decouples the saved-for-backward
+        # tensor from the live Parameter).
+        state_hidden = embedding_dim
+        self.state_ln = nn.LayerNorm(
+            5 * embedding_dim, elementwise_affine=False
+        )
+        self.state_lin1 = nn.Linear(5 * embedding_dim, state_hidden)
+        self.state_lin2 = nn.Linear(state_hidden, 1)
+        with torch.no_grad():
+            self.state_lin2.bias.zero_()
 
         # Real sparse-prior init: edge_bias logit corresponds to
         # initial_probability directly (the previous `* 0.1` collapsed the
@@ -342,8 +364,16 @@ class SATADistribution(ConnectDistribution):
             torch.full((len(potential_connections),), init_logit_val)
         )
 
-        src_idx_list = [self.agent_id_to_idx[c[0]] for c in potential_connections]
-        dst_idx_list = [self.agent_id_to_idx[c[1]] for c in potential_connections]
+        # IMPORTANT: ``potential_connections`` from system.py uses the
+        # receiver-centric convention ``(receiver_id, sender_id)`` — see
+        # ``aggregate()`` where ``edgelist[receiver]`` lists its senders.
+        # We deliberately register ``src_indices`` as the **sender** index
+        # and ``dst_indices`` as the **receiver** index, matching the
+        # standard "edge src→dst" graph-theory convention.  This keeps
+        # downstream code (load balancing on receivers, per-receiver Top-K
+        # on dst, etc.) semantically correct.
+        src_idx_list = [self.agent_id_to_idx[c[1]] for c in potential_connections]
+        dst_idx_list = [self.agent_id_to_idx[c[0]] for c in potential_connections]
         self.register_buffer(
             'src_indices', torch.tensor(src_idx_list, dtype=torch.long)
         )
@@ -668,16 +698,40 @@ class SATADistribution(ConnectDistribution):
         Returns:
             routing_scores: used for Top-K selection (includes dynamic bias).
             gating_scores:  used for edge weight computation (no dynamic bias).
+
+        Convention: ``src_indices`` indexes the sender of each edge,
+        ``dst_indices`` the receiver (set in ``__init__``).  Hence
+        ``routing_bias[dst_indices]`` applies the DeepSeek-V3 style
+        receiver-side load-balancing bias to each edge.
         """
-        src_embeds = self.agent_embeddings[self.src_indices]
-        dst_embeds = self.agent_embeddings[self.dst_indices]
-        edge_bias = self.edge_bias
-        state_weights = self.state_weights
+        # Clone all learnable parameters before they enter the autograd
+        # graph. Required for cross-batch pipelining
+        # (--pipeline_depth >= 2): when batch N+1's realize() is launched
+        # while batch N is still in flight, optimizer.step() between them
+        # mutates parameters in-place via ``p.data.addcdiv_(...)`` etc.,
+        # which bumps the version counter. Any AsStrided/index view of
+        # those parameters that batch N saved for backward would then fail
+        # the version check ("expected version 0 instead").
+        #
+        # CloneBackward does not save the input tensor's value, so the
+        # gradient still flows back to the live Parameter — clones are
+        # purely a graph-decoupling trick. Cost is trivial: the SATA
+        # parameter set is only a few hundred floats total.
+        agent_embeddings = self.agent_embeddings.clone()
+        edge_bias = self.edge_bias.clone()
+
+        src_embeds = agent_embeddings[self.src_indices]
+        dst_embeds = agent_embeddings[self.dst_indices]
 
         query_embed = query_embed.to(
             device=src_embeds.device,
             dtype=src_embeds.dtype,
         )
+        # default_query_embed (Parameter) may have been passed straight
+        # through from _encode_query when no text query is supplied;
+        # clone defensively here too.
+        if query_embed is self.default_query_embed:
+            query_embed = query_embed.clone()
         # 1/sqrt(d) scaled dot-product (Transformer/MoE convention). Without
         # this, the sum of 5+ unscaled inner products easily reaches O(10),
         # sigmoid saturates, and gradients vanish on most edges.  Explicit
@@ -695,27 +749,48 @@ class SATADistribution(ConnectDistribution):
                 device=src_embeds.device,
                 dtype=src_embeds.dtype,
             )
-            src_states = agent_state_embeds[self.src_indices]
-            dst_states = agent_state_embeds[self.dst_indices]
-            state_src = (src_states * query_embed).sum(dim=1) * scale
-            state_dst = (dst_states * query_embed).sum(dim=1) * scale
-            state_pair = (src_states * dst_states).sum(dim=1) * scale
-            state_role = (src_states * dst_embeds).sum(dim=1) * scale
-            state_receiver = (dst_states * src_embeds).sum(dim=1) * scale
-            # Independent weights per cross term, so we can inspect/ablate
-            # which interactions actually drive the routing.
-            state_scores = (
-                state_weights[0] * state_src
-                + state_weights[1] * state_dst
-                + state_weights[2] * state_pair
-                + state_weights[3] * state_role
-                + state_weights[4] * state_receiver
-            )
+            # Same graph-decoupling clone as for agent_embeddings: the
+            # incoming tensor is derived from text_projection (a Linear
+            # with learnable Parameters), so views of it are subject to
+            # the same in-place-mutation version check after
+            # optimizer.step().
+            agent_state_embeds = agent_state_embeds.clone()
+            src_states = agent_state_embeds[self.src_indices]   # [E, d]
+            dst_states = agent_state_embeds[self.dst_indices]   # [E, d]
+
+            # Broadcast the per-query embedding to every edge so the MLP
+            # sees the full (src_state, dst_state, query, src_role,
+            # dst_role) context, not just pairwise inner products.
+            n_edges = src_states.size(0)
+            query_per_edge = query_embed.unsqueeze(0).expand(n_edges, -1)
+
+            state_input = torch.cat(
+                [src_states, dst_states, query_per_edge,
+                 src_embeds, dst_embeds],
+                dim=-1,
+            )  # [E, 5*d]
+            state_input = self.state_ln(state_input)  # no params, version-safe
+
+            # Functional forward with cloned Linear params: same
+            # graph-decoupling trick used for agent_embeddings above so
+            # cross-batch pipelining survives optimizer.step()'s in-place
+            # update of these weights between launch and backward.
+            w1 = self.state_lin1.weight.clone()
+            b1 = self.state_lin1.bias.clone()
+            w2 = self.state_lin2.weight.clone()
+            b2 = self.state_lin2.bias.clone()
+            h = F.linear(state_input, w1, b1)
+            h = F.gelu(h)
+            state_scores = F.linear(h, w2, b2).squeeze(-1)  # [E]
             gating_scores = gating_scores + state_scores
 
         gating_scores = gating_scores + self.pool_bonus * self.pool_mask
 
-        routing_scores = gating_scores + self.routing_bias[self.dst_indices]
+        # routing_bias is a buffer (no grad) but it is mutated in-place by
+        # _update_routing_bias() at the end of every realize() call. Under
+        # pipelining that mutation also bumps the version of any saved
+        # AsStrided view, so detach the indexed slice defensively.
+        routing_scores = gating_scores + self.routing_bias[self.dst_indices].detach()
         return routing_scores, gating_scores
 
     def _update_routing_bias(self):
@@ -798,12 +873,12 @@ class SATADistribution(ConnectDistribution):
             if self.per_receiver_k > 0:
                 # Per-receiver Top-k (MoE-token-style): every non-decision
                 # receiver independently picks ``per_receiver_k`` incoming
-                # senders, so no agent is starved of in-edges.  Edges in this
-                # codebase are stored as (receiver, sender) → group by
-                # ``src_indices`` (= receiver index).
+                # senders, so no agent is starved of in-edges.  We group by
+                # ``dst_indices`` because dst = receiver under the standard
+                # graph convention adopted in __init__.
                 non_dec_mask = self.decision_mask < 0.5
                 for r in range(len(self.agent_ids)):
-                    cand_mask = (self.src_indices == r) & non_dec_mask
+                    cand_mask = (self.dst_indices == r) & non_dec_mask
                     candidate_idx = torch.where(cand_mask)[0]
                     if len(candidate_idx) == 0:
                         continue
@@ -920,10 +995,12 @@ class SATADistribution(ConnectDistribution):
             edgelist[src].append(dst)
 
         if self.per_receiver_k > 0:
-            # Per-receiver deterministic Top-k (no Gumbel noise).
+            # Per-receiver deterministic Top-k (no Gumbel noise).  Group by
+            # ``dst_indices`` since dst = receiver under the graph
+            # convention adopted in __init__.
             non_dec_mask = self.decision_mask < 0.5
             for r in range(len(self.agent_ids)):
-                cand_mask = (self.src_indices == r) & non_dec_mask
+                cand_mask = (self.dst_indices == r) & non_dec_mask
                 candidate_idx = torch.where(cand_mask)[0]
                 if len(candidate_idx) == 0:
                     continue

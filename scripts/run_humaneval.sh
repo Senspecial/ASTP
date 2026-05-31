@@ -23,6 +23,11 @@ nohup python3 -u experiment/run_humaneval.py \
   --alpha1 0.01 \
   --alpha2 0.005 \
   --round_adaptive True \
+  --sata_use_text_embeddings True \
+  --sata_ensemble_n 3 \
+  --sata_eval_temperature 1.3 \
+  --max_tokens 2048 \
+  --pipeline_depth 2 \
   --seed 42 \
   >> "$LOG_FILE" 2>&1 &
 

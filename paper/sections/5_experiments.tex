@@ -100,4 +100,22 @@ Beyond final task scores, \samas{} produces analyzable communication structures.
 \subsection{Scalability Analysis}
 \label{sec:scalability_analysis}
 
-Scalability should be evaluated across random seeds, edge budgets $\K$, communication rounds $\T$, and agent set sizes. This analysis should vary the number of agents and the size of the candidate edge space to test whether \sata{} can maintain sparse, balanced communication as the potential topology grows. These experiments are especially important for separating the benefit of adaptive routing from the effect of simply adding more agents or more communication edges.
+A central claim of \samas{} is that its benefit comes from \emph{adaptive sparse routing} rather than from simply enlarging the agent set or the candidate edge space. We therefore study how communication cost grows as the system scales along two axes: the number of agents $N$ and the number of communication rounds $\T$. Following the running-time protocol of MPAS~\citep{yu2026mpas}, we report the average wall-clock time per communication round on SVAMP and MultiArith, and compare \samas{} against two learnable-topology systems, MPAS~\citep{yu2026mpas} and ARG-DESIGNER~\citep{li2026argdesigner}. For the agent-scaling study we vary $N\in\{3,5,7,9,11\}$ at $\T{=}2$; for the round-scaling study we vary $\T\in\{1,2,3,4\}$ at a fixed agent set. All methods share the same backbone and evaluation split, so differences reflect only how many channels each topology activates.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/Figure_scal_agents.png}\\
+{\footnotesize (a) Scaling the number of agents ($\T{=}2$).}
+\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/Figure_scal_rounds.png}\\
+{\footnotesize (b) Scaling communication rounds $\T$.}
+\end{minipage}
+\caption{Scalability of \samas{} measured by average time per communication round on SVAMP (left panel of each pair) and MultiArith (right panel). As the agent set grows in (a), MPAS and ARG-DESIGNER incur a steeper cost in the candidate edge space, whereas \samas{} grows sub-quadratically and remains the cheapest while retaining adaptive routing. In (b), cost grows roughly linearly with $\T$ for all methods, and \samas{} consistently shows the smallest slope.}
+\label{fig:scalability}
+\end{figure}
+
+\Cref{fig:scalability}(a) shows that the cost of MPAS and ARG-DESIGNER rises more steeply as $N$ increases, since denser or less state-adaptive communication activates more channels in the $N(N{-}1)$ candidate edge space. In contrast, \samas{} activates only a small per-receiver set of channels, so its cost grows sub-quadratically and stays lowest while preserving state-conditioned routing. \Cref{fig:scalability}(b) shows that, with a fixed agent set, the per-round cost grows approximately linearly with $\T$ for all methods, and \samas{} attains the lowest slope. Together, these trends indicate that \sata{} keeps communication sparse and balanced as the potential topology grows, separating the benefit of adaptive routing from the effect of merely adding agents or rounds.

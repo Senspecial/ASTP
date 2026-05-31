@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1777971269.30967 "main.aux" "main.bbl" "main" 1777971271.33779 0
+["bibtex main"] 1780207972.47653 "main.aux" "main.bbl" "main" 1780207974.66269 0
   "./references.bib" 1777911924.72847 24554 aed7ac9dd10aaa3932d048b24b94362e ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "main.aux" 1777971271.24024 21398 41ca911f0bd67177f71125901365a5d3 "pdflatex"
+  "main.aux" 1780207974.55953 22638 4a90462c0bb1956e6de3205bde8867cd "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1777971269.3282 "main.tex" "main.pdf" "main" 1777971271.33798 0
+["pdflatex"] 1780207972.496 "main.tex" "main.pdf" "main" 1780207974.66291 0
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1764313776 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/helvetic/phvr8r.tfm" 1136768653 4712 9ef4d7d106579d4b136e1529e1a4533c ""
@@ -45,9 +45,11 @@
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1248133631 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb" 1248133631 37912 77d683123f92148345f3fc36a38d9ab1 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb" 1248133631 36281 c355509802a035cadc5f15869451dcee ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1248133631 35469 70d41d2b9ea31d5d813066df7c99281c ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb" 1248133631 31809 8670ca339bf94e56da1fc21c80635e2a ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1248133631 32762 224316ccc9ad3ca0423a14971cfa7fc1 ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1248133631 32726 0a1aea6fcd6468ee2cf64d891f5c43c8 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1248133631 32716 08e384dc442464e7285e891af9f45947 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1248133631 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
@@ -149,18 +151,20 @@
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1777461851 6490799 c82f86af936d1c2834806001f7a7b4a5 ""
   "figures/Figure1.png" 1777954522.27109 609761 1a7c3d71e4b54511dc5234273238e979 ""
   "figures/Figure2.png" 1777913964.16448 933719 6b448943a7dc637a6ddb1358963d2fdb ""
-  "figures/Figure3.png" 1777968658.99912 114544 d54d9c75377b2df6f5e969a4d08e9ede ""
-  "main.aux" 1777971271.24024 21398 41ca911f0bd67177f71125901365a5d3 "pdflatex"
-  "main.bbl" 1777971269.32525 12866 b356169e66b110590d003068686f0aec "bibtex main"
+  "figures/Figure3.png" 1780131645.59656 124269 7fecb9649494dcda049414f53e329e6c ""
+  "figures/Figure_scal_agents.png" 1780207938.23766 79812 1d16883995b08abba88e2927f3494fee ""
+  "figures/Figure_scal_rounds.png" 1780207938.37366 82365 ee418a97b85025fe1f01ca6fc56ad034 ""
+  "main.aux" 1780207974.55953 22638 4a90462c0bb1956e6de3205bde8867cd "pdflatex"
+  "main.bbl" 1780207972.49254 12866 b356169e66b110590d003068686f0aec "bibtex main"
   "main.tex" 1777971004.82113 1005 44df29fd391bb9a61869f8c812908643 ""
   "math_commands.tex" 1777568541.83721 1234 c0fee6f07175aa5d4e7fbbe98c96cafb ""
   "neurips_2026.sty" 1777464121.63738 13462 818d80447f57703e59b8270885421e82 ""
-  "sections/0_abstract.tex" 1777954174.34028 1358 897fc44c33daca66de701809c30d403a ""
+  "sections/0_abstract.tex" 1777972554.28787 1379 abc24ab3a65f1906ac6d3dc5027825ff ""
   "sections/1_introduction.tex" 1777964333.79015 5032 55bc7017e4cf7430d1f8df8a7d63293c ""
   "sections/2_related_work.tex" 1777962168.3047 4407 791137a584a42fabb2ceb301d7740875 ""
   "sections/3_problem.tex" 1777962741.25871 6737 6a30c85273c013d32b6f915a7e36ee27 ""
   "sections/4_method.tex" 1777963351.70559 10926 3c7aa4012b979b6679790a648c47401c ""
-  "sections/5_experiments.tex" 1777971239.98435 11095 68bc45df165f963ab62de806c2023ca5 ""
+  "sections/5_experiments.tex" 1780207962.11458 13194 c50854e53abb2f7d0aad09b9888593c0 ""
   "sections/6_conclusion.tex" 1777910915.80793 1813 0832f2e2d515011872c523bc347571c6 ""
   "sections/A_appendix.tex" 1777911475.01501 6540 c335b9fa4fdba4810b615cef76efd6be ""
   (generated)

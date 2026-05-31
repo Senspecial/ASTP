@@ -1,4 +1,5 @@
 import asyncio
+import atexit
 from dataclasses import asdict
 from typing import List, Union, Optional, Dict, Any
 
@@ -20,6 +21,49 @@ TZ_EXTRA_BODY: Dict[str, Any] = {"top_k": 50, "repetition_penalty": 1.05}
 TZ_EXTRA_HEADERS: Dict[str, str] = {"header_key_1": "header_value_1"}
 
 
+# --- Persistent client pool (avoids per-call TLS handshake + GC-time
+# ``Event loop is closed`` warnings from short-lived httpx clients). ---
+_TZ_ACLIENT: Optional[AsyncOpenAI] = None
+_TZ_SCLIENT: Optional[OpenAI] = None
+
+
+def _get_tz_aclient() -> AsyncOpenAI:
+    global _TZ_ACLIENT
+    if _TZ_ACLIENT is None:
+        _TZ_ACLIENT = AsyncOpenAI(api_key=TZ_API_KEY, base_url=TZ_BASE_URL)
+    return _TZ_ACLIENT
+
+
+def _get_tz_sclient() -> OpenAI:
+    global _TZ_SCLIENT
+    if _TZ_SCLIENT is None:
+        _TZ_SCLIENT = OpenAI(api_key=TZ_API_KEY, base_url=TZ_BASE_URL)
+    return _TZ_SCLIENT
+
+
+def _close_tz_clients() -> None:
+    global _TZ_ACLIENT, _TZ_SCLIENT
+    if _TZ_SCLIENT is not None:
+        try:
+            _TZ_SCLIENT.close()
+        except Exception:
+            pass
+        _TZ_SCLIENT = None
+    if _TZ_ACLIENT is not None:
+        try:
+            loop = asyncio.new_event_loop()
+            try:
+                loop.run_until_complete(_TZ_ACLIENT.close())
+            finally:
+                loop.close()
+        except Exception:
+            pass
+        _TZ_ACLIENT = None
+
+
+atexit.register(_close_tz_clients)
+
+
 def tz_ds_chat(
     model: str,
     messages: List[LLM_Message],
@@ -31,7 +75,7 @@ def tz_ds_chat(
     if messages[0].content == '$skip$':
         return ''
 
-    client = OpenAI(api_key=TZ_API_KEY, base_url=TZ_BASE_URL)
+    client = _get_tz_sclient()
 
     formated_messages = [asdict(message) for message in messages]
     response = client.chat.completions.create(
@@ -67,7 +111,7 @@ async def tz_ds_achat(
     if messages[0].content == '$skip$':
         return ''
 
-    aclient = AsyncOpenAI(api_key=TZ_API_KEY, base_url=TZ_BASE_URL)
+    aclient = _get_tz_aclient()
 
     formated_messages = [asdict(message) for message in messages]
     try:

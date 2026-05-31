@@ -359,7 +359,15 @@ class System():
                    edgelist: Optional[Dict[str, List[str]]] = None,
                    return_routing_stats: bool = False,
                    sample_routing: bool = False,
+                   routing_scale: float = 1.0,
                    ):
+        """
+        ``routing_scale`` multiplicatively scales the per-round routing
+        temperature.  Use values > 1 at evaluation time when ``sample_routing``
+        is True to inject more diversity across independent ensemble runs;
+        without this, the per-round schedule decays to ~0.3 and Gumbel noise
+        is too weak to produce meaningfully different topologies across runs.
+        """
         state_adaptive_sata = (
             edgelist is None and isinstance(self.connection_dist, SATADistribution)
         )
@@ -390,7 +398,7 @@ class System():
             messages = await self.message_generation(task_id, raw_inputs, answers)
 
             if state_adaptive_sata:
-                temp = self._get_round_temperature(t)
+                temp = self._get_round_temperature(t) * float(routing_scale)
                 if sample_routing:
                     round_edgelist, log_prob, sparse, balance, entropy = self.connection_dist.realize(
                         query_text=raw_inputs.task,

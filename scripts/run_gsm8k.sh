@@ -10,10 +10,10 @@ echo "Started at: $(date)" | tee -a "$LOG_FILE"
 
 nohup python3 -u experiment/run_gsm8k.py \
   --mode SATASystem \
-  --model_name tz-ds-v4 \
+  --model_name gpt-4o-mini \
   --aggregation_strategy GraphTransformer \
   --domain gsm8k \
-  --num_iterations 30 \
+  --num_iterations 200 \
   --batch_size 4 \
   --rounds 2 \
   --sata_embedding_dim 64 \
@@ -23,6 +23,11 @@ nohup python3 -u experiment/run_gsm8k.py \
   --alpha1 0.01 \
   --alpha2 0.005 \
   --round_adaptive True \
+  --sata_use_text_embeddings True \
+  --sata_ensemble_n 3 \
+  --sata_eval_temperature 1.3 \
+  --max_tokens 800 \
+  --pipeline_depth 2 \
   --seed 42 \
   >> "$LOG_FILE" 2>&1 &
 

@@ -87,11 +87,20 @@ def parse_args():
     parser.add_argument('--sata_bias_step', type=float, default=0.01,
                         help='SATA: dynamic routing bias step size for load balancing (DeepSeek-V3 style)')
 
+    parser.add_argument('--sata_eval_temperature', type=float, default=1.3,
+                        help='Multiplicative scale on the per-round routing temperature used during ensemble '
+                             'evaluation (sata_ensemble_n>1). Higher values inject more Gumbel noise so that '
+                             'independent runs produce meaningfully different topologies. Ignored when '
+                             'sata_ensemble_n=1. Try 1.3-1.5; 1.0 disables the boost.')
+
     parser.add_argument('--sata_ensemble_n', type=int, default=1,
                         help='Eval-time topology-level self-consistency: run N stochastic SATA topologies per '
                              'test question and majority-vote the postprocessed answer. 1 = single deterministic '
                              'inference (default). Try 5 for a large free-lunch accuracy boost at Nx LLM cost.')
 
+
+    parser.add_argument('--round_adaptive', type=str2bool, default=False,
+                        help='Enable round-adaptive topology (progressive sparsification)')
 
     parser.add_argument('--beta_entropy', type=float, default=0.0,
                         help='Coefficient for the per-edge Bernoulli entropy bonus added to the policy loss. '
@@ -101,6 +110,15 @@ def parse_args():
     parser.add_argument('--grad_clip', type=float, default=1.0,
                         help='Max-norm gradient clipping applied to the topology distribution before optimizer step. '
                              '0 disables. Default 1.0.')
+
+    parser.add_argument('--max_tokens', type=int, default=400,
+                        help='Per-LLM-call max output tokens (sets LLM.DEFAULT_MAX_TOKENS). '
+                             'MMLU default 400 (multi-choice + brief justification).')
+
+    parser.add_argument('--pipeline_depth', type=int, default=2,
+                        help='Cross-batch pipelining depth for training. depth=1 disables; '
+                             'depth=N keeps up to N batches LLM calls in flight at once. '
+                             'See run_humaneval.py for details. Default 2.')
 
     parser.add_argument('--seed', type=int, default=42,
                         help='Global random seed for reproducibility. Default 42')
@@ -115,6 +133,9 @@ async def main():
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
+
+    from mpma.llm.llm import LLM
+    LLM.DEFAULT_MAX_TOKENS = int(args.max_tokens)
 
     datetime_str = datetime.datetime.now().strftime("%m-%d-%H-%M")
 
@@ -183,6 +204,7 @@ async def main():
             rounds=args.rounds,
             topology_mode=topology_mode,
             sata_config=sata_config,
+            round_adaptive=args.round_adaptive,
         )
 
     download()
@@ -242,7 +264,8 @@ async def main():
     elif mode == 'OptimizedSystem':
         lr = 0.1
         edge_probs = await evaluator.optimize_system(num_iters=num_iters, lr=lr, batch_size=batch_size, alpha1=args.alpha1, alpha2=args.alpha2,
-                                                      beta_entropy=args.beta_entropy, grad_clip=args.grad_clip)
+                                                      beta_entropy=args.beta_entropy, grad_clip=args.grad_clip,
+                                                      pipeline_depth=args.pipeline_depth)
         score = await evaluator.evaluate_system(
             mode='external_edge_probs',
             edge_probs=edge_probs,
@@ -258,12 +281,14 @@ async def main():
             num_iters=num_iters, lr=lr, batch_size=batch_size,
             alpha1=sata_alpha1, alpha2=sata_alpha2,
             beta_entropy=sata_beta_entropy, grad_clip=args.grad_clip,
+            pipeline_depth=args.pipeline_depth,
         )
         score = await evaluator.evaluate_system(
             mode='sata_system',
             limit_questions=limit_questions,
             batch_size=batch_size,
             n_ensemble=args.sata_ensemble_n,
+            eval_temperature_scale=args.sata_eval_temperature,
         )
     else:
         raise Exception(f"Unsupported mode {mode}")

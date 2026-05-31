@@ -1,5 +1,6 @@
 import os
 import asyncio
+import collections
 import pandas as pd
 from typing import Iterable, Optional, Iterator, Union, Literal, List, Dict, Any
 from tqdm import tqdm
@@ -18,6 +19,45 @@ from mpma.utils.log import result_logger
 from experiment.evaluator.datasets.base_dataset import BaseDataset
 from experiment.evaluator.accuracy import Accuracy
 
+
+# --- SATA learnable-parameter diagnostic ---------------------------------
+def sata_param_snapshot(connection_dist) -> Dict[str, float]:
+    """Per-Parameter L2-norm snapshot of the SATA distribution.
+
+    Used to diagnose whether REINFORCE is actually moving the state-aware
+    MLP head: if ``state_lin1.weight`` / ``state_lin2.weight`` barely
+    change between start and end of training, the state branch is dead
+    weight and there is no point in shipping it. Returns ``{}`` for non-
+    SATA topologies.
+    """
+    if not isinstance(connection_dist, SATADistribution):
+        return {}
+    snap: Dict[str, float] = {}
+    for name, p in connection_dist.named_parameters():
+        snap[name] = float(p.detach().norm().item())
+    return snap
+
+
+def print_sata_param_diff(
+    before: Dict[str, float],
+    after: Dict[str, float],
+    header: str = "SATA parameter L2-norm change (init -> final)",
+) -> None:
+    """Pretty-print before/after norm comparison for SATA parameters."""
+    if not before or not after:
+        return
+    print(f"\n=== {header} ===")
+    keys = sorted(set(before) | set(after))
+    for k in keys:
+        b = before.get(k, float('nan'))
+        a = after.get(k, float('nan'))
+        if b > 0 and not math.isnan(b):
+            ratio = (a - b) / b
+            marker = " *" if abs(ratio) > 0.05 else ""
+            print(f"  {k:32s} {b:9.4f} -> {a:9.4f}  ({ratio:+.2%}){marker}")
+        else:
+            print(f"  {k:32s} {b:9.4f} -> {a:9.4f}")
+    print()
 
 
 class Evaluator():
@@ -90,6 +130,7 @@ class Evaluator():
             limit_questions: Optional[int] = None,
             batch_size: int = 4,
             n_ensemble: int = 1,
+            eval_temperature_scale: float = 1.0,
     ) -> float:
 
         from collections import Counter
@@ -161,6 +202,7 @@ class Evaluator():
                         tasks.append(self._system.arun(
                             raw_inputs, None,
                             sample_routing=use_ensemble,
+                            routing_scale=eval_temperature_scale if use_ensemble else 1.0,
                         ))
                     else:
                         assert edgelist is not None, "edgelist is None"
@@ -238,6 +280,7 @@ class Evaluator():
             alpha2: float = 0.0,
             beta_entropy: float = 0.0,
             grad_clip: float = 1.0,
+            pipeline_depth: int = 1,
     ) -> torch.Tensor:
 
         assert self._system is not None
@@ -261,25 +304,38 @@ class Evaluator():
             self._system.connection_dist, SATADistribution
         )
 
-        edge_probs = None
-        total_time = 0
-        for i_batch in range(num_iters):
-            self._system.flush_memory()
-            i_batch_info = f"Training batch: {i_batch+1}/{num_iters}"
-            print(i_batch_info, end=" | ")
+        # Snapshot SATA-head parameter norms so we can diff init vs final
+        # at the end of training and tell whether REINFORCE actually
+        # moved the state-aware MLP.
+        sata_snapshot_before = sata_param_snapshot(self._system.connection_dist)
 
-            start_ts = time.time()
+        # --- Cross-batch pipelining --------------------------------------
+        # When ``pipeline_depth >= 2`` we eagerly launch the LLM calls for
+        # the next ``depth-1`` batches while we are still computing the
+        # gradient step for the current one. With ``depth=1`` this reduces
+        # to the original sequential schedule. Higher depth = more LLM
+        # latency hidden behind backward/optimizer.step, at the cost of
+        # log_prob staleness (samples used for batch t carry parameters
+        # from up to ``depth-1`` steps ago — fine for REINFORCE in
+        # practice; this is the asynchronous-actor pattern).
+        depth = max(1, int(pipeline_depth))
 
-            tasks = []
-            log_probs = []
-            sparse_losses = []
-            balance_losses = []
-            entropies = []
-            correct_answers = []
-            for i_record, record in zip(range(batch_size), loader):
+        def _launch_one_batch() -> Dict[str, Any]:
+            records_ = []
+            correct_answers_ = []
+            tasks_ = []
+            log_probs_static: List[torch.Tensor] = []
+            sparse_losses_static: List[torch.Tensor] = []
+            balance_losses_static: List[torch.Tensor] = []
+            entropies_static: List[torch.Tensor] = []
+            for _ in range(batch_size):
+                try:
+                    record = next(loader)
+                except StopIteration:
+                    break
                 input_dict = dataset.record_to_system_input(record)
                 if is_sata:
-                    tasks.append(self._system.arun(
+                    tasks_.append(self._system.arun(
                         input_dict,
                         None,
                         return_routing_stats=True,
@@ -288,13 +344,49 @@ class Evaluator():
                 else:
                     edgelist, log_prob, sparse, balance, entropy = \
                         self._system.connection_dist.realize()
-                    tasks.append(self._system.arun(input_dict, edgelist))
-                    log_probs.append(log_prob)
-                    sparse_losses.append(sparse)
-                    balance_losses.append(balance)
-                    entropies.append(entropy)
-                correct_answers.append(dataset.record_to_target_answer(record))
-            answers_batch = await asyncio.gather(*tasks)
+                    tasks_.append(self._system.arun(input_dict, edgelist))
+                    log_probs_static.append(log_prob)
+                    sparse_losses_static.append(sparse)
+                    balance_losses_static.append(balance)
+                    entropies_static.append(entropy)
+                records_.append(record)
+                correct_answers_.append(dataset.record_to_target_answer(record))
+            gather_task = asyncio.ensure_future(asyncio.gather(*tasks_))
+            return {
+                "records": records_,
+                "correct_answers": correct_answers_,
+                "gather_task": gather_task,
+                "log_probs": log_probs_static,
+                "sparse_losses": sparse_losses_static,
+                "balance_losses": balance_losses_static,
+                "entropies": entropies_static,
+                "launch_ts": time.time(),
+            }
+
+        pipeline: collections.deque = collections.deque()
+
+        edge_probs = None
+        total_time = 0
+        for i_batch in range(num_iters):
+            # Top up the pipeline so that at most ``depth`` batches are in
+            # flight at once. Never schedule beyond ``num_iters``.
+            while (len(pipeline) < depth
+                   and i_batch + len(pipeline) < num_iters):
+                pipeline.append(_launch_one_batch())
+
+            i_batch_info = f"Training batch: {i_batch+1}/{num_iters}"
+            print(i_batch_info, end=" | ")
+
+            state = pipeline.popleft()
+            start_ts = state["launch_ts"]
+
+            answers_batch = await state["gather_task"]
+            log_probs = state["log_probs"]
+            sparse_losses = state["sparse_losses"]
+            balance_losses = state["balance_losses"]
+            entropies = state["entropies"]
+            correct_answers = state["correct_answers"]
+
             if is_sata:
                 routing_outputs = answers_batch
                 answers_batch = []
@@ -392,6 +484,14 @@ class Evaluator():
 
         # if edge_probs is not None:
         #    self._print_conns(edge_probs, save_to_file=True)
+
+        # Free the accumulated per-task memory now that all batches are
+        # consumed. The pipelined schedule deliberately skips the
+        # per-iteration flush because it would wipe in-flight batches.
+        self._system.flush_memory()
+
+        sata_snapshot_after = sata_param_snapshot(self._system.connection_dist)
+        print_sata_param_diff(sata_snapshot_before, sata_snapshot_after)
 
         print("Done!")
         self._logger.get_train_time(total_time)

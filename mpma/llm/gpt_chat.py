@@ -1,4 +1,5 @@
 import asyncio
+import atexit
 import os
 from dataclasses import asdict
 from typing import List, Union, Optional
@@ -26,6 +27,71 @@ for i in range(10):
         OPENAI_API_KEYS.append(os.getenv(f"OPENAI_API_KEY{i}"))
 
 
+# --- Persistent async client pool ----------------------------------------
+# Creating a fresh ``AsyncOpenAI`` for every LLM call wastes ~50-200ms on
+# TLS handshake / connection-pool setup and produces a flood of
+# ``Event loop is closed`` warnings at shutdown (httpx's GC-time aclose
+# touches the loop after asyncio.run() has already closed it). We cache one
+# AsyncOpenAI per (api_key, base_url) so the underlying httpx connection
+# pool stays warm and shutdown is clean.
+_aclient_cache: Dict[str, AsyncOpenAI] = {}
+_sclient_cache: Dict[str, OpenAI] = {}
+
+
+def _get_aclient(api_key: Optional[str] = None, base_url: Optional[str] = None) -> AsyncOpenAI:
+    key = f"{api_key or 'default'}|{base_url or 'default'}"
+    if key not in _aclient_cache:
+        kwargs: Dict[str, Any] = {}
+        if api_key is not None:
+            kwargs['api_key'] = api_key
+        if base_url is not None:
+            kwargs['base_url'] = base_url
+        _aclient_cache[key] = AsyncOpenAI(**kwargs)
+    return _aclient_cache[key]
+
+
+def _get_sclient(api_key: Optional[str] = None, base_url: Optional[str] = None) -> OpenAI:
+    key = f"{api_key or 'default'}|{base_url or 'default'}"
+    if key not in _sclient_cache:
+        kwargs: Dict[str, Any] = {}
+        if api_key is not None:
+            kwargs['api_key'] = api_key
+        if base_url is not None:
+            kwargs['base_url'] = base_url
+        _sclient_cache[key] = OpenAI(**kwargs)
+    return _sclient_cache[key]
+
+
+def _close_clients() -> None:
+    """Best-effort sync close of cached httpx clients at interpreter exit."""
+    for client in list(_sclient_cache.values()):
+        try:
+            client.close()
+        except Exception:
+            pass
+    _sclient_cache.clear()
+    # AsyncOpenAI.close() is a coroutine. Try to flush via a fresh loop
+    # only if the running loop is already shut down (typical at exit).
+    if not _aclient_cache:
+        return
+    try:
+        loop = asyncio.new_event_loop()
+        try:
+            for client in list(_aclient_cache.values()):
+                try:
+                    loop.run_until_complete(client.close())
+                except Exception:
+                    pass
+        finally:
+            loop.close()
+    except Exception:
+        pass
+    _aclient_cache.clear()
+
+
+atexit.register(_close_clients)
+
+
 def gpt_chat(
     model: str,
     messages: List[LLM_Message],
@@ -37,13 +103,11 @@ def gpt_chat(
     if messages[0].content == '$skip$':
         return ''
 
-    api_kwargs: Dict[str, Any]
     if model == "lmstudio":
-        api_kwargs = dict(base_url=LM_STUDIO_URL)
+        client = _get_sclient(base_url=LM_STUDIO_URL)
     else:
         api_key = random.sample(OPENAI_API_KEYS, 1)[0]
-        api_kwargs = dict(api_key=api_key)
-    client = OpenAI(**api_kwargs)
+        client = _get_sclient(api_key=api_key)
 
     formated_messages = [asdict(message) for message in messages]
     response = client.chat.completions.create(model=model,
@@ -76,13 +140,11 @@ async def gpt_achat(
     if messages[0].content == '$skip$':
         return '' 
 
-    api_kwargs: Dict[str, Any]
     if model == "lmstudio":
-        api_kwargs = dict(base_url=LM_STUDIO_URL)
+        aclient = _get_aclient(base_url=LM_STUDIO_URL)
     else:
         api_key = random.sample(OPENAI_API_KEYS, 1)[0]
-        api_kwargs = dict(api_key=api_key)
-    aclient = AsyncOpenAI(**api_kwargs)
+        aclient = _get_aclient(api_key=api_key)
 
     formated_messages = [asdict(message) for message in messages]
     try:

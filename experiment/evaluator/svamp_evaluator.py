@@ -1,5 +1,6 @@
 import os
 import asyncio
+import collections
 import pandas as pd
 from typing import Iterable, Optional, Iterator, Union, Literal, List, Dict, Any
 from tqdm import tqdm
@@ -17,6 +18,7 @@ from mpma.optimizer.edge_optimizer.parameterization import SATADistribution
 from mpma.utils.log import result_logger
 from experiment.evaluator.accuracy import Accuracy
 from experiment.evaluator.datasets.svamp_dataset import svamp_get_predict, record_to_system_input
+from experiment.evaluator.evaluator import sata_param_snapshot, print_sata_param_diff
 
 class Evaluator():
     def __init__(
@@ -85,6 +87,7 @@ class Evaluator():
             limit_questions: Optional[int] = None,
             batch_size: int = 4,
             n_ensemble: int = 1,
+            eval_temperature_scale: float = 1.0,
     ) -> float:
 
         from collections import Counter
@@ -164,6 +167,7 @@ class Evaluator():
                         tasks.append(self._system.arun(
                             raw_inputs, None,
                             sample_routing=use_ensemble,
+                            routing_scale=eval_temperature_scale if use_ensemble else 1.0,
                         ))
                     else:
                         assert edgelist is not None, "edgelist is None"
@@ -224,6 +228,7 @@ class Evaluator():
             alpha2: float = 0.0,
             beta_entropy: float = 0.0,
             grad_clip: float = 1.0,
+            pipeline_depth: int = 1,
     ) -> torch.Tensor:
 
         assert self._system is not None
@@ -245,25 +250,27 @@ class Evaluator():
 
         is_sata = isinstance(self._system.connection_dist, SATADistribution)
 
-        edge_probs = None
-        total_time = 0
-        for i_batch in range(num_iters):
-            self._system.flush_memory()
-            i_batch_info = f"Training batch: {i_batch+1}/{num_iters}"
-            print(i_batch_info, end=" | ")
+        # Snapshot SATA-head parameter norms so we can diff init vs final.
+        sata_snapshot_before = sata_param_snapshot(self._system.connection_dist)
 
-            start_ts = time.time()
+        # See evaluator.py for pipelining rationale.
+        depth = max(1, int(pipeline_depth))
 
-            tasks = []
-            log_probs = []
-            sparse_losses = []
-            balance_losses = []
-            entropies = []
-            correct_answers = []
-            for i_record, record in zip(range(batch_size), loader):
+        def _launch_one_batch() -> Dict[str, Any]:
+            correct_answers_ = []
+            tasks_ = []
+            log_probs_static: List[torch.Tensor] = []
+            sparse_losses_static: List[torch.Tensor] = []
+            balance_losses_static: List[torch.Tensor] = []
+            entropies_static: List[torch.Tensor] = []
+            for _ in range(batch_size):
+                try:
+                    record = next(loader)
+                except StopIteration:
+                    break
                 input_dict = record_to_system_input(record)
                 if is_sata:
-                    tasks.append(self._system.arun(
+                    tasks_.append(self._system.arun(
                         input_dict,
                         None,
                         return_routing_stats=True,
@@ -271,13 +278,45 @@ class Evaluator():
                     ))
                 else:
                     edgelist, log_prob, sparse, balance, entropy = self._system.connection_dist.realize()
-                    tasks.append(self._system.arun(input_dict, edgelist))
-                    log_probs.append(log_prob)
-                    sparse_losses.append(sparse)
-                    balance_losses.append(balance)
-                    entropies.append(entropy)
-                correct_answers.append(record["answer"])
-            answers_batch = await asyncio.gather(*tasks)
+                    tasks_.append(self._system.arun(input_dict, edgelist))
+                    log_probs_static.append(log_prob)
+                    sparse_losses_static.append(sparse)
+                    balance_losses_static.append(balance)
+                    entropies_static.append(entropy)
+                correct_answers_.append(record["answer"])
+            gather_task = asyncio.ensure_future(asyncio.gather(*tasks_))
+            return {
+                "correct_answers": correct_answers_,
+                "gather_task": gather_task,
+                "log_probs": log_probs_static,
+                "sparse_losses": sparse_losses_static,
+                "balance_losses": balance_losses_static,
+                "entropies": entropies_static,
+                "launch_ts": time.time(),
+            }
+
+        pipeline: collections.deque = collections.deque()
+
+        edge_probs = None
+        total_time = 0
+        for i_batch in range(num_iters):
+            while (len(pipeline) < depth
+                   and i_batch + len(pipeline) < num_iters):
+                pipeline.append(_launch_one_batch())
+
+            i_batch_info = f"Training batch: {i_batch+1}/{num_iters}"
+            print(i_batch_info, end=" | ")
+
+            state = pipeline.popleft()
+            start_ts = state["launch_ts"]
+
+            answers_batch = await state["gather_task"]
+            log_probs = state["log_probs"]
+            sparse_losses = state["sparse_losses"]
+            balance_losses = state["balance_losses"]
+            entropies = state["entropies"]
+            correct_answers = state["correct_answers"]
+
             if is_sata:
                 routing_outputs = answers_batch
                 answers_batch = []
@@ -345,6 +384,13 @@ class Evaluator():
             print(accuracy_info, end=" | ")
             print(loss_info)
             self._logger.get_train_batch_record(i_batch_info+" | "+accuracy_info+" | "+loss_info)
+
+        # Free the accumulated per-task memory now that all batches are
+        # consumed (pipelined schedule skips per-iter flush).
+        self._system.flush_memory()
+
+        sata_snapshot_after = sata_param_snapshot(self._system.connection_dist)
+        print_sata_param_diff(sata_snapshot_before, sata_snapshot_after)
 
         print("Done!")
         self._logger.get_train_time(total_time)

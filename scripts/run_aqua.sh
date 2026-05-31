@@ -10,7 +10,7 @@ echo "Started at: $(date)" | tee -a "$LOG_FILE"
 
 nohup python3 -u experiment/run_aqua.py \
   --mode SATASystem \
-  --model_name tz-ds-v4 \
+  --model_name gpt-4o-mini \
   --aggregation_strategy GraphTransformer \
   --domain aqua \
   --num_iterations 30 \
@@ -23,6 +23,11 @@ nohup python3 -u experiment/run_aqua.py \
   --alpha1 0.01 \
   --alpha2 0.005 \
   --round_adaptive True \
+  --sata_use_text_embeddings True \
+  --sata_ensemble_n 3 \
+  --sata_eval_temperature 1.3 \
+  --max_tokens 1000 \
+  --pipeline_depth 2 \
   --seed 42 \
   >> "$LOG_FILE" 2>&1 &
 
