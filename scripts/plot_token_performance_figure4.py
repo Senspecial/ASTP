@@ -38,7 +38,7 @@ METHOD_CATEGORY = {
     "Random Graph": "Fixed MAS",
     "LLM-Debate": "Debate MAS",
     "G-Designer": "Learnable MAS",
-    "ARG-DESIGNER": "Learnable MAS",
+    "ARG-Designer": "Learnable MAS",
     "MPAS": "Learnable MAS",
     "SAMAS": "Ours",
 }
@@ -51,7 +51,7 @@ METHOD_STYLE = {
     "Random Graph": {"color": "#59A14F"},
     "LLM-Debate": {"color": "#F28E2B"},
     "G-Designer": {"color": "#8CD17D"},
-    "ARG-DESIGNER": {"color": "#499894"},
+    "ARG-Designer": {"color": "#499894"},
     "MPAS": {"color": "#9D7660"},
     "SAMAS": {"color": "#E15759"},
 }
@@ -64,7 +64,7 @@ DISPLAY_NAME = {
 LABEL_OFFSETS = {
     "SAMAS": (6, 8, "left"),
     "G-Designer": (6, -8, "left"),
-    "ARG-DESIGNER": (6, 8, "left"),
+    "ARG-Designer": (6, 8, "left"),
     "MPAS": (6, -8, "left"),
     "LLM-Debate": (-8, 6, "right"),
     "Complete Graph": (-8, -8, "right"),
@@ -74,15 +74,15 @@ LABEL_OFFSETS = {
 }
 
 DATASET_LABEL_OFFSETS = {
-    ("AQUA", "ARG-DESIGNER"): (8, 8, "left"),
+    ("AQUA", "ARG-Designer"): (8, 8, "left"),
     ("AQUA", "G-Designer"): (8, -10, "left"),
     ("AQUA", "MPAS"): (8, -3, "left"),
     ("AQUA", "SAMAS"): (-8, 8, "right"),
-    ("GSM8K", "ARG-DESIGNER"): (8, 10, "left"),
+    ("GSM8K", "ARG-Designer"): (8, 10, "left"),
     ("GSM8K", "G-Designer"): (8, -10, "left"),
     ("GSM8K", "MPAS"): (8, -2, "left"),
     ("GSM8K", "SAMAS"): (-8, 8, "right"),
-    ("SVAMP", "ARG-DESIGNER"): (8, 8, "left"),
+    ("SVAMP", "ARG-Designer"): (8, 8, "left"),
     ("SVAMP", "G-Designer"): (8, -10, "left"),
     ("SVAMP", "SAMAS"): (-8, 8, "right"),
 }
@@ -98,7 +98,7 @@ DEMO_ROWS = [
     ("MMLU", "Random Graph", 1.70e5, 84.30, "Fixed MAS"),
     ("MMLU", "LLM-Debate", 3.50e5, 85.00, "Debate MAS"),
     ("MMLU", "G-Designer", 1.10e5, 86.90, "Learnable MAS"),
-    ("MMLU", "ARG-DESIGNER", 1.30e5, 89.50, "Learnable MAS"),
+    ("MMLU", "ARG-Designer", 1.30e5, 89.50, "Learnable MAS"),
     ("MMLU", "SAMAS", 9.00e4, 95.50, "Ours"),
     ("AQUA", "Chain", 9.00e4, 87.20, "Fixed MAS"),
     ("AQUA", "Tree", 1.10e5, 88.90, "Fixed MAS"),
@@ -106,7 +106,7 @@ DEMO_ROWS = [
     ("AQUA", "Random Graph", 1.50e5, 87.50, "Fixed MAS"),
     ("AQUA", "LLM-Debate", 3.00e5, 90.10, "Debate MAS"),
     ("AQUA", "G-Designer", 1.00e5, 93.10, "Learnable MAS"),
-    ("AQUA", "ARG-DESIGNER", 1.10e5, 95.60, "Learnable MAS"),
+    ("AQUA", "ARG-Designer", 1.10e5, 95.60, "Learnable MAS"),
     ("AQUA", "MPAS", 1.25e5, 89.00, "Learnable MAS"),
     ("AQUA", "SAMAS", 6.534200e6, 97.00, "Ours"),
     ("GSM8K", "Chain", 1.00e5, 88.30, "Fixed MAS"),
@@ -115,7 +115,7 @@ DEMO_ROWS = [
     ("GSM8K", "Random Graph", 1.60e5, 86.90, "Fixed MAS"),
     ("GSM8K", "LLM-Debate", 3.20e5, 91.40, "Debate MAS"),
     ("GSM8K", "G-Designer", 1.00e5, 93.80, "Learnable MAS"),
-    ("GSM8K", "ARG-DESIGNER", 1.10e5, 94.40, "Learnable MAS"),
+    ("GSM8K", "ARG-Designer", 1.10e5, 94.40, "Learnable MAS"),
     ("GSM8K", "MPAS", 1.25e5, 93.20, "Learnable MAS"),
     ("GSM8K", "SAMAS", 5.744854e6, 96.70, "Ours"),
     ("SVAMP", "Chain", 1.00e5, 93.30, "Fixed MAS"),
@@ -124,7 +124,7 @@ DEMO_ROWS = [
     ("SVAMP", "Random Graph", 1.60e5, 94.10, "Fixed MAS"),
     ("SVAMP", "LLM-Debate", 3.00e5, 96.40, "Debate MAS"),
     ("SVAMP", "G-Designer", 1.00e5, 96.50, "Learnable MAS"),
-    ("SVAMP", "ARG-DESIGNER", 1.10e5, 98.90, "Learnable MAS"),
+    ("SVAMP", "ARG-Designer", 1.10e5, 98.90, "Learnable MAS"),
     ("SVAMP", "MPAS", 1.25e5, 95.00, "Learnable MAS"),
     ("SVAMP", "SAMAS", 4.464176e6, 95.80, "Ours"),
 ]

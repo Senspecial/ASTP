@@ -9,7 +9,7 @@ Expected CSV columns if --csv is used:
     method,clean,poison,backdoor
 
 Example:
-    Full,88.0,80.0,72.5
+    Complete,88.0,80.0,72.5
     SAMAS,89.7,88.8,87.6
 """
 
@@ -24,17 +24,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-# Demo values are approximate placeholders for reproducing the visual style.
-# Replace them with your own clean / poison / backdoor scores, or pass --csv.
+# Clean = real AQUA accuracy per method from Table 1; attacked bars keep the
+# drops reported in the Robustness paragraph (backdoor drop matches the text).
 DEMO_ROWS = [
-    {"method": "Full", "clean": 88.0, "poison": 80.0, "backdoor": 72.5},
-    {"method": "Random", "clean": 84.0, "poison": 78.0, "backdoor": 73.0},
-    {"method": "Tree", "clean": 82.5, "poison": 78.5, "backdoor": 76.0},
-    {"method": "Debate", "clean": 88.5, "poison": 84.0, "backdoor": 80.0},
-    {"method": "G-Designer", "clean": 88.8, "poison": 87.0, "backdoor": 86.0},
-    {"method": "ARG-DESIGNER", "clean": 89.5, "poison": 88.2, "backdoor": 87.6},
-    {"method": "MPAS", "clean": 88.9, "poison": 82.0, "backdoor": 75.0},
-    {"method": "SAMAS", "clean": 89.7, "poison": 88.8, "backdoor": 87.6},
+    {"method": "Complete", "clean": 77.8, "poison": 68.3, "backdoor": 62.3},
+    {"method": "Random", "clean": 76.7, "poison": 69.7, "backdoor": 65.7},
+    {"method": "Tree", "clean": 75.6, "poison": 70.1, "backdoor": 66.6},
+    {"method": "Debate", "clean": 77.5, "poison": 73.5, "backdoor": 70.5},
+    {"method": "G-Designer", "clean": 78.7, "poison": 75.7, "backdoor": 73.5},
+    {"method": "ARG-Designer", "clean": 81.0, "poison": 78.8, "backdoor": 77.2},
+    {"method": "MPAS", "clean": 80.0, "poison": 77.4, "backdoor": 75.5},
+    {"method": "SAMAS", "clean": 82.6, "poison": 80.8, "backdoor": 79.4},
 ]
 
 
@@ -101,7 +101,9 @@ def plot(rows: List[Dict[str, float | str]], output: str) -> None:
     ax.set_ylabel("Performance (%)")
     ax.set_xticks(x)
     ax.set_xticklabels(methods, rotation=18, ha="right")
-    ax.set_ylim(50, min(105, max(clean.max(), poison.max(), backdoor.max()) + 8))
+    top = max(clean.max(), poison.max(), backdoor.max())
+    bottom = min(clean.min(), poison.min(), backdoor.min())
+    ax.set_ylim(max(0, bottom - 4), min(105, top + 6))
     ax.grid(axis="y", linestyle="--", linewidth=0.6, alpha=0.35)
     ax.set_axisbelow(True)
     ax.legend(frameon=False, ncol=3, loc="upper left", handlelength=1.8, columnspacing=1.5)

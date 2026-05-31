@@ -3,12 +3,12 @@
 
 \Cref{fig:method_overview} summarizes \samas{} from the input query to final decision. Given a query $x$, role-specialized agents first produce state embeddings over a fixed candidate communication space. \sata{} then activates a sparse topology from the current states, the communication protocol routes and aggregates messages along the active topology, and outcome-guided optimization updates the routing policy from final task feedback together with sparsity and balance regularization.
 
-\begin{figure}[t]
+\begin{figure*}[t]
     \centering
-    \includegraphics[width=\textwidth]{figures/Figure2.png}
+    \includegraphics[width=0.95\textwidth]{figures/Figure2.png}
     \caption{Overview of \samas{}. Given a query and an agentic expert pool, \samas{} activates sparse communication channels from a fixed candidate space according to current agent states, propagates intermediate thoughts along the active topology, and optimizes the routing policy with task outcomes and structural regularization.}
     \label{fig:method_overview}
-\end{figure}
+\end{figure*}
 
 \subsection{State-Aware Topology Activation}
 \label{sec:state_aware_topology_activation}
@@ -36,10 +36,12 @@ which is used to parameterize stochastic structural decisions during training. D
 Specifically, \sata{} selects a small set of high-confidence route edges with noisy Top-$K$ selection:
 \begin{equation}
 \label{eq:topk}
+\begin{aligned}
     \cE_{\mathrm{route}}^{(t)}
-    = \topK_{e \in \Omega_{\mathrm{r}}}
-    \big(u_\theta^{(t)}(e;x) + g_e;\, \K\big),
-    \qquad g_e \sim \operatorname{Gumbel}(0, \tau).
+    &= \topK_{e \in \Omega_{\mathrm{r}}}
+    \big(u_\theta^{(t)}(e;x) + g_e;\, \K\big),\\
+    g_e &\sim \operatorname{Gumbel}(0, \tau).
+\end{aligned}
 \end{equation}
 If deterministic readout channels are used for the final decision operation, the executed edge set is
 \begin{equation}
@@ -136,10 +138,13 @@ This utility is delayed and task-level: it evaluates the communication trajector
 Let $z_e^{(t)}=\mathbb{1}[e\in\cE_{\mathrm{route}}^{(t)}]$ indicate whether candidate route edge $e\in\Omega_{\mathrm{r}}$ is activated at round $t$. Although communication uses the hard Top-$K$ topology, the routing policy is optimized through the Bernoulli surrogate induced by the activation probabilities:
 \begin{equation}
 \label{eq:route_logprob}
-    \log \pi_\theta(\cE_{\mathrm{route}}^{(t)}\mid x,\mathbf{H}^{(t)})
+\begin{aligned}
+    &\log \pi_\theta(\cE_{\mathrm{route}}^{(t)}\mid x,\mathbf{H}^{(t)})
     = \sum_{e\in\Omega_{\mathrm{r}}}
-    \left[z_e^{(t)}\log p_\theta(e\mid x,\mathbf{H}^{(t)})
-    + \big(1-z_e^{(t)}\big)\log\big(1-p_\theta(e\mid x,\mathbf{H}^{(t)})\big)\right].
+    \Big[z_e^{(t)}\log p_\theta(e\mid x,\mathbf{H}^{(t)})\\
+    &\qquad\quad
+    + \big(1-z_e^{(t)}\big)\log\big(1-p_\theta(e\mid x,\mathbf{H}^{(t)})\big)\Big].
+\end{aligned}
 \end{equation}
 We use a REINFORCE-style objective to assign the final outcome to all sampled routing decisions:
 \begin{equation}
@@ -155,11 +160,12 @@ This loss encourages communication circuits that lead to correct answers and sup
 To keep the learned topology efficient and stable, we add sparsity and balance regularization. The sparsity term discourages uniformly high activation probabilities, while the balance term penalizes uneven incoming loads across agents:
 \begin{equation}
 \label{eq:regularizers}
+\begin{aligned}
     \cL_{\mathrm{sparse}}
-    =\sum_{e\in\Omega_{\mathrm{r}}}p_\theta(e\mid x,\mathbf{H}^{(t)})^2,
-    \qquad
+    &=\sum_{e\in\Omega_{\mathrm{r}}}p_\theta(e\mid x,\mathbf{H}^{(t)})^2,\\
     \cL_{\mathrm{balance}}
-    =\operatorname{Var}_{a_i\in\cA}\big(d_i^{(t)}\big),
+    &=\operatorname{Var}_{a_i\in\cA}\big(d_i^{(t)}\big),
+\end{aligned}
 \end{equation}
 \begin{equation}
 \label{eq:weighted_indegree}

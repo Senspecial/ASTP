@@ -4,7 +4,6 @@
 import math
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 from typing import Any, List, Tuple, Dict, Optional
 import hashlib
 import random
@@ -324,32 +323,17 @@ class SATADistribution(ConnectDistribution):
             torch.randn(n_agents, embedding_dim) * 0.1
         )
         self.default_query_embed = nn.Parameter(torch.randn(embedding_dim) * 0.1)
-        # Small MLP head for the state-aware edge term.  Replaces the previous
-        # 5 weighted dot products (src_state·q, dst_state·q, src·dst,
-        # src_state·dst_embed, dst_state·src_embed), which had no non-linearity
-        # and capped the state-aware contribution at O(0.1/√d) per term so it
-        # could not steer routing within a 30-50 iter REINFORCE budget.
-        #
-        # Architecture:
-        #   LayerNorm(5*d, affine=False)  → standardise heterogeneous inputs
-        #   Linear(5*d → d), GELU
-        #   Linear(d → 1)                  per-edge scalar contribution
-        #
-        # ``elementwise_affine=False`` keeps LayerNorm parameter-free so the
-        # state-head Parameter set is exactly {lin1.weight, lin1.bias,
-        # lin2.weight, lin2.bias}.  At forward time we clone each of these
-        # exactly like ``agent_embeddings`` to stay safe under cross-batch
-        # pipelining (optimizer.step() between launch and backward bumps
-        # version counters; CloneBackward decouples the saved-for-backward
-        # tensor from the live Parameter).
-        state_hidden = embedding_dim
-        self.state_ln = nn.LayerNorm(
-            5 * embedding_dim, elementwise_affine=False
-        )
-        self.state_lin1 = nn.Linear(5 * embedding_dim, state_hidden)
-        self.state_lin2 = nn.Linear(state_hidden, 1)
-        with torch.no_grad():
-            self.state_lin2.bias.zero_()
+        # Five independent scalars for the five state-aware cross terms
+        # (src_state·q, dst_state·q, src_state·dst_state, src_state·dst_embed,
+        #  dst_state·src_embed). Splitting lets us ablate which terms matter
+        # and avoids one global gain coupling everything.  We deliberately
+        # keep the simple weighted-dot-product form (rather than a small MLP)
+        # because:
+        #   (a) within a 30-200 iter REINFORCE budget the MLP did not give a
+        #       measurable accuracy lift over the dot-product head, and
+        #   (b) the dot-product head adds only 5 parameters total, so it
+        #       contributes negligibly to the variance budget of REINFORCE.
+        self.state_weights = nn.Parameter(torch.full((5,), 0.1))
 
         # Real sparse-prior init: edge_bias logit corresponds to
         # initial_probability directly (the previous `* 0.1` collapsed the
@@ -719,6 +703,7 @@ class SATADistribution(ConnectDistribution):
         # parameter set is only a few hundred floats total.
         agent_embeddings = self.agent_embeddings.clone()
         edge_bias = self.edge_bias.clone()
+        state_weights = self.state_weights.clone()
 
         src_embeds = agent_embeddings[self.src_indices]
         dst_embeds = agent_embeddings[self.dst_indices]
@@ -755,33 +740,22 @@ class SATADistribution(ConnectDistribution):
             # the same in-place-mutation version check after
             # optimizer.step().
             agent_state_embeds = agent_state_embeds.clone()
-            src_states = agent_state_embeds[self.src_indices]   # [E, d]
-            dst_states = agent_state_embeds[self.dst_indices]   # [E, d]
-
-            # Broadcast the per-query embedding to every edge so the MLP
-            # sees the full (src_state, dst_state, query, src_role,
-            # dst_role) context, not just pairwise inner products.
-            n_edges = src_states.size(0)
-            query_per_edge = query_embed.unsqueeze(0).expand(n_edges, -1)
-
-            state_input = torch.cat(
-                [src_states, dst_states, query_per_edge,
-                 src_embeds, dst_embeds],
-                dim=-1,
-            )  # [E, 5*d]
-            state_input = self.state_ln(state_input)  # no params, version-safe
-
-            # Functional forward with cloned Linear params: same
-            # graph-decoupling trick used for agent_embeddings above so
-            # cross-batch pipelining survives optimizer.step()'s in-place
-            # update of these weights between launch and backward.
-            w1 = self.state_lin1.weight.clone()
-            b1 = self.state_lin1.bias.clone()
-            w2 = self.state_lin2.weight.clone()
-            b2 = self.state_lin2.bias.clone()
-            h = F.linear(state_input, w1, b1)
-            h = F.gelu(h)
-            state_scores = F.linear(h, w2, b2).squeeze(-1)  # [E]
+            src_states = agent_state_embeds[self.src_indices]
+            dst_states = agent_state_embeds[self.dst_indices]
+            state_src = (src_states * query_embed).sum(dim=1) * scale
+            state_dst = (dst_states * query_embed).sum(dim=1) * scale
+            state_pair = (src_states * dst_states).sum(dim=1) * scale
+            state_role = (src_states * dst_embeds).sum(dim=1) * scale
+            state_receiver = (dst_states * src_embeds).sum(dim=1) * scale
+            # Independent weights per cross term, so we can inspect/ablate
+            # which interactions actually drive the routing.
+            state_scores = (
+                state_weights[0] * state_src
+                + state_weights[1] * state_dst
+                + state_weights[2] * state_pair
+                + state_weights[3] * state_role
+                + state_weights[4] * state_receiver
+            )
             gating_scores = gating_scores + state_scores
 
         gating_scores = gating_scores + self.pool_bonus * self.pool_mask

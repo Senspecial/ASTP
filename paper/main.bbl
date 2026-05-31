@@ -1,266 +1,224 @@
 \begin{thebibliography}{30}
 \providecommand{\natexlab}[1]{#1}
-\providecommand{\url}[1]{\texttt{#1}}
-\expandafter\ifx\csname urlstyle\endcsname\relax
-  \providecommand{\doi}[1]{doi: #1}\else
-  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[Chan et~al.(2024)]{chan2023chateval}
-Chi{-}Min Chan et~al.
-\newblock Chateval: Towards better llm-based evaluators through multi-agent
-  debate.
+\bibitem[{Chan et~al.(2024)}]{chan2023chateval}
+Chan, C.; et~al. 2024.
+\newblock ChatEval: Towards Better LLM-based Evaluators through Multi-Agent
+  Debate.
 \newblock In \emph{The Twelfth International Conference on Learning
   Representations, {ICLR} 2024, Vienna, Austria, May 7-11, 2024}.
-  OpenReview.net, 2024.
-\newblock URL \url{https://openreview.net/forum?id=FQepisCUWu}.
+  OpenReview.net.
 
-\bibitem[Chen et~al.(2024)Chen, Saha, and Bansal]{chen2023reconcile}
-Justin~Chih{-}Yao Chen, Swarnadeep Saha, and Mohit Bansal.
-\newblock Reconcile: Round-table conference improves reasoning via consensus
-  among diverse llms.
-\newblock In Lun{-}Wei Ku, Andre Martins, and Vivek Srikumar, editors,
-  \emph{Proceedings of the 62nd Annual Meeting of the Association for
-  Computational Linguistics (Volume 1: Long Papers), {ACL} 2024, Bangkok,
-  Thailand, August 11-16, 2024}, pages 7066--7085. Association for
-  Computational Linguistics, 2024.
-\newblock \doi{10.18653/V1/2024.ACL-LONG.381}.
-\newblock URL \url{https://doi.org/10.18653/v1/2024.acl-long.381}.
+\bibitem[{Chen, Saha, and Bansal(2024)}]{chen2023reconcile}
+Chen, J.~C.; Saha, S.; and Bansal, M. 2024.
+\newblock ReConcile: Round-Table Conference Improves Reasoning via Consensus
+  among Diverse LLMs.
+\newblock In Ku, L.; Martins, A.; and Srikumar, V., eds., \emph{Proceedings of
+  the 62nd Annual Meeting of the Association for Computational Linguistics
+  (Volume 1: Long Papers), {ACL} 2024, Bangkok, Thailand, August 11-16, 2024},
+  7066--7085. Association for Computational Linguistics.
 
-\bibitem[Chen et~al.(2021)]{chen2021evaluating}
-Mark Chen et~al.
-\newblock Evaluating large language models trained on code.
-\newblock \emph{CoRR}, abs/2107.03374, 2021.
-\newblock URL \url{https://arxiv.org/abs/2107.03374}.
+\bibitem[{Chen et~al.(2021)}]{chen2021evaluating}
+Chen, M.; et~al. 2021.
+\newblock Evaluating Large Language Models Trained on Code.
+\newblock \emph{CoRR}, abs/2107.03374.
 
-\bibitem[Chen et~al.(2023)]{chen2023agentverse}
-Weize Chen et~al.
-\newblock Agentverse: Facilitating multi-agent collaboration and exploring
-  emergent behaviors in agents.
-\newblock \emph{CoRR}, abs/2308.10848, 2023.
-\newblock \doi{10.48550/ARXIV.2308.10848}.
-\newblock URL \url{https://doi.org/10.48550/arXiv.2308.10848}.
+\bibitem[{Chen et~al.(2023)}]{chen2023agentverse}
+Chen, W.; et~al. 2023.
+\newblock AgentVerse: Facilitating Multi-Agent Collaboration and Exploring
+  Emergent Behaviors in Agents.
+\newblock \emph{CoRR}, abs/2308.10848.
 
-\bibitem[Cobbe et~al.(2021)]{cobbe2021training}
-Karl Cobbe et~al.
-\newblock Training verifiers to solve math word problems.
-\newblock \emph{CoRR}, abs/2110.14168, 2021.
-\newblock URL \url{https://arxiv.org/abs/2110.14168}.
+\bibitem[{Cobbe et~al.(2021)}]{cobbe2021training}
+Cobbe, K.; et~al. 2021.
+\newblock Training Verifiers to Solve Math Word Problems.
+\newblock \emph{CoRR}, abs/2110.14168.
 
-\bibitem[Du et~al.(2024)Du, Li, Torralba, Tenenbaum, and
-  Mordatch]{du2023improving}
-Yilun Du, Shuang Li, Antonio Torralba, Joshua~B. Tenenbaum, and Igor Mordatch.
-\newblock Improving factuality and reasoning in language models through
-  multiagent debate.
-\newblock In Ruslan Salakhutdinov, Zico Kolter, Katherine~A. Heller, Adrian
-  Weller, Nuria Oliver, Jonathan Scarlett, and Felix Berkenkamp, editors,
-  \emph{Forty-first International Conference on Machine Learning, {ICML} 2024,
-  Vienna, Austria, July 21-27, 2024}, Proceedings of Machine Learning Research,
-  pages 11733--11763. {PMLR} / OpenReview.net, 2024.
-\newblock URL \url{https://proceedings.mlr.press/v235/du24e.html}.
+\bibitem[{Du et~al.(2024)Du, Li, Torralba, Tenenbaum, and
+  Mordatch}]{du2023improving}
+Du, Y.; Li, S.; Torralba, A.; Tenenbaum, J.~B.; and Mordatch, I. 2024.
+\newblock Improving Factuality and Reasoning in Language Models through
+  Multiagent Debate.
+\newblock In Salakhutdinov, R.; Kolter, Z.; Heller, K.~A.; Weller, A.; Oliver,
+  N.; Scarlett, J.; and Berkenkamp, F., eds., \emph{Forty-first International
+  Conference on Machine Learning, {ICML} 2024, Vienna, Austria, July 21-27,
+  2024}, Proceedings of Machine Learning Research, 11733--11763. {PMLR} /
+  OpenReview.net.
 
-\bibitem[Fedus et~al.(2022)Fedus, Zoph, and Shazeer]{fedus2022switch}
-William Fedus, Barret Zoph, and Noam Shazeer.
-\newblock Switch transformers: Scaling to trillion parameter models with simple
-  and efficient sparsity.
-\newblock \emph{J. Mach. Learn. Res.}, 23:\penalty0 120:1--120:39, 2022.
-\newblock URL \url{https://jmlr.org/papers/v23/21-0998.html}.
+\bibitem[{Fedus, Zoph, and Shazeer(2022)}]{fedus2022switch}
+Fedus, W.; Zoph, B.; and Shazeer, N. 2022.
+\newblock Switch Transformers: Scaling to Trillion Parameter Models with Simple
+  and Efficient Sparsity.
+\newblock \emph{J. Mach. Learn. Res.}, 23: 120:1--120:39.
 
-\bibitem[Gilmer et~al.(2017)Gilmer, Schoenholz, Riley, Vinyals, and
-  Dahl]{gilmer2017neural}
-Justin Gilmer, Samuel~S. Schoenholz, Patrick~F. Riley, Oriol Vinyals, and
-  George~E. Dahl.
-\newblock Neural message passing for quantum chemistry.
-\newblock In Doina Precup and Yee~Whye Teh, editors, \emph{Proceedings of the
-  34th International Conference on Machine Learning, {ICML} 2017, Sydney, NSW,
-  Australia, 6-11 August 2017}, Proceedings of Machine Learning Research, pages
-  1263--1272. {PMLR}, 2017.
-\newblock URL \url{http://proceedings.mlr.press/v70/gilmer17a.html}.
+\bibitem[{Gilmer et~al.(2017)Gilmer, Schoenholz, Riley, Vinyals, and
+  Dahl}]{gilmer2017neural}
+Gilmer, J.; Schoenholz, S.~S.; Riley, P.~F.; Vinyals, O.; and Dahl, G.~E. 2017.
+\newblock Neural Message Passing for Quantum Chemistry.
+\newblock In Precup, D.; and Teh, Y.~W., eds., \emph{Proceedings of the 34th
+  International Conference on Machine Learning, {ICML} 2017, Sydney, NSW,
+  Australia, 6-11 August 2017}, Proceedings of Machine Learning Research,
+  1263--1272. {PMLR}.
 
-\bibitem[Hendrycks et~al.(2021)Hendrycks, Burns, Basart, Zou, Mazeika, Song,
-  and Steinhardt]{hendrycks2021mmlu}
-Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn
-  Song, and Jacob Steinhardt.
-\newblock Measuring massive multitask language understanding.
+\bibitem[{Hendrycks et~al.(2021)Hendrycks, Burns, Basart, Zou, Mazeika, Song,
+  and Steinhardt}]{hendrycks2021mmlu}
+Hendrycks, D.; Burns, C.; Basart, S.; Zou, A.; Mazeika, M.; Song, D.; and
+  Steinhardt, J. 2021.
+\newblock Measuring Massive Multitask Language Understanding.
 \newblock In \emph{9th International Conference on Learning Representations,
-  {ICLR} 2021, Virtual Event, Austria, May 3-7, 2021}. OpenReview.net, 2021.
-\newblock URL \url{https://openreview.net/forum?id=d7KBjmI3GmQ}.
+  {ICLR} 2021, Virtual Event, Austria, May 3-7, 2021}. OpenReview.net.
 
-\bibitem[Hong et~al.(2023)]{hong2023metagpt}
-Sirui Hong et~al.
-\newblock Metagpt: Meta programming for a multi-agent collaborative framework.
-\newblock \emph{CoRR}, abs/2308.00352, 2023.
-\newblock URL \url{https://arxiv.org/abs/2308.00352}.
+\bibitem[{Hong et~al.(2023)}]{hong2023metagpt}
+Hong, S.; et~al. 2023.
+\newblock MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework.
+\newblock \emph{CoRR}, abs/2308.00352.
 
-\bibitem[Leong et~al.(2025)]{leong2025amas}
-Chong Leong et~al.
-\newblock Amas: Adaptively determining communication topology for llm-based
-  multi-agent system.
-\newblock In \emph{EMNLP Industry Track}, 2025.
+\bibitem[{Leong et~al.(2025)}]{leong2025amas}
+Leong, C.; et~al. 2025.
+\newblock AMAS: Adaptively Determining Communication Topology for LLM-based
+  Multi-Agent System.
+\newblock In \emph{EMNLP Industry Track}.
 
-\bibitem[Lepikhin et~al.(2020)Lepikhin, Lee, Xu, Chen, Firat, Huang, Krikun,
-  Shazeer, and Chen]{lepikhin2021gshard}
-Dmitry Lepikhin, HyoukJoong Lee, Yuanzhong Xu, Dehao Chen, Orhan Firat, Yanping
-  Huang, Maxim Krikun, Noam Shazeer, and Zhifeng Chen.
-\newblock Gshard: Scaling giant models with conditional computation and
-  automatic sharding.
-\newblock \emph{CoRR}, abs/2006.16668, 2020.
-\newblock URL \url{https://arxiv.org/abs/2006.16668}.
+\bibitem[{Lepikhin et~al.(2020)Lepikhin, Lee, Xu, Chen, Firat, Huang, Krikun,
+  Shazeer, and Chen}]{lepikhin2021gshard}
+Lepikhin, D.; Lee, H.; Xu, Y.; Chen, D.; Firat, O.; Huang, Y.; Krikun, M.;
+  Shazeer, N.; and Chen, Z. 2020.
+\newblock GShard: Scaling Giant Models with Conditional Computation and
+  Automatic Sharding.
+\newblock \emph{CoRR}, abs/2006.16668.
 
-\bibitem[Li et~al.(2023)Li, Hammoud, Itani, Khizbullin, and
-  Ghanem]{li2023camel}
-Guohao Li, Hasan Abed Al~Kader Hammoud, Hani Itani, Dmitrii Khizbullin, and
-  Bernard Ghanem.
-\newblock Camel: Communicative agents for mind exploration of large language
-  model society.
-\newblock \emph{CoRR}, abs/2303.17760, 2023.
-\newblock URL \url{https://arxiv.org/abs/2303.17760}.
+\bibitem[{Li et~al.(2023)Li, Hammoud, Itani, Khizbullin, and
+  Ghanem}]{li2023camel}
+Li, G.; Hammoud, H. A. A.~K.; Itani, H.; Khizbullin, D.; and Ghanem, B. 2023.
+\newblock CAMEL: Communicative Agents for Mind Exploration of Large Language
+  Model Society.
+\newblock \emph{CoRR}, abs/2303.17760.
 
-\bibitem[Li et~al.(2026)Li, Liu, Wen, Zhang, and Pan]{li2026argdesigner}
-Shiyuan Li, Yixin Liu, Qingsong Wen, Chengqi Zhang, and Shirui Pan.
-\newblock Assemble your crew: Automatic multi-agent communication topology
-  design via autoregressive graph generation.
+\bibitem[{Li et~al.(2026)Li, Liu, Wen, Zhang, and Pan}]{li2026argdesigner}
+Li, S.; Liu, Y.; Wen, Q.; Zhang, C.; and Pan, S. 2026.
+\newblock Assemble Your Crew: Automatic Multi-agent Communication Topology
+  Design via Autoregressive Graph Generation.
 \newblock In \emph{Fortieth {AAAI} Conference on Artificial Intelligence,
-  {AAAI} 2026, Singapore, January 20-27, 2026}, pages 23142--23150. {AAAI}
-  Press, 2026.
-\newblock \doi{10.1609/AAAI.V40I28.39481}.
-\newblock URL \url{https://doi.org/10.1609/aaai.v40i28.39481}.
+  {AAAI} 2026, Singapore, January 20-27, 2026}, 23142--23150. {AAAI} Press.
 
-\bibitem[Li et~al.(2024)Li, Du, Zhang, Hou, Grabowski, Li, and
-  Ie]{chen2024optimizing}
-Yunxuan Li, Yibing Du, Jiageng Zhang, Le~Hou, Peter Grabowski, Yeqing Li, and
-  Eugene Ie.
-\newblock Improving multi-agent debate with sparse communication topology.
-\newblock In Yaser Al{-}Onaizan, Mohit Bansal, and Yun{-}Nung Chen, editors,
-  \emph{Findings of the Association for Computational Linguistics: {EMNLP}
-  2024, Miami, Florida, USA, November 12-16, 2024}, Findings of {ACL}, pages
-  7281--7294. Association for Computational Linguistics, 2024.
-\newblock \doi{10.18653/V1/2024.FINDINGS-EMNLP.427}.
-\newblock URL \url{https://doi.org/10.18653/v1/2024.findings-emnlp.427}.
+\bibitem[{Li et~al.(2024)Li, Du, Zhang, Hou, Grabowski, Li, and
+  Ie}]{chen2024optimizing}
+Li, Y.; Du, Y.; Zhang, J.; Hou, L.; Grabowski, P.; Li, Y.; and Ie, E. 2024.
+\newblock Improving Multi-Agent Debate with Sparse Communication Topology.
+\newblock In Al{-}Onaizan, Y.; Bansal, M.; and Chen, Y., eds., \emph{Findings
+  of the Association for Computational Linguistics: {EMNLP} 2024, Miami,
+  Florida, USA, November 12-16, 2024}, Findings of {ACL}, 7281--7294.
+  Association for Computational Linguistics.
 
-\bibitem[Liang et~al.(2023)Liang, He, Jiao, Wang, Wang, Wang, Yang, Shi, and
-  Tu]{liang2023encouraging}
-Tian Liang, Zhiwei He, Wenxiang Jiao, Xing Wang, Yan Wang, Rui Wang, Yujiu
-  Yang, Shuming Shi, and Zhaopeng Tu.
-\newblock Encouraging divergent thinking in large language models through
-  multi-agent debate.
-\newblock \emph{CoRR}, abs/2305.19118, 2023.
-\newblock URL \url{https://arxiv.org/abs/2305.19118}.
+\bibitem[{Liang et~al.(2023)Liang, He, Jiao, Wang, Wang, Wang, Yang, Shi, and
+  Tu}]{liang2023encouraging}
+Liang, T.; He, Z.; Jiao, W.; Wang, X.; Wang, Y.; Wang, R.; Yang, Y.; Shi, S.;
+  and Tu, Z. 2023.
+\newblock Encouraging Divergent Thinking in Large Language Models through
+  Multi-Agent Debate.
+\newblock \emph{CoRR}, abs/2305.19118.
 
-\bibitem[Ling et~al.(2017)Ling, Yogatama, Dyer, and Blunsom]{ling2017program}
-Wang Ling, Dani Yogatama, Chris Dyer, and Phil Blunsom.
-\newblock Program induction by rationale generation: Learning to solve and
-  explain algebraic word problems.
-\newblock In Regina Barzilay and Min{-}Yen Kan, editors, \emph{Proceedings of
-  the 55th Annual Meeting of the Association for Computational Linguistics,
-  {ACL} 2017, Vancouver, Canada, July 30 - August 4, Volume 1: Long Papers},
-  pages 158--167. Association for Computational Linguistics, 2017.
-\newblock \doi{10.18653/V1/P17-1015}.
-\newblock URL \url{https://doi.org/10.18653/v1/P17-1015}.
+\bibitem[{Ling et~al.(2017)Ling, Yogatama, Dyer, and Blunsom}]{ling2017program}
+Ling, W.; Yogatama, D.; Dyer, C.; and Blunsom, P. 2017.
+\newblock Program Induction by Rationale Generation: Learning to Solve and
+  Explain Algebraic Word Problems.
+\newblock In Barzilay, R.; and Kan, M., eds., \emph{Proceedings of the 55th
+  Annual Meeting of the Association for Computational Linguistics, {ACL} 2017,
+  Vancouver, Canada, July 30 - August 4, Volume 1: Long Papers}, 158--167.
+  Association for Computational Linguistics.
 
-\bibitem[Liu et~al.(2024)Liu, Zhang, Li, Liu, and Yang]{liu2023dynamic}
-Zijun Liu, Yanzhe Zhang, Peng Li, Yang Liu, and Diyi Yang.
-\newblock Dynamic llm-agent network: An llm-agent collaboration framework with
-  agent team optimization.
-\newblock In \emph{EMNLP}, 2024.
+\bibitem[{Liu et~al.(2024)Liu, Zhang, Li, Liu, and Yang}]{liu2023dynamic}
+Liu, Z.; Zhang, Y.; Li, P.; Liu, Y.; and Yang, D. 2024.
+\newblock Dynamic LLM-Agent Network: An LLM-agent Collaboration Framework with
+  Agent Team Optimization.
+\newblock In \emph{EMNLP}.
 
-\bibitem[Patel et~al.(2021)Patel, Bhattamishra, and Goyal]{patel2021nlp}
-Arkil Patel, Satwik Bhattamishra, and Navin Goyal.
-\newblock Are nlp models really able to solve simple math word problems?
-\newblock \emph{CoRR}, abs/2103.07191, 2021.
-\newblock URL \url{https://arxiv.org/abs/2103.07191}.
+\bibitem[{Patel, Bhattamishra, and Goyal(2021)}]{patel2021nlp}
+Patel, A.; Bhattamishra, S.; and Goyal, N. 2021.
+\newblock Are NLP Models really able to Solve Simple Math Word Problems?
+\newblock \emph{CoRR}, abs/2103.07191.
 
-\bibitem[Roy and Roth(2015)]{roy2015solving}
-Subhro Roy and Dan Roth.
-\newblock Solving general arithmetic word problems.
-\newblock In Rada Mihalcea, Joyce~Yue Chai, and Anoop Sarkar, editors,
-  \emph{Proceedings of the 2015 Conference on Empirical Methods in Natural
-  Language Processing, {EMNLP} 2015, Lisbon, Portugal, September 17-21, 2015},
-  pages 1743--1752. The Association for Computational Linguistics, 2015.
-\newblock \doi{10.18653/V1/D15-1202}.
-\newblock URL \url{https://doi.org/10.18653/v1/d15-1202}.
+\bibitem[{Roy and Roth(2015)}]{roy2015solving}
+Roy, S.; and Roth, D. 2015.
+\newblock Solving General Arithmetic Word Problems.
+\newblock In Mihalcea, R.; Chai, J.~Y.; and Sarkar, A., eds., \emph{Proceedings
+  of the 2015 Conference on Empirical Methods in Natural Language Processing,
+  {EMNLP} 2015, Lisbon, Portugal, September 17-21, 2015}, 1743--1752. The
+  Association for Computational Linguistics.
 
-\bibitem[Shazeer et~al.(2017)Shazeer, Mirhoseini, Maziarz, Davis, Le, Hinton,
-  and Dean]{shazeer2017outrageously}
-Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le,
-  Geoffrey Hinton, and Jeff Dean.
-\newblock Outrageously large neural networks: The sparsely-gated
-  mixture-of-experts layer.
-\newblock In \emph{International Conference on Learning Representations}, 2017.
+\bibitem[{Shazeer et~al.(2017)Shazeer, Mirhoseini, Maziarz, Davis, Le, Hinton,
+  and Dean}]{shazeer2017outrageously}
+Shazeer, N.; Mirhoseini, A.; Maziarz, K.; Davis, A.; Le, Q.; Hinton, G.; and
+  Dean, J. 2017.
+\newblock Outrageously Large Neural Networks: The Sparsely-Gated
+  Mixture-of-Experts Layer.
+\newblock In \emph{International Conference on Learning Representations}.
 
-\bibitem[Shen et~al.(2025)]{shen2025eiblearner}
-Xu~Shen et~al.
-\newblock Understanding the information propagation effects of communication
-  topologies in llm-based multi-agent systems.
+\bibitem[{Shen et~al.(2025)}]{shen2025eiblearner}
+Shen, X.; et~al. 2025.
+\newblock Understanding the Information Propagation Effects of Communication
+  Topologies in LLM-based Multi-Agent Systems.
 \newblock In \emph{Proceedings of the 2025 Conference on Empirical Methods in
   Natural Language Processing, {EMNLP} 2025, Suzhou, China, November 4-9,
-  2025}, pages 12347--12361. Association for Computational Linguistics, 2025.
-\newblock \doi{10.18653/V1/2025.EMNLP-MAIN.623}.
-\newblock URL \url{https://doi.org/10.18653/v1/2025.emnlp-main.623}.
+  2025}, 12347--12361. Association for Computational Linguistics.
 
-\bibitem[Shen et~al.(2026)]{yu2026mpas}
-Xu~Shen et~al.
-\newblock Breaking sequential constraints of multi-agent communication
-  topologies via individual-epistemic message propagation.
-\newblock In \emph{EMNLP}, 2026.
+\bibitem[{Shen et~al.(2026)}]{yu2026mpas}
+Shen, X.; et~al. 2026.
+\newblock Breaking Sequential Constraints of Multi-Agent Communication
+  Topologies via Individual-Epistemic Message Propagation.
+\newblock In \emph{EMNLP}.
 
-\bibitem[Veli{\v{c}}kovi{\'{c}} et~al.(2018)Veli{\v{c}}kovi{\'{c}}, Cucurull,
-  Casanova, Romero, Li{\`o}, and Bengio]{velickovic2018graph}
-Petar Veli{\v{c}}kovi{\'{c}}, Guillem Cucurull, Arantxa Casanova, Adriana
-  Romero, Pietro Li{\`o}, and Yoshua Bengio.
-\newblock Graph attention networks.
-\newblock In \emph{International Conference on Learning Representations}, 2018.
+\bibitem[{Veli{\v{c}}kovi{\'{c}} et~al.(2018)Veli{\v{c}}kovi{\'{c}}, Cucurull,
+  Casanova, Romero, Li{\`o}, and Bengio}]{velickovic2018graph}
+Veli{\v{c}}kovi{\'{c}}, P.; Cucurull, G.; Casanova, A.; Romero, A.; Li{\`o},
+  P.; and Bengio, Y. 2018.
+\newblock Graph Attention Networks.
+\newblock In \emph{International Conference on Learning Representations}.
 
-\bibitem[Wu et~al.(2023)Wu, Bansal, Zhang, Wu, Li, Zhu, Jiang, Zhang, Zhang,
-  Liu, Awadallah, White, Burger, and Wang]{wu2023autogen}
-Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Beibin Li, Erkang Zhu,
-  Li~Jiang, Xiaoyun Zhang, Shaokun Zhang, Jiale Liu, Ahmed~Hassan Awadallah,
-  Ryen~W. White, Doug Burger, and Chi Wang.
-\newblock Autogen: Enabling next-gen llm applications via multi-agent
-  conversation.
-\newblock \emph{CoRR}, abs/2308.08155, 2023.
-\newblock URL \url{https://arxiv.org/abs/2308.08155}.
+\bibitem[{Wu et~al.(2023)Wu, Bansal, Zhang, Wu, Li, Zhu, Jiang, Zhang, Zhang,
+  Liu, Awadallah, White, Burger, and Wang}]{wu2023autogen}
+Wu, Q.; Bansal, G.; Zhang, J.; Wu, Y.; Li, B.; Zhu, E.; Jiang, L.; Zhang, X.;
+  Zhang, S.; Liu, J.; Awadallah, A.~H.; White, R.~W.; Burger, D.; and Wang, C.
+  2023.
+\newblock AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent
+  Conversation.
+\newblock \emph{CoRR}, abs/2308.08155.
 
-\bibitem[Wu et~al.(2026)]{wu2026card}
-Tongtong Wu et~al.
-\newblock {CARD:} towards conditional design of multi-agent topological
-  structures.
-\newblock \emph{CoRR}, abs/2603.01089, 2026.
-\newblock \doi{10.48550/ARXIV.2603.01089}.
-\newblock URL \url{https://doi.org/10.48550/arXiv.2603.01089}.
+\bibitem[{Wu et~al.(2026)}]{wu2026card}
+Wu, T.; et~al. 2026.
+\newblock {CARD:} Towards Conditional Design of Multi-agent Topological
+  Structures.
+\newblock \emph{CoRR}, abs/2603.01089.
 
-\bibitem[Ying et~al.(2021)Ying, Cai, Luo, Zheng, Ke, He, Shen, and
-  Liu]{ying2021transformers}
-Chengxuan Ying, Tianle Cai, Shengjie Luo, Shuxin Zheng, Guolin Ke, Di~He,
-  Yanming Shen, and Tie-Yan Liu.
-\newblock Do transformers really perform badly for graph representation?
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2021.
+\bibitem[{Ying et~al.(2021)Ying, Cai, Luo, Zheng, Ke, He, Shen, and
+  Liu}]{ying2021transformers}
+Ying, C.; Cai, T.; Luo, S.; Zheng, S.; Ke, G.; He, D.; Shen, Y.; and Liu, T.-Y.
+  2021.
+\newblock Do Transformers Really Perform Badly for Graph Representation?
+\newblock In \emph{Advances in Neural Information Processing Systems}.
 
-\bibitem[Zhang et~al.(2025)Zhang, Yue, Sun, Wan, Yu, Fang, Wang, Chen, and
-  Cheng]{zhang2025gdesigner}
-Guibin Zhang, Yanwei Yue, Xiangguo Sun, Guancheng Wan, Miao Yu, Junfeng Fang,
-  Kun Wang, Tianlong Chen, and Dawei Cheng.
-\newblock G-designer: Architecting multi-agent communication topologies via
-  graph neural networks.
+\bibitem[{Zhang et~al.(2025)Zhang, Yue, Sun, Wan, Yu, Fang, Wang, Chen, and
+  Cheng}]{zhang2025gdesigner}
+Zhang, G.; Yue, Y.; Sun, X.; Wan, G.; Yu, M.; Fang, J.; Wang, K.; Chen, T.; and
+  Cheng, D. 2025.
+\newblock G-Designer: Architecting Multi-agent Communication Topologies via
+  Graph Neural Networks.
 \newblock In \emph{Forty-second International Conference on Machine Learning,
   {ICML} 2025, Vancouver, BC, Canada, July 13-19, 2025}, Proceedings of Machine
-  Learning Research. {PMLR} / OpenReview.net, 2025.
-\newblock URL \url{https://proceedings.mlr.press/v267/zhang25cu.html}.
+  Learning Research. {PMLR} / OpenReview.net.
 
-\bibitem[Zhou et~al.(2025)]{zhou2025mass}
-Han Zhou et~al.
-\newblock Multi-agent design: Optimizing agents with better prompts and
-  topologies.
-\newblock \emph{CoRR}, abs/2502.02533, 2025.
-\newblock \doi{10.48550/ARXIV.2502.02533}.
-\newblock URL \url{https://doi.org/10.48550/arXiv.2502.02533}.
+\bibitem[{Zhou et~al.(2025)}]{zhou2025mass}
+Zhou, H.; et~al. 2025.
+\newblock Multi-Agent Design: Optimizing Agents with Better Prompts and
+  Topologies.
+\newblock \emph{CoRR}, abs/2502.02533.
 
-\bibitem[Zhuge et~al.(2024)Zhuge, Wang, Kirsch, Faccio, Khizbullin, and
-  Schmidhuber]{zhuge2024gptswarm}
-Mingchen Zhuge, Wenyi Wang, Louis Kirsch, Francesco Faccio, Dmitrii Khizbullin,
-  and J{\"{u}}rgen Schmidhuber.
-\newblock Gptswarm: Language agents as optimizable graphs.
+\bibitem[{Zhuge et~al.(2024)Zhuge, Wang, Kirsch, Faccio, Khizbullin, and
+  Schmidhuber}]{zhuge2024gptswarm}
+Zhuge, M.; Wang, W.; Kirsch, L.; Faccio, F.; Khizbullin, D.; and Schmidhuber,
+  J. 2024.
+\newblock GPTSwarm: Language Agents as Optimizable Graphs.
 \newblock In \emph{Proceedings of the 41st International Conference on Machine
-  Learning}, 2024.
-\newblock URL \url{https://proceedings.mlr.press/v235/zhuge24a.html}.
+  Learning}.
 
 \end{thebibliography}

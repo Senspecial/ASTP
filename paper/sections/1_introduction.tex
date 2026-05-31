@@ -1,6 +1,13 @@
 \section{Introduction}
 \label{sec:intro}
 
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/Figure1.png}
+    \caption{Predefined propagation versus state-aware topology activation in LLM-based multi-agent collaboration. Existing workflows reuse fixed communication links and predefined propagation orders, while \samas{} activates dynamic links from current agent states and routes intermediate thoughts along the active topology.}
+    \label{fig:intro_comparison}
+\end{figure*}
+
 Recent advances in large language model (LLM)-based agents have enabled strong capabilities in reasoning, planning, code generation, and knowledge-intensive problem solving. Yet many complex tasks still exceed the reliable capacity of a single agent. Isolated inference is constrained by a single perspective, provides limited mechanisms for correcting intermediate mistakes, and makes it difficult for one model instance to simultaneously act as a solver, critic, planner, and verifier. LLM-based multi-agent systems address these limitations by distributing reasoning across role-specialized agents, enabling task decomposition, cross-verification, and collaborative evidence integration~\citep{du2023improving,liang2023encouraging,wu2023autogen,hong2023metagpt,li2023camel}.
 
 The benefit of multi-agent collaboration, however, does not arise merely from increasing the number of agents. A central factor is the \emph{communication topology}: the structure that determines which agents may expose intermediate thoughts to which receivers. A well-designed topology can encourage complementary reasoning and efficient evidence aggregation, while an unsuitable one may amplify redundant messages, introduce noisy context, or isolate useful partial solutions. Thus, the key question is not only which agents participate, but how communication channels and information flow should evolve with the current reasoning state.
@@ -10,13 +17,6 @@ Existing work has explored multi-agent communication design from several directi
 Despite this progress, existing approaches remain largely tied to template-driven collaboration. First, the available communication links are often determined before interaction begins, making topology selection insensitive to the intermediate thought states that emerge during multi-round reasoning. Second, message propagation is frequently governed by predesigned communication protocols: each agent conditions its reasoning on predetermined upstream outputs, so information flow remains constrained by fixed temporal or sequential dependencies rather than by the active reasoning topology~\citep{shen2025eiblearner,yu2026mpas,leong2025amas}.
 
 To address these limitations, we propose \samas{}, a scheme for adaptive multi-agent collaboration via state-aware topology activation. As illustrated in \Cref{fig:intro_comparison}, existing template-based workflows reuse fixed links and predefined propagation orders, whereas \samas{} activates a sparse topology from current agent states and lets intermediate thoughts propagate along the resulting active communication structure. This shifts LLM-based multi-agent collaboration from a predesigned interaction template to a reasoning-aware coordination process in which topology and information flow evolve together.
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\textwidth]{figures/Figure1.png}
-    \caption{Predefined propagation versus state-aware topology activation in LLM-based multi-agent collaboration. Existing workflows reuse fixed communication links and predefined propagation orders, while \samas{} activates dynamic links from current agent states and routes intermediate thoughts along the active topology.}
-    \label{fig:intro_comparison}
-\end{figure}
 
 Our contributions are summarized as follows:
 \begin{itemize}
