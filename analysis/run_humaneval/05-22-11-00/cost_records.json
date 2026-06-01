@@ -1,0 +1,8 @@
+{
+  "experiment": "run_humaneval",
+  "record_time": "05-22-11-00",
+  "total_cost": 1.9199845499999906,
+  "total_tokens": 8245396,
+  "train_records": [],
+  "eval_records": []
+}

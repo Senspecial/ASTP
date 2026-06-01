@@ -1,0 +1,94 @@
+=== GSM8K SATA+LLM Hint ===
+Started at: Sun May 31 10:25:41 AM CST 2026
+PID: 1755579
+['Inspector', 'MathSolver', 'MathematicalAnalyst', 'MathProgrammingExpert']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14744.48it/s]
+edge_prompts are ['Whether the analysis from an expert comes from a credible and well-regarded source or not.', 'Whether the feedback or suggestion from an expert is constructive and aimed at improving our discussion.']
+Total number of train questions:  1187
+Total number of val questions:  132
+Optimizing system on gsm8k split train
+Training batch: 1/30 | time: 29.979 | accuracy:1.0 | loss:-0.025200726464390755
+Training batch: 2/30 | time: 29.988 | accuracy:1.0 | loss:-0.024714192375540733
+Training batch: 3/30 | time: 23.764 | accuracy:1.0 | loss:-0.03322981297969818
+Training batch: 4/30 | time: 23.766 | accuracy:0.75 | loss:0.18617331981658936
+Training batch: 5/30 | time: 21.608 | accuracy:1.0 | loss:-0.03727841377258301
+Training batch: 6/30 | time: 24.056 | accuracy:1.0 | loss:-0.0367116741836071
+Training batch: 7/30 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 23.972 | accuracy:1.0 | loss:-0.03998766466975212
+Training batch: 8/30 | time: 21.525 | accuracy:1.0 | loss:-0.04074246808886528
+Training batch: 9/30 | time: 28.173 | accuracy:1.0 | loss:-0.043677885085344315
+Training batch: 10/30 | time: 28.174 | accuracy:1.0 | loss:-0.044136762619018555
+Training batch: 11/30 | time: 27.344 | accuracy:0.5 | loss:0.31075119972229004
+Training batch: 12/30 | time: 27.346 | accuracy:0.75 | loss:-0.52386474609375
+Training batch: 13/30 | time: 23.331 | accuracy:1.0 | loss:-0.054325658828020096
+Training batch: 14/30 | time: 23.334 | accuracy:1.0 | loss:-0.054453764110803604
+Training batch: 15/30 | time: 21.231 | accuracy:1.0 | loss:-0.055656492710113525
+Training batch: 16/30 | time: 25.639 | accuracy:1.0 | loss:-0.056501857936382294
+Training batch: 17/30 | time: 24.409 | accuracy:1.0 | loss:-0.057628508657217026
+Training batch: 18/30 | time: 27.167 | accuracy:1.0 | loss:-0.055882617831230164
+Training batch: 19/30 | time: 23.052 | accuracy:0.75 | loss:-0.37570858001708984
+Training batch: 20/30 | time: 32.492 | accuracy:1.0 | loss:-0.05736815929412842
+Training batch: 21/30 | time: 30.157 | accuracy:1.0 | loss:-0.056489478796720505
+Training batch: 22/30 | time: 24.685 | accuracy:1.0 | loss:-0.05674818158149719
+Training batch: 23/30 | time: 29.733 | accuracy:1.0 | loss:-0.056781966239213943
+Training batch: 24/30 | time: 24.453 | accuracy:1.0 | loss:-0.055592283606529236
+Training batch: 25/30 | time: 29.628 | accuracy:1.0 | loss:-0.056056778877973557
+Training batch: 26/30 | time: 36.857 | accuracy:1.0 | loss:-0.05693031847476959
+Training batch: 27/30 | time: 30.420 | accuracy:1.0 | loss:-0.056018564850091934
+Training batch: 28/30 | time: 24.110 | accuracy:0.75 | loss:-1.7601940631866455
+Training batch: 29/30 | time: 25.203 | accuracy:1.0 | loss:-0.05508429557085037
+Training batch: 30/30 | time: 31.827 | accuracy:1.0 | loss:-0.05626365542411804
+Done!
+Evaluating system on gsm8k split val
+Evaluation batch: 1/33 | time: 35.802 | Accuracy: 75.0% (3/4)
+Evaluation batch: 2/33 | time: 29.355 | Accuracy: 87.5% (7/8)
+Evaluation batch: 3/33 | time: 28.636 | Accuracy: 91.7% (11/12)
+Evaluation batch: 4/33 | time: 28.741 | Accuracy: 87.5% (14/16)
+Evaluation batch: 5/33 | time: 27.590 | Accuracy: 90.0% (18/20)
+Evaluation batch: 6/33 | time: 28.339 | Accuracy: 91.7% (22/24)
+Evaluation batch: 7/33 | time: 25.999 | Accuracy: 92.9% (26/28)
+Evaluation batch: 8/33 | time: 30.952 | Accuracy: 93.8% (30/32)
+Evaluation batch: 9/33 | time: 22.793 | Accuracy: 94.4% (34/36)
+Evaluation batch: 10/33 | time: 27.450 | Accuracy: 95.0% (38/40)
+Evaluation batch: 11/33 | time: 28.301 | Accuracy: 93.2% (41/44)
+Evaluation batch: 12/33 | [GraphTransformer] parse fallback used for 3/4 participating agents
+time: 25.677 | Accuracy: 93.8% (45/48)
+Evaluation batch: 13/33 | time: 26.712 | Accuracy: 94.2% (49/52)
+Evaluation batch: 14/33 | time: 26.734 | Accuracy: 94.6% (53/56)
+Evaluation batch: 15/33 | time: 25.967 | Accuracy: 95.0% (57/60)
+Evaluation batch: 16/33 | time: 31.963 | Accuracy: 95.3% (61/64)
+Evaluation batch: 17/33 | time: 29.795 | Accuracy: 95.6% (65/68)
+Evaluation batch: 18/33 | time: 28.570 | Accuracy: 95.8% (69/72)
+Evaluation batch: 19/33 | time: 24.192 | Accuracy: 96.1% (73/76)
+Evaluation batch: 20/33 | time: 27.623 | Accuracy: 96.2% (77/80)
+Evaluation batch: 21/33 | time: 26.551 | Accuracy: 96.4% (81/84)
+Evaluation batch: 22/33 | time: 25.392 | Accuracy: 96.6% (85/88)
+Evaluation batch: 23/33 | time: 22.702 | Accuracy: 96.7% (89/92)
+Evaluation batch: 24/33 | time: 27.712 | Accuracy: 96.9% (93/96)
+Evaluation batch: 25/33 | time: 22.728 | Accuracy: 97.0% (97/100)
+Evaluation batch: 26/33 | time: 26.356 | Accuracy: 96.2% (100/104)
+Evaluation batch: 27/33 | time: 27.485 | Accuracy: 96.3% (104/108)
+Evaluation batch: 28/33 | time: 32.332 | Accuracy: 96.4% (108/112)
+Evaluation batch: 29/33 | time: 31.623 | Accuracy: 96.6% (112/116)
+Evaluation batch: 30/33 | time: 29.940 | Accuracy: 96.7% (116/120)
+Evaluation batch: 31/33 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 30.307 | Accuracy: 96.0% (119/124)
+Evaluation batch: 32/33 | time: 24.922 | Accuracy: 95.3% (122/128)
+Evaluation batch: 33/33 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 27.518 | Accuracy: 95.5% (126/132)
+Done!
+Score: 0.9545454545454546
+
+=== Generating Analysis Report ===
+[Analysis] Edge heatmap saved to /data/MPAS/analysis/run_gsm8k/05-31-10-25/edge_heatmap.png
+[Analysis] Centrality chart saved to /data/MPAS/analysis/run_gsm8k/05-31-10-25/centrality.png
+[Analysis] Topology evolution saved to /data/MPAS/analysis/run_gsm8k/05-31-10-25/topology_evolution.png
+[Analysis] Correct vs incorrect comparison saved to /data/MPAS/analysis/run_gsm8k/05-31-10-25/correct_vs_incorrect.png
+[Analysis] SATA routing diagnostics saved to /data/MPAS/analysis/run_gsm8k/05-31-10-25/sata_routing.png
+[Analysis] Embedding space & pool discovery saved to /data/MPAS/analysis/run_gsm8k/05-31-10-25/embedding_space.png
+[Analysis] Pool discovery data saved to /data/MPAS/analysis/run_gsm8k/05-31-10-25/pool_discovery.json
+[Analysis] Summary saved to /data/MPAS/analysis/run_gsm8k/05-31-10-25/analysis_summary.json
+[Analysis] Training history saved to /data/MPAS/analysis/run_gsm8k/05-31-10-25/training_history.json
+[CostTracker] Training cost chart saved to /data/MPAS/analysis/run_gsm8k/05-31-10-25/cost_training.png
+[CostTracker] Cost records saved to /data/MPAS/analysis/run_gsm8k/05-31-10-25/cost_records.json

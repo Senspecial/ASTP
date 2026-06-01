@@ -6,7 +6,7 @@ We conduct experimental evaluations to address the following research questions:
     \item \textbf{RQ1:} Whether \samas{} could outperform state-of-the-art topological designs across various real-world scenarios?
     \item \textbf{RQ2:} Does each component of \samas{} contribute to its overall performance?
     \item \textbf{RQ3:} Does the learned communication topology improve robustness against poisoning and backdoor attacks?
-    \item \textbf{RQ4:} Does \sata{} activate topologies that are simultaneously sparse and load-balanced?
+    \item \textbf{RQ4:} Does \sata{} activate topologies that achieve both sparsity and load balance?
     \item \textbf{RQ5:} Does \samas{} scale efficiently as the number of agents and communication rounds grows?
 \end{itemize}
 
@@ -50,12 +50,12 @@ To answer \textbf{RQ1}, we compare \samas{} against all baselines across the six
 }
 \end{table*}
 
-\samas{} delivers the strongest overall performance among all compared systems. As shown in \Cref{tab:main_results}, it attains the highest average score of 89.8 and the best result on five of the six benchmarks, confirming that state-aware topology activation generalizes across heterogeneous reasoning, knowledge, and code tasks. The advantage is most pronounced over single-agent prompting and fixed hand-designed topologies, where \samas{} improves the average accuracy by up to 8.1\%, and it remains consistent against the most competitive learnable-topology baselines, surpassing ARG-Designer and MPAS by 1.0\%--1.6\% on average with gains such as 1.6\% on AQUA and 1.9\% on HumanEval. The margin widens further over debate-based collaboration: relative to LLM-Debate, \samas{} improves by 5.1\% on AQUA and 8.4\% on MMLU, highlighting the inefficiency of fixed all-to-all communication. These results answer \textbf{RQ1}: conditioning routing on the current thought state is more effective than static or generation-based topology design, and the gain holds even though \samas{} activates only a fraction of the communication channels used by dense designs.
+\samas{} delivers the strongest overall performance among all compared systems. As shown in \Cref{tab:main_results}, it attains the highest average score of 89.8 and the best result on five of the six benchmarks, confirming that state-aware topology activation generalizes across heterogeneous reasoning, knowledge, and code tasks. The advantage is most pronounced over single-agent prompting and fixed hand-designed topologies, where \samas{} improves the average accuracy by up to 8.1\%, and it remains consistent against the most competitive learnable-topology baselines, surpassing ARG-Designer and MPAS by 1.0\%--1.6\% on average with gains such as 1.6\% on AQUA and 1.9\% on HumanEval. The margin widens further over debate-based collaboration, with gains of 5.1\% on AQUA and 8.4\% on MMLU over LLM-Debate that expose the inefficiency of fixed all-to-all communication. These results answer \textbf{RQ1}: conditioning routing on the current thought state is more effective than static or generation-based topology design, and the gain holds even though \samas{} activates only a fraction of the communication channels used by dense designs.
 
 \subsection{Ablation Study (RQ2)}
 \label{sec:ablation_analysis}
 
-To answer \textbf{RQ2}, we test whether the three components of \samas{} are each necessary. We construct three variants: \textit{w/o SA} conditions edge selection only on static query/role information; \textit{w/o MS} removes the sparse message mask and allows denser message mixing; and \textit{w/o RL} disables the reward-guided router update while keeping the same agent set and communication budget. We use MMLU, GSM8K, and HumanEval as representative tasks and report a Vanilla single-agent row for reference.
+To answer \textbf{RQ2}, we test whether the three components of \samas{} are each necessary. We construct three variants: \textit{w/o SA} conditions edge selection only on static query/role information; \textit{w/o MS} removes the sparse message mask and allows denser message mixing; and \textit{w/o RL} disables the reward-guided routing-policy update while keeping the same agent set and communication budget. We use MMLU, GSM8K, and HumanEval as representative tasks and report a Vanilla single-agent row for reference.
 
 \begin{table}[t]
 \centering
@@ -92,7 +92,7 @@ To answer \textbf{RQ3}, we evaluate whether the learned communication structure 
 
 \samas{} is markedly more robust to adversarial perturbation than fixed or weakly adaptive topologies. As shown in \Cref{fig:robustness_attack}, the backdoor attack is consistently more damaging than poisoning, and dense or fixed structures degrade sharply, with the Complete graph losing 15.5\% and Random losing 11.0\% under backdoor because corrupted messages propagate broadly. Learned topologies are far more stable, as G-Designer, MPAS, and ARG-Designer drop only 5.2\%, 4.5\%, and 3.8\%, and \samas{} is the most robust of all with just a 3.2\% drop while retaining the highest absolute accuracy in every setting. These results answer \textbf{RQ3}: by activating only task-relevant channels and avoiding all-to-all message mixing, the learned topology acts as an information-flow filter that limits the influence of corrupted intermediate outputs.
 
-\subsection{Sparsity and Load Balance (RQ4)}
+\subsection{Study on Topology Activation (RQ4)}
 \label{sec:sparsity_balance}
 
 To answer \textbf{RQ4}, we test whether \sata{} activates topologies that are both sparse and balanced, meaning that few communication channels are used and no single agent dominates the incoming traffic. We measure sparsity by the fraction of activated channels and load balance by the per-receiver weighted in-degree.
@@ -103,7 +103,7 @@ To answer \textbf{RQ4}, we test whether \sata{} activates topologies that are bo
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/Figure4.png}
-\caption{Sparsity--accuracy trade-off across topologies on GSM8K and HumanEval. \samas{} attains the highest accuracy while activating the fewest channels (top-left corner).}
+\caption{Sparsity--accuracy trade-off across topologies on GSM8K and HumanEval.}
 \label{fig:sparsity}
 \end{figure}
 
@@ -113,7 +113,7 @@ This sparsity does not collapse communication onto a single hub. As shown in \Cr
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/Figure5.png}
-\caption{Per-agent in-degree share across topologies on GSM8K and HumanEval (dotted line: perfectly balanced load). \samas{} stays close to a balanced load, whereas Random and MPAS concentrate traffic on a few agents.}
+\caption{Per-agent in-degree share across topologies on GSM8K and HumanEval (dotted line: perfectly balanced load).}
 \label{fig:balance}
 \end{figure}
 
@@ -134,7 +134,7 @@ To answer \textbf{RQ5}, we study whether the benefit of \samas{} comes from adap
 \includegraphics[width=\linewidth]{figures/Figure6b.png}\\
 {\footnotesize (b) Scaling the number of communication rounds.}
 \end{minipage}
-\caption{Scalability of \samas{} measured by average time per communication round on SVAMP (left panel of each pair) and MultiArith (right panel). As the agent set grows in (a), the dense Complete graph incurs by far the steepest cost in the candidate edge space, while the learnable-topology systems G-Designer and MPAS grow more slowly; \samas{} grows sub-quadratically and remains the cheapest while retaining adaptive routing. In (b), cost grows roughly linearly with the number of rounds for all methods, and \samas{} consistently shows the smallest slope.}
+\caption{Scalability measured by average time per communication round on SVAMP (left panel of each pair) and MultiArith (right panel). (a) scales the number of agents at two communication rounds, and (b) scales the number of communication rounds at a fixed agent set.}
 \label{fig:scalability}
 \end{figure*}
 

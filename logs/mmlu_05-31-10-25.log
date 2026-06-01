@@ -1,0 +1,23 @@
+=== MMLU SATA+LLM Hint ===
+Started at: Sun May 31 10:25:29 AM CST 2026
+PID: 1755440
+usage: run_mmlu.py [-h]
+                   [--mode {DirectAnswer,FullConnectedSystem,StarConnectedSystem,CycleConnectedSystem,BicycleConnectedSystem,ChainConnectedSystem,TreeConnectedSystem,RandomSystem,OptimizedSystem,SATASystem}]
+                   [--num_agents NUM_AGENTS] [--num_iterations NUM_ITERATIONS]
+                   [--model_name MODEL_NAME] [--domain DOMAIN]
+                   [--aggregation_strategy {Concat,EdgeSelection,EdgeAttentionPooling,AttentionPooling,GraphTransformer}]
+                   [--edge_prompts EDGE_PROMPTS] [--rounds ROUNDS]
+                   [--batch_size BATCH_SIZE] [--draw DRAW] [--debug DEBUG]
+                   [--alpha1 ALPHA1] [--alpha2 ALPHA2]
+                   [--sata_embedding_dim SATA_EMBEDDING_DIM]
+                   [--sata_top_k SATA_TOP_K] [--sata_n_backup SATA_N_BACKUP]
+                   [--sata_per_receiver_k SATA_PER_RECEIVER_K]
+                   [--sata_pool_bonus SATA_POOL_BONUS]
+                   [--sata_use_text_embeddings SATA_USE_TEXT_EMBEDDINGS]
+                   [--sata_bias_step SATA_BIAS_STEP]
+                   [--sata_eval_temperature SATA_EVAL_TEMPERATURE]
+                   [--sata_ensemble_n SATA_ENSEMBLE_N]
+                   [--beta_entropy BETA_ENTROPY] [--grad_clip GRAD_CLIP]
+                   [--max_tokens MAX_TOKENS] [--pipeline_depth PIPELINE_DEPTH]
+                   [--seed SEED]
+run_mmlu.py: error: unrecognized arguments: --round_adaptive True

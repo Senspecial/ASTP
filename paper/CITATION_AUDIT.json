@@ -1,0 +1,58 @@
+{
+  "audit_skill": "citation-audit",
+  "verdict": "WARN",
+  "reason_code": "metadata_drift_resolved_self_cite_unverified",
+  "summary": "Initial FAIL-level issues (4 hallucinated/duplicate entries + 4 metadata fixes + 1 wrong-context wording) all applied. Manuscript compiles cleanly to 10 pages with 30 unique cite keys, no undefined-citation warnings. Remaining: yu2026mpas (self-cite to AAAI 2026, web-unverifiable), 5 unused bib entries left in place pending user decision, and reviewer-independence contract not satisfied (Codex MCP unavailable; web fallback used).",
+  "audited_input_hashes": {
+    "references.bib":                  "sha256:0824b54a8d8b503d22de3771d60aeb02421a0f1f7f6bbbd1d92d0d33c36bf0b2",
+    "main.tex":                        "sha256:945cef4b39375cdf464d4a2e636157de8815fcfeb0902a88f73ef683e13312a3",
+    "sections/1_introduction.tex":     "sha256:db576a3439c54f84a1431666e53800ed4384b3a8d59e3992ee2c359159c564a7",
+    "sections/2_related_work.tex":     "sha256:adf801a12043d6adae8ba2869edc22212b92713e027abeddd50bc6920b15d208",
+    "sections/5_experiments.tex":      "sha256:c02b2f2ca3a47dda8bb63e24d53dc2584ba6d820c52d1341d396a59e8252615f",
+    ".aris/citation-audit/contexts.txt": "sha256:3749a69cb954350fca2b63b4ac728c27f398dc987073fe8eb6c6ea0a09f58f44"
+  },
+  "trace_path": ".aris/traces/citation-audit/2026-06-01_run01/",
+  "thread_id": "n/a-codex-mcp-unavailable",
+  "reviewer_model": "claude-fallback (intended: gpt-5.4)",
+  "reviewer_reasoning": "xhigh (intended); fallback web verification used because Codex MCP returned 'Missing environment variable: OPENAI_API_KEY'",
+  "generated_at": "2026-06-01T06:23:00Z",
+  "details": {
+    "total_entries": 35,
+    "counts": {
+      "KEEP": 28,
+      "FIX": 0,
+      "REPLACE": 0,
+      "REMOVE": 0,
+      "UNCERTAIN": 6,
+      "UNUSED": 5
+    },
+    "post_fix_actions_applied": [
+      "removed: saha2023language (hallucinated metadata)",
+      "removed: hu2024agentprune (wrong arXiv ID and authors)",
+      "removed: jiang2024tree (key/title mismatch)",
+      "removed: liu2023chain (duplicate of liu2023dynamic; rich DBLP metadata kept under liu2023dynamic key)",
+      "renamed: chen2024optimizing -> li2024sparse (matches actual first author Yunxuan Li); 2 .tex sites updated",
+      "fixed: leong2025amas (Chong Leong -> Hui Yi Leong, full 7-author list)",
+      "fixed: chen2023agentverse (CoRR 2023 -> ICLR 2024 with full 16-author list)",
+      "fixed: lepikhin2021gshard (year 2020 -> 2021, ICLR venue)",
+      "enriched: wu2026card (full 8-author list, ICLR 2026 venue confirmed via arXiv)",
+      "enriched: shen2025eiblearner (full 8-author list confirmed via ACL Anthology)",
+      "reworded: sections/1_introduction.tex:17 (MPAS/EIB-Learner/AMAS context now reads as motivating examples, not failure cases)"
+    ],
+    "remaining_uncertain": [
+      "yu2026mpas: AAAI 2026 self-cite, not web-verifiable; user should add official DOI when published",
+      "deepseek2024v3: UNUSED — remove or wire in",
+      "hendrycks2021measuring: UNUSED — URL hash looks suspicious; if used elsewhere, fix URL",
+      "qian2024communicative: UNUSED ChatDev paper — remove or wire in",
+      "liu2019darts: UNUSED DARTS paper — remove or wire in",
+      "zoph2017neural: UNUSED NAS-RL paper — remove or wire in"
+    ],
+    "compile_check": {
+      "pdf_pages": 10,
+      "pdf_bytes": 1742530,
+      "citation_undefined_warnings": 0,
+      "reference_undefined_warnings": 0
+    },
+    "reviewer_contract_status": "DOWNGRADED — fresh-thread cross-model gpt-5.4 review not performed because Codex MCP returned missing-API-key. Re-run is required before submission at assurance: submission."
+  }
+}

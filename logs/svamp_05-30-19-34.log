@@ -1,0 +1,100 @@
+=== SVAMP SATA+LLM Hint ===
+Started at: Sat May 30 07:34:19 PM CST 2026
+PID: 1114109
+['Inspector', 'MathSolver', 'MathematicalAnalyst', 'MathProgrammingExpert']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15543.40it/s]
+edge_prompts are ['Whether the analysis from an expert comes from a credible and well-regarded source or not.', 'Whether the feedback or suggestion from an expert is constructive and aimed at improving our discussion.']
+Total number of train questions:  900
+Total number of val questions:  100
+Optimizing system on svamp split train
+Training batch: 1/50 | time: 140.261 | accuracy:0.5 | loss:0.25472211837768555
+Training batch: 2/50 | time: 140.270 | accuracy:0.75 | loss:-0.5472077131271362
+Training batch: 3/50 | time: 19.745 | accuracy:1.0 | loss:-0.024773932993412018
+Training batch: 4/50 | time: 23.044 | accuracy:0.5 | loss:-0.11792254447937012
+Training batch: 5/50 | time: 22.623 | accuracy:1.0 | loss:-0.024338142946362495
+Training batch: 6/50 | time: 21.487 | accuracy:1.0 | loss:-0.024326272308826447
+Training batch: 7/50 | time: 26.719 | accuracy:0.75 | loss:0.5192679166793823
+Training batch: 8/50 | time: 24.561 | accuracy:1.0 | loss:-0.024785194545984268
+Training batch: 9/50 | time: 140.197 | accuracy:0.75 | loss:-0.46118640899658203
+Training batch: 10/50 | time: 140.200 | accuracy:1.0 | loss:-0.02710816264152527
+Training batch: 11/50 | time: 33.816 | accuracy:0.75 | loss:0.0647660493850708
+Training batch: 12/50 | time: 80.246 | accuracy:1.0 | loss:-0.02973983995616436
+Training batch: 13/50 | time: 196.907 | accuracy:1.0 | loss:-0.030890826135873795
+Training batch: 14/50 | time: 150.478 | accuracy:1.0 | loss:-0.031865984201431274
+Training batch: 15/50 | time: 31.191 | accuracy:1.0 | loss:-0.034468699246644974
+Training batch: 16/50 | time: 31.196 | accuracy:1.0 | loss:-0.034119755029678345
+Training batch: 17/50 | time: 19.060 | accuracy:1.0 | loss:-0.03714819997549057
+Training batch: 18/50 | time: 19.646 | accuracy:1.0 | loss:-0.03910438343882561
+Training batch: 19/50 | time: 17.608 | accuracy:1.0 | loss:-0.04203224182128906
+Training batch: 20/50 | time: 79.138 | accuracy:0.75 | loss:0.030339598655700684
+Training batch: 21/50 | time: 77.337 | accuracy:1.0 | loss:-0.04104609414935112
+Training batch: 22/50 | time: 77.636 | accuracy:1.0 | loss:-0.0439935028553009
+Training batch: 23/50 | time: 136.624 | accuracy:1.0 | loss:-0.04721660166978836
+Training batch: 24/50 | time: 81.952 | accuracy:0.75 | loss:-0.655665397644043
+Training batch: 25/50 | time: 78.993 | accuracy:1.0 | loss:-0.05254200100898743
+Training batch: 26/50 | time: 79.776 | accuracy:0.75 | loss:0.6489133834838867
+Training batch: 27/50 | time: 25.200 | accuracy:0.75 | loss:-0.3242177963256836
+Training batch: 28/50 | time: 79.968 | accuracy:1.0 | loss:-0.054803378880023956
+Training batch: 29/50 | time: 63.299 | accuracy:1.0 | loss:-0.054672811180353165
+Training batch: 30/50 | time: 25.175 | accuracy:1.0 | loss:-0.05412174016237259
+Training batch: 31/50 | time: 25.176 | accuracy:1.0 | loss:-0.054919708520174026
+Training batch: 32/50 | time: 19.425 | accuracy:1.0 | loss:-0.05459456890821457
+Training batch: 33/50 | time: 139.034 | accuracy:1.0 | loss:-0.05585946887731552
+Training batch: 34/50 | time: 119.618 | accuracy:0.75 | loss:-1.4838993549346924
+Training batch: 35/50 | time: 83.470 | accuracy:1.0 | loss:-0.05139147490262985
+Training batch: 36/50 | time: 83.472 | accuracy:0.75 | loss:-1.1933338642120361
+Training batch: 37/50 | time: 22.138 | accuracy:1.0 | loss:-0.04894798994064331
+Training batch: 38/50 | time: 22.142 | accuracy:1.0 | loss:-0.05180484801530838
+Training batch: 39/50 | time: 77.101 | accuracy:1.0 | loss:-0.04481513798236847
+Training batch: 40/50 | time: 139.053 | accuracy:1.0 | loss:-0.04396864026784897
+Training batch: 41/50 | time: 120.485 | accuracy:1.0 | loss:-0.04205881804227829
+Training batch: 42/50 | time: 58.535 | accuracy:1.0 | loss:-0.03921760991215706
+Training batch: 43/50 | time: 25.515 | accuracy:1.0 | loss:-0.0441114716231823
+Training batch: 44/50 | time: 25.519 | accuracy:1.0 | loss:-0.04846575856208801
+Training batch: 45/50 | time: 78.488 | accuracy:1.0 | loss:-0.05035277456045151
+Training batch: 46/50 | time: 78.489 | accuracy:1.0 | loss:-0.04254109412431717
+Training batch: 47/50 | time: 21.939 | accuracy:0.75 | loss:8.736056327819824
+Training batch: 48/50 | time: 142.510 | accuracy:0.75 | loss:0.4526703357696533
+Training batch: 49/50 | time: 120.578 | accuracy:1.0 | loss:-0.04134499654173851
+Training batch: 50/50 | time: 179.772 | accuracy:0.75 | loss:-20.194255828857422
+Done!
+Evaluating system on svamp split val
+Evaluation batch: 1/25 | time: 21.251 | Accuracy: 100.0% (4/4)
+Evaluation batch: 2/25 | time: 142.494 | Accuracy: 87.5% (7/8)
+Evaluation batch: 3/25 | time: 78.838 | Accuracy: 91.7% (11/12)
+Evaluation batch: 4/25 | time: 76.492 | Accuracy: 93.8% (15/16)
+Evaluation batch: 5/25 | time: 83.089 | Accuracy: 95.0% (19/20)
+Evaluation batch: 6/25 | time: 24.220 | Accuracy: 95.8% (23/24)
+Evaluation batch: 7/25 | time: 35.075 | Accuracy: 96.4% (27/28)
+Evaluation batch: 8/25 | time: 88.883 | Accuracy: 93.8% (30/32)
+Evaluation batch: 9/25 | time: 143.345 | Accuracy: 91.7% (33/36)
+Evaluation batch: 10/25 | time: 114.236 | Accuracy: 92.5% (37/40)
+Evaluation batch: 11/25 | time: 46.967 | Accuracy: 93.2% (41/44)
+Evaluation batch: 12/25 | time: 131.366 | Accuracy: 93.8% (45/48)
+Evaluation batch: 13/25 | time: 95.209 | Accuracy: 92.3% (48/52)
+Evaluation batch: 14/25 | time: 28.295 | Accuracy: 92.9% (52/56)
+Evaluation batch: 15/25 | time: 85.509 | Accuracy: 93.3% (56/60)
+Evaluation batch: 16/25 | time: 114.740 | Accuracy: 92.2% (59/64)
+Evaluation batch: 17/25 | time: 85.821 | Accuracy: 92.6% (63/68)
+Evaluation batch: 18/25 | time: 22.138 | Accuracy: 93.1% (67/72)
+Evaluation batch: 19/25 | time: 83.693 | Accuracy: 93.4% (71/76)
+Evaluation batch: 20/25 | time: 142.415 | Accuracy: 93.8% (75/80)
+Evaluation batch: 21/25 | time: 53.749 | Accuracy: 94.0% (79/84)
+Evaluation batch: 22/25 | time: 86.878 | Accuracy: 93.2% (82/88)
+Evaluation batch: 23/25 | time: 137.500 | Accuracy: 93.5% (86/92)
+Evaluation batch: 24/25 | time: 21.298 | Accuracy: 93.8% (90/96)
+Evaluation batch: 25/25 | time: 24.079 | Accuracy: 93.0% (93/100)
+Done!
+Score: 0.93
+
+=== Generating Analysis Report ===
+[Analysis] Edge heatmap saved to /data/MPAS/analysis/run_svamp/05-30-19-34/edge_heatmap.png
+[Analysis] Centrality chart saved to /data/MPAS/analysis/run_svamp/05-30-19-34/centrality.png
+[Analysis] SATA routing diagnostics saved to /data/MPAS/analysis/run_svamp/05-30-19-34/sata_routing.png
+[Analysis] Embedding space & pool discovery saved to /data/MPAS/analysis/run_svamp/05-30-19-34/embedding_space.png
+[Analysis] Pool discovery data saved to /data/MPAS/analysis/run_svamp/05-30-19-34/pool_discovery.json
+[Analysis] Summary saved to /data/MPAS/analysis/run_svamp/05-30-19-34/analysis_summary.json
+[Analysis] Training history saved to /data/MPAS/analysis/run_svamp/05-30-19-34/training_history.json
+[CostTracker] No training records.
+[CostTracker] Cost records saved to /data/MPAS/analysis/run_svamp/05-30-19-34/cost_records.json

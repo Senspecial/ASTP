@@ -1,0 +1,67 @@
+=== HumanEval SATA+LLM Hint ===
+Started at: Fri May 29 03:20:22 PM CST 2026
+PID: 8808
+['AlgorithmDesigner', 'BugFixer', 'ProgrammingExpert', 'ProjectManager', 'TestAnalyst']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 13655.75it/s]
+edge_prompts are ['Whether the analysis from an expert comes from a credible and well-regarded source or not.', 'Whether the feedback or suggestion from an expert is constructive and aimed at improving our discussion.']
+Total number of train questions:  161
+Total number of val questions:  161
+Optimizing system on humaneval split train
+Training batch: 1/30 | time: 54.553 | accuracy:0.75 | loss:-0.09674930572509766
+Training batch: 2/30 | time: 56.555 | accuracy:0.75 | loss:-0.23338580131530762
+Training batch: 3/30 | time: 62.085 | accuracy:0.75 | loss:1.242934226989746
+Training batch: 4/30 | time: 66.822 | accuracy:0.5 | loss:1.6557989120483398
+Training batch: 5/30 | time: 85.132 | accuracy:0.75 | loss:0.26410770416259766
+Training batch: 6/30 | time: 111.477 | accuracy:1.0 | loss:0.11428467929363251
+Training batch: 7/30 | time: 55.314 | accuracy:1.0 | loss:0.11505882441997528
+Training batch: 8/30 | time: 47.928 | accuracy:1.0 | loss:0.09689463675022125
+Training batch: 9/30 | time: 61.673 | accuracy:1.0 | loss:0.09782329946756363
+Training batch: 10/30 | time: 56.301 | accuracy:0.25 | loss:-0.12330174446105957
+Training batch: 11/30 | time: 70.148 | accuracy:1.0 | loss:0.07677354663610458
+Training batch: 12/30 | time: 75.993 | accuracy:1.0 | loss:0.07447940856218338
+Training batch: 13/30 | time: 43.875 | accuracy:0.75 | loss:0.5278019905090332
+Training batch: 14/30 | time: 54.555 | accuracy:0.75 | loss:-0.16315674781799316
+Training batch: 15/30 | time: 47.835 | accuracy:1.0 | loss:0.05586662143468857
+Training batch: 16/30 | time: 67.940 | accuracy:0.5 | loss:-0.10901021957397461
+Training batch: 17/30 | time: 123.186 | accuracy:0.75 | loss:0.3237953186035156
+Training batch: 18/30 | time: 170.536 | accuracy:1.0 | loss:0.054371315985918045
+Training batch: 19/30 | time: 223.176 | accuracy:0.75 | loss:0.9860060214996338
+Training batch: 20/30 | time: 76.783 | accuracy:0.75 | loss:0.29318952560424805
+Training batch: 21/30 | time: 57.495 | accuracy:1.0 | loss:0.045843787491321564
+Training batch: 22/30 | time: 58.823 | accuracy:1.0 | loss:0.030635621398687363
+Training batch: 23/30 | time: 58.349 | accuracy:1.0 | loss:0.04583314433693886
+Training batch: 24/30 | time: 47.342 | accuracy:0.75 | loss:0.6795310974121094
+Training batch: 25/30 | time: 55.502 | accuracy:0.75 | loss:-4.144773960113525
+Training batch: 26/30 | time: 53.555 | accuracy:0.75 | loss:-4.981312274932861
+Training batch: 27/30 | time: 50.086 | accuracy:1.0 | loss:0.04269272834062576
+Training batch: 28/30 | time: 50.294 | accuracy:0.75 | loss:-3.7870004177093506
+Training batch: 29/30 | time: 63.338 | accuracy:0.5 | loss:1.6071128845214844
+Training batch: 30/30 | time: 48.758 | accuracy:1.0 | loss:0.03766905516386032
+Done!
+Evaluating system on humaneval split val
+Evaluation batch: 1/41 | time: 49.915 | Accuracy: 75.0% (3/4)
+Evaluation batch: 2/41 | time: 48.850 | Accuracy: 62.5% (5/8)
+Evaluation batch: 3/41 | time: 51.119 | Accuracy: 75.0% (9/12)
+Evaluation batch: 4/41 | time: 60.403 | Accuracy: 68.8% (11/16)
+Evaluation batch: 5/41 | time: 50.535 | Accuracy: 75.0% (15/20)
+Evaluation batch: 6/41 | time: 48.325 | Accuracy: 75.0% (18/24)
+Evaluation batch: 7/41 | time: 61.564 | Accuracy: 78.6% (22/28)
+Evaluation batch: 8/41 | time: 51.690 | Accuracy: 75.0% (24/32)
+Evaluation batch: 9/41 | time: 59.934 | Accuracy: 75.0% (27/36)
+Evaluation batch: 10/41 | time: 68.424 | Accuracy: 77.5% (31/40)
+Evaluation batch: 11/41 | time: 56.245 | Accuracy: 77.3% (34/44)
+Evaluation batch: 12/41 | time: 53.028 | Accuracy: 79.2% (38/48)
+Evaluation batch: 13/41 | time: 49.261 | Accuracy: 80.8% (42/52)
+Evaluation batch: 14/41 | time: 57.540 | Accuracy: 82.1% (46/56)
+Evaluation batch: 15/41 | time: 55.245 | Accuracy: 81.7% (49/60)
+Evaluation batch: 16/41 | time: 54.937 | Accuracy: 82.8% (53/64)
+Evaluation batch: 17/41 | time: 52.006 | Accuracy: 83.8% (57/68)
+Evaluation batch: 18/41 | time: 63.337 | Accuracy: 83.3% (60/72)
+Evaluation batch: 19/41 | time: 43.757 | Accuracy: 84.2% (64/76)
+Evaluation batch: 20/41 | time: 44.662 | Accuracy: 85.0% (68/80)
+Evaluation batch: 21/41 | time: 65.871 | Accuracy: 85.7% (72/84)
+Evaluation batch: 22/41 | time: 53.210 | Accuracy: 85.2% (75/88)
+Evaluation batch: 23/41 | time: 64.114 | Accuracy: 83.7% (77/92)
+Evaluation batch: 24/41 | time: 51.197 | Accuracy: 82.3% (79/96)
+Evaluation batch: 25/41 | 

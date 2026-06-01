@@ -1,0 +1,234 @@
+=== GSM8K SATA+LLM Hint ===
+Started at: Sun May 31 12:25:06 PM CST 2026
+PID: 1835290
+['Inspector', 'MathSolver', 'MathematicalAnalyst', 'MathProgrammingExpert']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 16430.11it/s]
+edge_prompts are ['Whether the analysis from an expert comes from a credible and well-regarded source or not.', 'Whether the feedback or suggestion from an expert is constructive and aimed at improving our discussion.']
+Total number of train questions:  1187
+Total number of val questions:  132
+Optimizing system on gsm8k split train
+Training batch: 1/50 | time: 28.411 | accuracy:1.0 | loss:-0.00832638330757618
+Training batch: 2/50 | time: 28.421 | accuracy:1.0 | loss:-0.009315412491559982
+Training batch: 3/50 | time: 35.548 | accuracy:1.0 | loss:-0.01743900030851364
+Training batch: 4/50 | time: 35.928 | accuracy:0.75 | loss:-3.9032163619995117
+Training batch: 5/50 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 31.344 | accuracy:1.0 | loss:-0.03563901036977768
+Training batch: 6/50 | time: 32.668 | accuracy:1.0 | loss:-0.04388051480054855
+Training batch: 7/50 | time: 32.776 | accuracy:1.0 | loss:-0.0296269953250885
+Training batch: 8/50 | time: 31.076 | accuracy:1.0 | loss:-0.014092829078435898
+Training batch: 9/50 | time: 33.390 | accuracy:1.0 | loss:-0.02558516152203083
+Training batch: 10/50 | time: 33.393 | accuracy:1.0 | loss:-0.020752575248479843
+Training batch: 11/50 | time: 33.818 | accuracy:0.5 | loss:0.19125652313232422
+Training batch: 12/50 | time: 33.821 | accuracy:0.75 | loss:0.05128145217895508
+Training batch: 13/50 | time: 27.530 | accuracy:1.0 | loss:-0.05051090568304062
+Training batch: 14/50 | time: 28.143 | accuracy:1.0 | loss:-0.0537751168012619
+Training batch: 15/50 | time: 28.127 | accuracy:1.0 | loss:-0.0385255366563797
+Training batch: 16/50 | time: 27.519 | accuracy:1.0 | loss:-0.03536568209528923
+Training batch: 17/50 | time: 30.238 | accuracy:1.0 | loss:0.025107989087700844
+Training batch: 18/50 | time: 32.747 | accuracy:1.0 | loss:-0.027218926697969437
+Training batch: 19/50 | time: 36.621 | accuracy:0.75 | loss:-1.7856464385986328
+Training batch: 20/50 | time: 34.116 | accuracy:1.0 | loss:-0.03734925389289856
+Training batch: 21/50 | time: 27.323 | accuracy:1.0 | loss:-0.01776440627872944
+Training batch: 22/50 | time: 30.969 | accuracy:1.0 | loss:-0.017017463222146034
+Training batch: 23/50 | time: 38.300 | accuracy:1.0 | loss:-0.01893811859190464
+Training batch: 24/50 | time: 34.658 | accuracy:1.0 | loss:-0.018742932006716728
+Training batch: 25/50 | time: 38.509 | accuracy:0.75 | loss:1.3208632469177246
+Training batch: 26/50 | time: 38.512 | accuracy:1.0 | loss:-0.03953898325562477
+Training batch: 27/50 | time: 30.970 | accuracy:1.0 | loss:-0.015150443650782108
+Training batch: 28/50 | time: 39.477 | accuracy:0.75 | loss:0.4877748489379883
+Training batch: 29/50 | time: 25.000 | accuracy:1.0 | loss:0.03819195181131363
+Training batch: 30/50 | time: 31.389 | accuracy:1.0 | loss:0.0551283173263073
+Training batch: 31/50 | time: 34.854 | accuracy:0.75 | loss:1.023697853088379
+Training batch: 32/50 | time: 32.614 | accuracy:1.0 | loss:0.04621075093746185
+Training batch: 33/50 | time: 30.854 | accuracy:0.5 | loss:-0.014333009719848633
+Training batch: 34/50 | time: 30.368 | accuracy:1.0 | loss:-0.024712994694709778
+Training batch: 35/50 | [GraphTransformer] parse fallback used for 3/4 participating agents
+time: 43.456 | accuracy:1.0 | loss:-0.025002291426062584
+Training batch: 36/50 | time: 35.267 | accuracy:1.0 | loss:-0.017717693001031876
+Training batch: 37/50 | time: 36.091 | accuracy:1.0 | loss:-0.021965069696307182
+Training batch: 38/50 | time: 37.202 | accuracy:1.0 | loss:-0.016938360407948494
+Training batch: 39/50 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 39.818 | accuracy:1.0 | loss:-0.00825983751565218
+Training batch: 40/50 | time: 34.733 | accuracy:0.75 | loss:-0.6447677612304688
+Training batch: 41/50 | time: 43.029 | accuracy:1.0 | loss:-0.007446912117302418
+Training batch: 42/50 | time: 50.708 | accuracy:1.0 | loss:-0.006140801589936018
+Training batch: 43/50 | time: 32.190 | accuracy:1.0 | loss:-0.0033044188749045134
+Training batch: 44/50 | time: 36.675 | accuracy:1.0 | loss:-0.001531913410872221
+Training batch: 45/50 | time: 37.437 | accuracy:1.0 | loss:-0.0025688360910862684
+Training batch: 46/50 | time: 41.048 | accuracy:1.0 | loss:-0.001727154478430748
+Training batch: 47/50 | time: 33.945 | accuracy:1.0 | loss:-0.0011090890038758516
+Training batch: 48/50 | time: 34.787 | accuracy:1.0 | loss:-0.0022859445307403803
+Training batch: 49/50 | time: 41.471 | accuracy:0.75 | loss:7.946613311767578
+Training batch: 50/50 | time: 30.681 | accuracy:1.0 | loss:-0.0013685892336070538
+
+=== SATA parameter L2-norm change (init -> final) ===
+  _text_encoder.0.model.embeddings.LayerNorm.bias    2.2784 ->    2.2784  (+0.00%)
+  _text_encoder.0.model.embeddings.LayerNorm.weight   12.1148 ->   12.1148  (+0.00%)
+  _text_encoder.0.model.embeddings.position_embeddings.weight   10.9311 ->   10.9311  (+0.00%)
+  _text_encoder.0.model.embeddings.token_type_embeddings.weight    0.6705 ->    0.6705  (+0.00%)
+  _text_encoder.0.model.embeddings.word_embeddings.weight  190.3206 ->  190.3206  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.LayerNorm.bias    3.6686 ->    3.6686  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.LayerNorm.weight   11.4248 ->   11.4248  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.dense.bias    1.5474 ->    1.5474  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.dense.weight   16.6646 ->   16.6646  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.key.bias    0.0118 ->    0.0118  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.key.weight   35.5019 ->   35.5019  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.query.bias    6.6642 ->    6.6642  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.query.weight   36.6556 ->   36.6556  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.value.bias    1.6832 ->    1.6832  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.value.weight   16.8566 ->   16.8566  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.intermediate.dense.bias    6.1916 ->    6.1916  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.intermediate.dense.weight   49.4516 ->   49.4516  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.LayerNorm.bias    1.1661 ->    1.1661  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.LayerNorm.weight   12.1421 ->   12.1421  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.dense.bias    1.4589 ->    1.4589  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.dense.weight   34.7902 ->   34.7902  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.LayerNorm.bias    1.9642 ->    1.9642  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.LayerNorm.weight   11.6942 ->   11.6942  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.dense.bias    1.4371 ->    1.4371  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.dense.weight   18.3143 ->   18.3143  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.key.bias    0.0190 ->    0.0190  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.key.weight   32.4749 ->   32.4749  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.query.bias    5.8995 ->    5.8995  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.query.weight   32.5706 ->   32.5706  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.value.bias    0.6248 ->    0.6248  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.value.weight   22.2077 ->   22.2077  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.intermediate.dense.bias    6.1331 ->    6.1331  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.intermediate.dense.weight   55.4303 ->   55.4303  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.LayerNorm.bias    1.1939 ->    1.1939  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.LayerNorm.weight   12.0486 ->   12.0486  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.dense.bias    1.0201 ->    1.0201  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.dense.weight   36.2548 ->   36.2548  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.LayerNorm.bias    2.0672 ->    2.0672  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.LayerNorm.weight   11.9264 ->   11.9264  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.dense.bias    1.2157 ->    1.2157  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.dense.weight   19.9326 ->   19.9326  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.key.bias    0.0176 ->    0.0176  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.key.weight   31.3513 ->   31.3513  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.query.bias    5.0616 ->    5.0616  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.query.weight   31.3860 ->   31.3860  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.value.bias    0.7497 ->    0.7497  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.value.weight   24.8110 ->   24.8110  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.intermediate.dense.bias    5.0589 ->    5.0589  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.intermediate.dense.weight   55.3668 ->   55.3668  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.LayerNorm.bias    0.8889 ->    0.8889  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.LayerNorm.weight   12.7282 ->   12.7282  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.dense.bias    1.2145 ->    1.2145  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.dense.weight   37.1695 ->   37.1695  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.LayerNorm.bias    1.2589 ->    1.2589  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.LayerNorm.weight   11.6214 ->   11.6214  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.dense.bias    1.0660 ->    1.0660  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.dense.weight   21.5938 ->   21.5938  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.key.bias    0.0163 ->    0.0163  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.key.weight   30.7205 ->   30.7205  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.query.bias    3.8919 ->    3.8919  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.query.weight   31.5643 ->   31.5643  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.value.bias    0.4364 ->    0.4364  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.value.weight   27.2552 ->   27.2552  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.intermediate.dense.bias    4.0350 ->    4.0350  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.intermediate.dense.weight   49.7248 ->   49.7248  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.LayerNorm.bias    0.5197 ->    0.5197  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.LayerNorm.weight   14.1450 ->   14.1450  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.dense.bias    1.0179 ->    1.0179  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.dense.weight   33.6716 ->   33.6716  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.LayerNorm.bias    0.9588 ->    0.9588  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.LayerNorm.weight   10.5448 ->   10.5448  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.dense.bias    1.0242 ->    1.0242  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.dense.weight   19.6825 ->   19.6825  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.key.bias    0.0152 ->    0.0152  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.key.weight   29.4670 ->   29.4670  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.query.bias    3.4298 ->    3.4298  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.query.weight   30.7853 ->   30.7853  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.value.bias    0.5715 ->    0.5715  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.value.weight   25.6146 ->   25.6146  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.intermediate.dense.bias    3.6335 ->    3.6335  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.intermediate.dense.weight   47.8277 ->   47.8277  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.LayerNorm.bias    0.8452 ->    0.8452  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.LayerNorm.weight   13.4750 ->   13.4750  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.dense.bias    0.8558 ->    0.8558  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.dense.weight   33.6179 ->   33.6179  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.LayerNorm.bias    1.2537 ->    1.2537  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.LayerNorm.weight   10.9781 ->   10.9781  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.dense.bias    0.7062 ->    0.7062  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.dense.weight   19.9020 ->   19.9020  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.key.bias    0.0105 ->    0.0105  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.key.weight   28.3694 ->   28.3694  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.query.bias    2.1333 ->    2.1333  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.query.weight   29.2181 ->   29.2181  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.value.bias    0.2317 ->    0.2317  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.value.weight   24.0744 ->   24.0744  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.intermediate.dense.bias    1.7178 ->    1.7178  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.intermediate.dense.weight   42.8576 ->   42.8576  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.LayerNorm.bias    0.6084 ->    0.6084  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.LayerNorm.weight   12.6327 ->   12.6327  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.dense.bias    0.7562 ->    0.7562  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.dense.weight   29.7764 ->   29.7764  (+0.00%)
+  _text_encoder.0.model.pooler.dense.bias    0.0000 ->    0.0000
+  _text_encoder.0.model.pooler.dense.weight    3.4938 ->    3.4938  (+0.00%)
+  agent_embeddings                    1.7863 ->    2.1501  (+20.36%) *
+  default_query_embed                 0.7234 ->    0.7234  (+0.00%)
+  edge_bias                           0.0000 ->    0.5007
+  state_lin1.bias                     0.2495 ->    0.6458  (+158.81%) *
+  state_lin1.weight                   4.6250 ->   12.1398  (+162.48%) *
+  state_lin2.bias                     0.0000 ->    0.1059
+  state_lin2.weight                   0.5153 ->    0.5103  (-0.98%)
+  text_projection.bias                0.2509 ->    0.6891  (+174.59%) *
+  text_projection.weight              4.6148 ->   12.3558  (+167.74%) *
+
+Done!
+Evaluating system on gsm8k split val
+Evaluation batch: 1/33 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 46.202 | Accuracy: 75.0% (3/4)
+Evaluation batch: 2/33 | time: 39.835 | Accuracy: 87.5% (7/8)
+Evaluation batch: 3/33 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 39.787 | Accuracy: 91.7% (11/12)
+Evaluation batch: 4/33 | time: 42.994 | Accuracy: 87.5% (14/16)
+Evaluation batch: 5/33 | time: 30.937 | Accuracy: 90.0% (18/20)
+Evaluation batch: 6/33 | time: 33.221 | Accuracy: 91.7% (22/24)
+Evaluation batch: 7/33 | time: 34.565 | Accuracy: 92.9% (26/28)
+Evaluation batch: 8/33 | time: 41.571 | Accuracy: 93.8% (30/32)
+Evaluation batch: 9/33 | time: 31.568 | Accuracy: 94.4% (34/36)
+Evaluation batch: 10/33 | time: 37.910 | Accuracy: 95.0% (38/40)
+Evaluation batch: 11/33 | time: 29.953 | Accuracy: 93.2% (41/44)
+Evaluation batch: 12/33 | time: 32.603 | Accuracy: 93.8% (45/48)
+Evaluation batch: 13/33 | time: 33.434 | Accuracy: 94.2% (49/52)
+Evaluation batch: 14/33 | time: 34.662 | Accuracy: 94.6% (53/56)
+Evaluation batch: 15/33 | time: 37.115 | Accuracy: 95.0% (57/60)
+Evaluation batch: 16/33 | time: 36.280 | Accuracy: 93.8% (60/64)
+Evaluation batch: 17/33 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 38.476 | Accuracy: 94.1% (64/68)
+Evaluation batch: 18/33 | time: 38.040 | Accuracy: 94.4% (68/72)
+Evaluation batch: 19/33 | time: 37.341 | Accuracy: 94.7% (72/76)
+Evaluation batch: 20/33 | time: 41.240 | Accuracy: 95.0% (76/80)
+Evaluation batch: 21/33 | time: 33.791 | Accuracy: 95.2% (80/84)
+Evaluation batch: 22/33 | time: 33.599 | Accuracy: 95.5% (84/88)
+Evaluation batch: 23/33 | time: 31.707 | Accuracy: 95.7% (88/92)
+Evaluation batch: 24/33 | time: 35.702 | Accuracy: 95.8% (92/96)
+Evaluation batch: 25/33 | time: 34.448 | Accuracy: 96.0% (96/100)
+Evaluation batch: 26/33 | time: 39.812 | Accuracy: 95.2% (99/104)
+Evaluation batch: 27/33 | time: 33.240 | Accuracy: 95.4% (103/108)
+Evaluation batch: 28/33 | time: 41.013 | Accuracy: 95.5% (107/112)
+Evaluation batch: 29/33 | time: 39.586 | Accuracy: 95.7% (111/116)
+Evaluation batch: 30/33 | time: 42.132 | Accuracy: 95.8% (115/120)
+Evaluation batch: 31/33 | [GraphTransformer] parse fallback used for 1/4 participating agents
+[GraphTransformer] parse fallback used for 1/4 participating agents
+time: 36.451 | Accuracy: 95.2% (118/124)
+Evaluation batch: 32/33 | time: 30.883 | Accuracy: 94.5% (121/128)
+Evaluation batch: 33/33 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 33.870 | Accuracy: 94.7% (125/132)
+Done!
+Score: 0.946969696969697
+
+=== Generating Analysis Report ===
+[Analysis] Edge heatmap saved to /data/MPAS/analysis/run_gsm8k/05-31-12-25/edge_heatmap.png
+[Analysis] Centrality chart saved to /data/MPAS/analysis/run_gsm8k/05-31-12-25/centrality.png
+[Analysis] Topology evolution saved to /data/MPAS/analysis/run_gsm8k/05-31-12-25/topology_evolution.png
+[Analysis] Correct vs incorrect comparison saved to /data/MPAS/analysis/run_gsm8k/05-31-12-25/correct_vs_incorrect.png
+[Analysis] SATA routing diagnostics saved to /data/MPAS/analysis/run_gsm8k/05-31-12-25/sata_routing.png
+[Analysis] Embedding space & pool discovery saved to /data/MPAS/analysis/run_gsm8k/05-31-12-25/embedding_space.png
+[Analysis] Pool discovery data saved to /data/MPAS/analysis/run_gsm8k/05-31-12-25/pool_discovery.json
+[Analysis] Summary saved to /data/MPAS/analysis/run_gsm8k/05-31-12-25/analysis_summary.json
+[Analysis] Training history saved to /data/MPAS/analysis/run_gsm8k/05-31-12-25/training_history.json
+[CostTracker] Training cost chart saved to /data/MPAS/analysis/run_gsm8k/05-31-12-25/cost_training.png
+[CostTracker] Cost records saved to /data/MPAS/analysis/run_gsm8k/05-31-12-25/cost_records.json

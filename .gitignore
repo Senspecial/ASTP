@@ -35,9 +35,6 @@ Thumbs.db
 # ========================
 # Logs & Runtime
 # ========================
-logs/
-*.log
-nohup.out
 
 # ========================
 # Experiment runs (results)
@@ -63,5 +60,3 @@ Auto-claude-code-research-in-sleep/
 # Large / generated files
 # ========================
 *.pptx
-
-analysis/

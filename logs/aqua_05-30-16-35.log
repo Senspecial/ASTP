@@ -1,0 +1,72 @@
+=== AQuA SATA+LLM Hint ===
+Started at: Sat May 30 04:35:06 PM CST 2026
+PID: 969265
+['Inspector', 'MathSolver', 'MathematicalAnalyst', 'MathProgrammingExpert']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 13049.79it/s]
+edge_prompts are ['Whether the analysis from an expert comes from a credible and well-regarded source or not.', 'Whether the feedback or suggestion from an expert is constructive and aimed at improving our discussion.']
+Total number of train questions:  127
+Total number of val questions:  127
+Optimizing system on aqua split train
+Training batch: 1/30 | time: 90.660 | accuracy:1.0 | loss:-0.025493619963526726
+Training batch: 2/30 | time: 154.198 | accuracy:1.0 | loss:-0.026693083345890045
+Training batch: 3/30 | time: 139.427 | accuracy:0.75 | loss:-0.2395251989364624
+Training batch: 4/30 | time: 92.382 | accuracy:1.0 | loss:-0.03240567445755005
+Training batch: 5/30 | time: 112.059 | accuracy:0.75 | loss:0.43915247917175293
+Training batch: 6/30 | time: 116.561 | accuracy:0.75 | loss:-0.10722196102142334
+Training batch: 7/30 | time: 142.959 | accuracy:1.0 | loss:-0.03380268067121506
+Training batch: 8/30 | time: 121.972 | accuracy:1.0 | loss:-0.033175066113471985
+Training batch: 9/30 | time: 91.823 | accuracy:1.0 | loss:-0.032517075538635254
+Training batch: 10/30 | time: 92.981 | accuracy:1.0 | loss:-0.031847357749938965
+Training batch: 11/30 | time: 91.842 | accuracy:0.75 | loss:0.20932793617248535
+Training batch: 12/30 | time: 92.973 | accuracy:1.0 | loss:-0.03342141956090927
+Training batch: 13/30 | time: 92.672 | accuracy:1.0 | loss:-0.031147446483373642
+Training batch: 14/30 | time: 111.489 | accuracy:0.75 | loss:0.26766276359558105
+Training batch: 15/30 | time: 96.771 | accuracy:1.0 | loss:-0.03224008530378342
+Training batch: 16/30 | time: 108.681 | accuracy:1.0 | loss:-0.031188087537884712
+Training batch: 17/30 | time: 85.645 | accuracy:1.0 | loss:-0.035349030047655106
+Training batch: 18/30 | time: 108.036 | accuracy:1.0 | loss:-0.03176720812916756
+Training batch: 19/30 | time: 83.825 | accuracy:1.0 | loss:-0.03163507953286171
+Training batch: 20/30 | time: 151.873 | accuracy:0.5 | loss:0.05964350700378418
+Training batch: 21/30 | time: 123.464 | accuracy:1.0 | loss:-0.03571034222841263
+Training batch: 22/30 | time: 111.132 | accuracy:1.0 | loss:-0.03754118084907532
+Training batch: 23/30 | time: 111.132 | accuracy:1.0 | loss:-0.036774300038814545
+Training batch: 24/30 | time: 97.870 | accuracy:0.75 | loss:-0.13750481605529785
+Training batch: 25/30 | time: 161.877 | accuracy:1.0 | loss:-0.039347533136606216
+Training batch: 26/30 | time: 147.258 | accuracy:0.75 | loss:-0.051291465759277344
+Training batch: 27/30 | time: 99.184 | accuracy:1.0 | loss:-0.03941647708415985
+Training batch: 28/30 | time: 121.398 | accuracy:1.0 | loss:-0.0410812608897686
+Training batch: 29/30 | time: 134.030 | accuracy:1.0 | loss:-0.042099907994270325
+Training batch: 30/30 | time: 100.139 | accuracy:0.5 | loss:-0.031117677688598633
+Done!
+Evaluating system on aqua split val
+Evaluation batch: 1/32 | time: 117.416 | Accuracy: 100.0% (4/4)
+Evaluation batch: 2/32 | time: 161.196 | Accuracy: 100.0% (8/8)
+Evaluation batch: 3/32 | time: 118.743 | Accuracy: 100.0% (12/12)
+Evaluation batch: 4/32 | time: 139.737 | Accuracy: 93.8% (15/16)
+Evaluation batch: 5/32 | time: 116.603 | Accuracy: 95.0% (19/20)
+Evaluation batch: 6/32 | time: 128.948 | Accuracy: 95.8% (23/24)
+Evaluation batch: 7/32 | time: 158.081 | Accuracy: 92.9% (26/28)
+Evaluation batch: 8/32 | time: 120.618 | Accuracy: 93.8% (30/32)
+Evaluation batch: 9/32 | time: 168.983 | Accuracy: 91.7% (33/36)
+Evaluation batch: 10/32 | time: 177.322 | Accuracy: 90.0% (36/40)
+Evaluation batch: 11/32 | time: 126.446 | Accuracy: 90.9% (40/44)
+Evaluation batch: 12/32 | time: 171.184 | Accuracy: 91.7% (44/48)
+Evaluation batch: 13/32 | time: 176.344 | Accuracy: 92.3% (48/52)
+Evaluation batch: 14/32 | time: 124.942 | Accuracy: 92.9% (52/56)
+Evaluation batch: 15/32 | time: 171.386 | Accuracy: 91.7% (55/60)
+Evaluation batch: 16/32 | time: 150.676 | Accuracy: 90.6% (58/64)
+Evaluation batch: 17/32 | time: 157.551 | Accuracy: 89.7% (61/68)
+Evaluation batch: 18/32 | time: 134.545 | Accuracy: 90.3% (65/72)
+Evaluation batch: 19/32 | time: 144.636 | Accuracy: 89.5% (68/76)
+Evaluation batch: 20/32 | time: 135.546 | Accuracy: 90.0% (72/80)
+Evaluation batch: 21/32 | time: 127.968 | Accuracy: 90.5% (76/84)
+Evaluation batch: 22/32 | time: 133.226 | Accuracy: 90.9% (80/88)
+Evaluation batch: 23/32 | time: 112.168 | Accuracy: 91.3% (84/92)
+Evaluation batch: 24/32 | time: 124.835 | Accuracy: 91.7% (88/96)
+Evaluation batch: 25/32 | time: 112.152 | Accuracy: 92.0% (92/100)
+Evaluation batch: 26/32 | time: 118.774 | Accuracy: 91.3% (95/104)
+Evaluation batch: 27/32 | time: 152.710 | Accuracy: 91.7% (99/108)
+Evaluation batch: 28/32 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 185.418 | Accuracy: 90.2% (101/112)
+Evaluation batch: 29/32 | 

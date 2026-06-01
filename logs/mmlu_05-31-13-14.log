@@ -1,0 +1,32 @@
+=== MMLU SATA+LLM Hint ===
+Started at: Sun May 31 01:14:09 PM CST 2026
+PID: 1869493
+['Critic', 'Doctor', 'Economist', 'Historian', 'Lawyer', 'Mathematician', 'Programmer', 'Psychologist', 'KnowledgeableExpert']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15854.86it/s]
+edge_prompts are ['Whether the analysis from an expert comes from a credible and well-regarded source or not.', 'Whether the feedback or suggestion from an expert is constructive and aimed at improving our discussion.']
+Downloading https://people.eecs.berkeley.edu/~hendrycks/data.tar
+Saved to /data/MPAS/dataset/MMLU/data.tar
+Saved to /data/MPAS/dataset/MMLU/data
+Traceback (most recent call last):
+  File "/data/MPAS/experiment/run_mmlu.py", line 321, in <module>
+    asyncio.run(main())
+  File "/usr/lib64/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/asyncio/base_events.py", line 653, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/data/MPAS/experiment/run_mmlu.py", line 211, in main
+    dataset_train = MMLUDataset('validation')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/MPAS/experiment/evaluator/datasets/mmlu_dataset.py", line 24, in __init__
+    self._records: List[dict] = self._load_data(data_path)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/MPAS/experiment/evaluator/datasets/mmlu_dataset.py", line 35, in _load_data
+    with open(data_path, "r", encoding="utf-8") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/MPAS/dataset/MMLU/data/validation.jsonl'

@@ -1,0 +1,105 @@
+=== MultiArith SATA+LLM Hint ===
+Started at: Sat May 30 07:33:57 PM CST 2026
+PID: 1113579
+['Inspector', 'MathSolver', 'MathematicalAnalyst', 'MathProgrammingExpert']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 13578.92it/s]
+edge_prompts are ['Whether the analysis from an expert comes from a credible and well-regarded source or not.', 'Whether the feedback or suggestion from an expert is constructive and aimed at improving our discussion.']
+Total number of train questions:  480
+Total number of val questions:  120
+Optimizing system on multiarith split train
+Training batch: 1/50 | time: 78.106 | accuracy:1.0 | loss:-0.024852126836776733
+Training batch: 2/50 | time: 79.544 | accuracy:1.0 | loss:-0.02483689785003662
+Training batch: 3/50 | time: 25.843 | accuracy:1.0 | loss:-0.03343544155359268
+Training batch: 4/50 | time: 78.197 | accuracy:1.0 | loss:-0.03461470827460289
+Training batch: 5/50 | time: 92.825 | accuracy:1.0 | loss:-0.041902314871549606
+Training batch: 6/50 | time: 39.043 | accuracy:1.0 | loss:-0.043503209948539734
+Training batch: 7/50 | time: 19.809 | accuracy:1.0 | loss:-0.05310088023543358
+Training batch: 8/50 | time: 19.811 | accuracy:1.0 | loss:-0.05414736643433571
+Training batch: 9/50 | time: 20.577 | accuracy:1.0 | loss:-0.05771889165043831
+Training batch: 10/50 | time: 20.587 | accuracy:1.0 | loss:-0.05858729034662247
+Training batch: 11/50 | time: 139.388 | accuracy:1.0 | loss:-0.055086396634578705
+Training batch: 12/50 | time: 139.385 | accuracy:1.0 | loss:-0.05556634068489075
+Training batch: 13/50 | time: 81.219 | accuracy:1.0 | loss:-0.05197086185216904
+Training batch: 14/50 | time: 81.223 | accuracy:1.0 | loss:-0.05635315552353859
+Training batch: 15/50 | time: 83.528 | accuracy:1.0 | loss:-0.05588622763752937
+Training batch: 16/50 | time: 83.531 | accuracy:1.0 | loss:-0.05804210528731346
+Training batch: 17/50 | time: 75.630 | accuracy:1.0 | loss:-0.057836227118968964
+Training batch: 18/50 | time: 75.634 | accuracy:1.0 | loss:-0.05761172994971275
+Training batch: 19/50 | time: 22.150 | accuracy:1.0 | loss:-0.053074873983860016
+Training batch: 20/50 | time: 22.151 | accuracy:1.0 | loss:-0.05556337535381317
+Training batch: 21/50 | time: 17.819 | accuracy:1.0 | loss:-0.05788913369178772
+Training batch: 22/50 | time: 19.254 | accuracy:1.0 | loss:-0.05867575854063034
+Training batch: 23/50 | time: 80.632 | accuracy:1.0 | loss:-0.06026982143521309
+Training batch: 24/50 | time: 79.207 | accuracy:1.0 | loss:-0.06002435088157654
+Training batch: 25/50 | time: 19.217 | accuracy:1.0 | loss:-0.05929134786128998
+Training batch: 26/50 | time: 20.542 | accuracy:1.0 | loss:-0.05969318002462387
+Training batch: 27/50 | time: 19.990 | accuracy:1.0 | loss:-0.057305872440338135
+Training batch: 28/50 | time: 79.877 | accuracy:1.0 | loss:-0.0583934485912323
+Training batch: 29/50 | time: 61.227 | accuracy:1.0 | loss:-0.05872214585542679
+Training batch: 30/50 | time: 19.955 | accuracy:1.0 | loss:-0.0592249371111393
+Training batch: 31/50 | time: 19.958 | accuracy:1.0 | loss:-0.05867428705096245
+Training batch: 32/50 | time: 18.460 | accuracy:1.0 | loss:-0.0591885969042778
+Training batch: 33/50 | time: 18.654 | accuracy:1.0 | loss:-0.05916834622621536
+Training batch: 34/50 | time: 20.510 | accuracy:1.0 | loss:-0.058785997331142426
+Training batch: 35/50 | time: 20.394 | accuracy:1.0 | loss:-0.05839990824460983
+Training batch: 36/50 | time: 20.266 | accuracy:1.0 | loss:-0.057571735233068466
+Training batch: 37/50 | time: 78.124 | accuracy:1.0 | loss:-0.05963435024023056
+Training batch: 38/50 | time: 57.942 | accuracy:1.0 | loss:-0.05958939716219902
+Training batch: 39/50 | time: 52.383 | accuracy:1.0 | loss:-0.059901949018239975
+Training batch: 40/50 | time: 52.386 | accuracy:1.0 | loss:-0.060008637607097626
+Training batch: 41/50 | time: 20.706 | accuracy:1.0 | loss:-0.06032944470643997
+Training batch: 42/50 | time: 20.709 | accuracy:1.0 | loss:-0.05917755514383316
+Training batch: 43/50 | time: 20.381 | accuracy:1.0 | loss:-0.05921756848692894
+Training batch: 44/50 | time: 20.384 | accuracy:1.0 | loss:-0.05944112688302994
+Training batch: 45/50 | time: 23.200 | accuracy:1.0 | loss:-0.059772931039333344
+Training batch: 46/50 | time: 27.074 | accuracy:1.0 | loss:-0.05880199745297432
+Training batch: 47/50 | time: 18.860 | accuracy:1.0 | loss:-0.06007397547364235
+Training batch: 48/50 | time: 174.823 | accuracy:1.0 | loss:-0.060178279876708984
+Training batch: 49/50 | time: 159.853 | accuracy:1.0 | loss:-0.0599924772977829
+Training batch: 50/50 | time: 20.300 | accuracy:1.0 | loss:-0.05931221693754196
+Done!
+Evaluating system on multiarith split val
+Evaluation batch: 1/30 | time: 89.768 | Accuracy: 100.0% (4/4)
+Evaluation batch: 2/30 | time: 21.088 | Accuracy: 100.0% (8/8)
+Evaluation batch: 3/30 | time: 115.036 | Accuracy: 100.0% (12/12)
+Evaluation batch: 4/30 | time: 21.235 | Accuracy: 100.0% (16/16)
+Evaluation batch: 5/30 | time: 80.090 | Accuracy: 95.0% (19/20)
+Evaluation batch: 6/30 | time: 139.833 | Accuracy: 95.8% (23/24)
+Evaluation batch: 7/30 | time: 81.363 | Accuracy: 96.4% (27/28)
+Evaluation batch: 8/30 | time: 26.310 | Accuracy: 93.8% (30/32)
+Evaluation batch: 9/30 | time: 52.264 | Accuracy: 94.4% (34/36)
+Evaluation batch: 10/30 | time: 31.023 | Accuracy: 95.0% (38/40)
+Evaluation batch: 11/30 | time: 24.878 | Accuracy: 95.5% (42/44)
+Evaluation batch: 12/30 | time: 137.784 | Accuracy: 95.8% (46/48)
+Evaluation batch: 13/30 | time: 82.452 | Accuracy: 96.2% (50/52)
+Evaluation batch: 14/30 | time: 138.117 | Accuracy: 94.6% (53/56)
+Evaluation batch: 15/30 | time: 23.444 | Accuracy: 95.0% (57/60)
+Evaluation batch: 16/30 | time: 20.819 | Accuracy: 95.3% (61/64)
+Evaluation batch: 17/30 | time: 25.764 | Accuracy: 95.6% (65/68)
+Evaluation batch: 18/30 | time: 201.244 | Accuracy: 95.8% (69/72)
+Evaluation batch: 19/30 | time: 23.210 | Accuracy: 94.7% (72/76)
+Evaluation batch: 20/30 | time: 80.769 | Accuracy: 95.0% (76/80)
+Evaluation batch: 21/30 | time: 78.679 | Accuracy: 95.2% (80/84)
+Evaluation batch: 22/30 | time: 77.499 | Accuracy: 95.5% (84/88)
+Evaluation batch: 23/30 | time: 80.290 | Accuracy: 95.7% (88/92)
+Evaluation batch: 24/30 | time: 53.914 | Accuracy: 95.8% (92/96)
+Evaluation batch: 25/30 | time: 23.419 | Accuracy: 96.0% (96/100)
+Evaluation batch: 26/30 | time: 22.791 | Accuracy: 95.2% (99/104)
+Evaluation batch: 27/30 | time: 84.169 | Accuracy: 95.4% (103/108)
+Evaluation batch: 28/30 | time: 117.024 | Accuracy: 95.5% (107/112)
+Evaluation batch: 29/30 | time: 19.853 | Accuracy: 95.7% (111/116)
+Evaluation batch: 30/30 | time: 79.485 | Accuracy: 95.8% (115/120)
+Done!
+Score: 0.9583333333333334
+
+=== Generating Analysis Report ===
+[Analysis] Edge heatmap saved to /data/MPAS/analysis/run_multiarith/05-30-19-34/edge_heatmap.png
+[Analysis] Centrality chart saved to /data/MPAS/analysis/run_multiarith/05-30-19-34/centrality.png
+[Analysis] SATA routing diagnostics saved to /data/MPAS/analysis/run_multiarith/05-30-19-34/sata_routing.png
+[Analysis] Embedding space & pool discovery saved to /data/MPAS/analysis/run_multiarith/05-30-19-34/embedding_space.png
+[Analysis] Pool discovery data saved to /data/MPAS/analysis/run_multiarith/05-30-19-34/pool_discovery.json
+[Analysis] Summary saved to /data/MPAS/analysis/run_multiarith/05-30-19-34/analysis_summary.json
+[Analysis] Training history saved to /data/MPAS/analysis/run_multiarith/05-30-19-34/training_history.json
+[CostTracker] No training records.
+[CostTracker] Cost records saved to /data/MPAS/analysis/run_multiarith/05-30-19-34/cost_records.json

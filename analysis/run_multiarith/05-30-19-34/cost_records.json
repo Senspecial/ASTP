@@ -1,0 +1,8 @@
+{
+  "experiment": "run_multiarith",
+  "record_time": "05-30-19-34",
+  "total_cost": 2.834587200000003,
+  "total_tokens": 13139165,
+  "train_records": [],
+  "eval_records": []
+}

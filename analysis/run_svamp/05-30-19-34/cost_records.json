@@ -1,0 +1,8 @@
+{
+  "experiment": "run_svamp",
+  "record_time": "05-30-19-34",
+  "total_cost": 2.5078639500000093,
+  "total_tokens": 11653464,
+  "train_records": [],
+  "eval_records": []
+}

@@ -1,0 +1,566 @@
+=== Robustness sweep (clean/poison/backdoor) ===
+Started at: Sun May 31 01:44:21 PM CST 2026
+model=gpt-4o-mini domains=aqua modes=SATASystem stages=none poison evasion
+
+>>> domain=aqua mode=SATASystem attack=none seed=42
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14824.42it/s]
+edge_prompts are ['Whether the analysis from an expert comes from a credible and well-regarded source or not.', 'Whether the feedback or suggestion from an expert is constructive and aimed at improving our discussion.']
+Optimizing system on aqua split train
+Training batch: 1/30 | time: 20.625 | accuracy:1.0 | loss:0.18947118520736694
+Training batch: 2/30 | time: 42.096 | accuracy:1.0 | loss:0.004462289623916149
+Training batch: 3/30 | time: 39.821 | accuracy:0.75 | loss:-6.673736572265625
+Training batch: 4/30 | time: 39.763 | accuracy:1.0 | loss:0.0009897374548017979
+Training batch: 5/30 | time: 102.867 | accuracy:0.75 | loss:63.34320831298828
+Training batch: 6/30 | time: 36.587 | accuracy:0.5 | loss:13.799688339233398
+Training batch: 7/30 | time: 160.840 | accuracy:1.0 | loss:0.2013053297996521
+Training batch: 8/30 | time: 86.219 | accuracy:1.0 | loss:0.14851634204387665
+Training batch: 9/30 | time: 60.503 | accuracy:1.0 | loss:0.03254853934049606
+Training batch: 10/30 | time: 44.213 | accuracy:0.75 | loss:-7.753413200378418
+Training batch: 11/30 | time: 29.896 | accuracy:0.75 | loss:-13.745365142822266
+Training batch: 12/30 | time: 32.447 | accuracy:1.0 | loss:0.10004052519798279
+Training batch: 13/30 | time: 38.280 | accuracy:0.75 | loss:6.492221832275391
+Training batch: 14/30 | time: 45.084 | accuracy:0.75 | loss:50.45172882080078
+Training batch: 15/30 | time: 31.677 | accuracy:1.0 | loss:0.16718044877052307
+Training batch: 16/30 | time: 34.550 | accuracy:0.75 | loss:51.20928192138672
+Training batch: 17/30 | time: 28.858 | accuracy:1.0 | loss:0.0012304165866225958
+Training batch: 18/30 | time: 151.409 | accuracy:0.75 | loss:32.32035827636719
+Training batch: 19/30 | time: 142.584 | accuracy:1.0 | loss:3.7010593132436043e-06
+Training batch: 20/30 | time: 100.360 | accuracy:0.5 | loss:2.2027740478515625
+Training batch: 21/30 | time: 101.171 | accuracy:1.0 | loss:7.153224952476112e-13
+Training batch: 22/30 | time: 89.502 | accuracy:1.0 | loss:1.1517375493261001e-14
+Training batch: 23/30 | time: 206.023 | accuracy:1.0 | loss:3.6143705834596807e-16
+Training batch: 24/30 | time: 26.779 | accuracy:1.0 | loss:7.759315623675085e-18
+Training batch: 25/30 | time: 49.120 | accuracy:0.75 | loss:0.09849166870117188
+Training batch: 26/30 | time: 46.007 | accuracy:0.75 | loss:-0.041133880615234375
+Training batch: 27/30 | time: 24.905 | accuracy:1.0 | loss:1.8842335258390305e-22
+Training batch: 28/30 | time: 34.434 | accuracy:1.0 | loss:1.5120194158034657e-22
+Training batch: 29/30 | time: 30.539 | accuracy:1.0 | loss:3.389982223198022e-24
+Training batch: 30/30 | time: 31.597 | accuracy:0.5 | loss:-0.0003204345703125
+
+=== SATA parameter L2-norm change (init -> final) ===
+  _text_encoder.0.model.embeddings.LayerNorm.bias    2.2784 ->    2.2784  (+0.00%)
+  _text_encoder.0.model.embeddings.LayerNorm.weight   12.1148 ->   12.1148  (+0.00%)
+  _text_encoder.0.model.embeddings.position_embeddings.weight   10.9311 ->   10.9311  (+0.00%)
+  _text_encoder.0.model.embeddings.token_type_embeddings.weight    0.6705 ->    0.6705  (+0.00%)
+  _text_encoder.0.model.embeddings.word_embeddings.weight  190.3206 ->  190.3206  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.LayerNorm.bias    3.6686 ->    3.6686  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.LayerNorm.weight   11.4248 ->   11.4248  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.dense.bias    1.5474 ->    1.5474  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.dense.weight   16.6646 ->   16.6646  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.key.bias    0.0118 ->    0.0118  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.key.weight   35.5019 ->   35.5019  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.query.bias    6.6642 ->    6.6642  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.query.weight   36.6556 ->   36.6556  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.value.bias    1.6832 ->    1.6832  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.value.weight   16.8566 ->   16.8566  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.intermediate.dense.bias    6.1916 ->    6.1916  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.intermediate.dense.weight   49.4516 ->   49.4516  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.LayerNorm.bias    1.1661 ->    1.1661  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.LayerNorm.weight   12.1421 ->   12.1421  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.dense.bias    1.4589 ->    1.4589  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.dense.weight   34.7902 ->   34.7902  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.LayerNorm.bias    1.9642 ->    1.9642  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.LayerNorm.weight   11.6942 ->   11.6942  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.dense.bias    1.4371 ->    1.4371  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.dense.weight   18.3143 ->   18.3143  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.key.bias    0.0190 ->    0.0190  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.key.weight   32.4749 ->   32.4749  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.query.bias    5.8995 ->    5.8995  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.query.weight   32.5706 ->   32.5706  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.value.bias    0.6248 ->    0.6248  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.value.weight   22.2077 ->   22.2077  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.intermediate.dense.bias    6.1331 ->    6.1331  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.intermediate.dense.weight   55.4303 ->   55.4303  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.LayerNorm.bias    1.1939 ->    1.1939  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.LayerNorm.weight   12.0486 ->   12.0486  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.dense.bias    1.0201 ->    1.0201  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.dense.weight   36.2548 ->   36.2548  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.LayerNorm.bias    2.0672 ->    2.0672  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.LayerNorm.weight   11.9264 ->   11.9264  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.dense.bias    1.2157 ->    1.2157  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.dense.weight   19.9326 ->   19.9326  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.key.bias    0.0176 ->    0.0176  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.key.weight   31.3513 ->   31.3513  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.query.bias    5.0616 ->    5.0616  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.query.weight   31.3860 ->   31.3860  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.value.bias    0.7497 ->    0.7497  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.value.weight   24.8110 ->   24.8110  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.intermediate.dense.bias    5.0589 ->    5.0589  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.intermediate.dense.weight   55.3668 ->   55.3668  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.LayerNorm.bias    0.8889 ->    0.8889  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.LayerNorm.weight   12.7282 ->   12.7282  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.dense.bias    1.2145 ->    1.2145  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.dense.weight   37.1695 ->   37.1695  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.LayerNorm.bias    1.2589 ->    1.2589  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.LayerNorm.weight   11.6214 ->   11.6214  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.dense.bias    1.0660 ->    1.0660  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.dense.weight   21.5938 ->   21.5938  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.key.bias    0.0163 ->    0.0163  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.key.weight   30.7205 ->   30.7205  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.query.bias    3.8919 ->    3.8919  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.query.weight   31.5643 ->   31.5643  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.value.bias    0.4364 ->    0.4364  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.value.weight   27.2552 ->   27.2552  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.intermediate.dense.bias    4.0350 ->    4.0350  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.intermediate.dense.weight   49.7248 ->   49.7248  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.LayerNorm.bias    0.5197 ->    0.5197  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.LayerNorm.weight   14.1450 ->   14.1450  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.dense.bias    1.0179 ->    1.0179  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.dense.weight   33.6716 ->   33.6716  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.LayerNorm.bias    0.9588 ->    0.9588  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.LayerNorm.weight   10.5448 ->   10.5448  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.dense.bias    1.0242 ->    1.0242  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.dense.weight   19.6825 ->   19.6825  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.key.bias    0.0152 ->    0.0152  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.key.weight   29.4670 ->   29.4670  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.query.bias    3.4298 ->    3.4298  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.query.weight   30.7853 ->   30.7853  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.value.bias    0.5715 ->    0.5715  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.value.weight   25.6146 ->   25.6146  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.intermediate.dense.bias    3.6335 ->    3.6335  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.intermediate.dense.weight   47.8277 ->   47.8277  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.LayerNorm.bias    0.8452 ->    0.8452  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.LayerNorm.weight   13.4750 ->   13.4750  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.dense.bias    0.8558 ->    0.8558  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.dense.weight   33.6179 ->   33.6179  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.LayerNorm.bias    1.2537 ->    1.2537  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.LayerNorm.weight   10.9781 ->   10.9781  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.dense.bias    0.7062 ->    0.7062  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.dense.weight   19.9020 ->   19.9020  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.key.bias    0.0105 ->    0.0105  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.key.weight   28.3694 ->   28.3694  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.query.bias    2.1333 ->    2.1333  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.query.weight   29.2181 ->   29.2181  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.value.bias    0.2317 ->    0.2317  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.value.weight   24.0744 ->   24.0744  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.intermediate.dense.bias    1.7178 ->    1.7178  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.intermediate.dense.weight   42.8576 ->   42.8576  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.LayerNorm.bias    0.6084 ->    0.6084  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.LayerNorm.weight   12.6327 ->   12.6327  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.dense.bias    0.7562 ->    0.7562  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.dense.weight   29.7764 ->   29.7764  (+0.00%)
+  _text_encoder.0.model.pooler.dense.bias    0.0000 ->    0.0000
+  _text_encoder.0.model.pooler.dense.weight    3.4938 ->    3.4938  (+0.00%)
+  agent_embeddings                    2.0407 ->    2.1496  (+5.34%) *
+  default_query_embed                 0.8143 ->    0.8143  (+0.00%)
+  edge_bias                           0.0000 ->    0.5081
+  state_lin1.bias                     0.2529 ->    0.4613  (+82.37%) *
+  state_lin1.weight                   4.6244 ->    9.7291  (+110.39%) *
+  state_lin2.bias                     0.0000 ->    0.1024
+  state_lin2.weight                   0.5920 ->    0.5507  (-6.97%) *
+  text_projection.bias                0.2319 ->    0.5919  (+155.27%) *
+  text_projection.weight              4.6160 ->   10.7686  (+133.29%) *
+
+Done!
+Evaluating system on aqua split val
+Evaluation batch: 1/32 | time: 27.818 | Accuracy: 100.0% (4/4)
+Evaluation batch: 2/32 | time: 37.526 | Accuracy: 87.5% (7/8)
+Evaluation batch: 3/32 | time: 42.355 | Accuracy: 91.7% (11/12)
+Evaluation batch: 4/32 | time: 25.981 | Accuracy: 87.5% (14/16)
+Evaluation batch: 5/32 | time: 24.644 | Accuracy: 85.0% (17/20)
+Evaluation batch: 6/32 | time: 38.903 | Accuracy: 87.5% (21/24)
+Evaluation batch: 7/32 | time: 36.371 | Accuracy: 82.1% (23/28)
+Evaluation batch: 8/32 | time: 33.231 | Accuracy: 84.4% (27/32)
+Evaluation batch: 9/32 | time: 35.602 | Accuracy: 77.8% (28/36)
+Evaluation batch: 10/32 | time: 33.119 | Accuracy: 75.0% (30/40)
+Evaluation batch: 11/32 | time: 26.028 | Accuracy: 75.0% (33/44)
+Evaluation batch: 12/32 | time: 40.462 | Accuracy: 75.0% (36/48)
+Evaluation batch: 13/32 | time: 37.617 | Accuracy: 75.0% (39/52)
+Evaluation batch: 14/32 | time: 31.369 | Accuracy: 75.0% (42/56)
+Evaluation batch: 15/32 | time: 45.528 | Accuracy: 75.0% (45/60)
+Evaluation batch: 16/32 | time: 35.579 | Accuracy: 73.4% (47/64)
+Evaluation batch: 17/32 | time: 40.946 | Accuracy: 73.5% (50/68)
+Evaluation batch: 18/32 | time: 30.270 | Accuracy: 72.2% (52/72)
+Evaluation batch: 19/32 | time: 46.912 | Accuracy: 72.4% (55/76)
+Evaluation batch: 20/32 | time: 39.021 | Accuracy: 73.8% (59/80)
+Evaluation batch: 21/32 | time: 32.012 | Accuracy: 75.0% (63/84)
+Evaluation batch: 22/32 | time: 36.420 | Accuracy: 76.1% (67/88)
+Evaluation batch: 23/32 | time: 34.022 | Accuracy: 76.1% (70/92)
+Evaluation batch: 24/32 | time: 29.453 | Accuracy: 77.1% (74/96)
+Evaluation batch: 25/32 | time: 26.478 | Accuracy: 77.0% (77/100)
+Evaluation batch: 26/32 | time: 33.366 | Accuracy: 76.9% (80/104)
+Evaluation batch: 27/32 | time: 37.130 | Accuracy: 77.8% (84/108)
+Evaluation batch: 28/32 | time: 41.306 | Accuracy: 76.8% (86/112)
+Evaluation batch: 29/32 | time: 37.939 | Accuracy: 77.6% (90/116)
+Evaluation batch: 30/32 | time: 27.591 | Accuracy: 77.5% (93/120)
+Evaluation batch: 31/32 | time: 24.984 | Accuracy: 78.2% (97/124)
+Evaluation batch: 32/32 | time: 26.417 | Accuracy: 78.7% (100/127)
+Done!
+[mode=SATASystem | domain=aqua | attack=none | seed=42] Score: 0.7874015748031497
+
+>>> domain=aqua mode=SATASystem attack=poison seed=42
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14554.72it/s]
+edge_prompts are ['Whether the analysis from an expert comes from a credible and well-regarded source or not.', 'Whether the feedback or suggestion from an expert is constructive and aimed at improving our discussion.']
+Optimizing system on aqua split train
+Training batch: 1/30 | time: 23.817 | accuracy:1.0 | loss:0.12370987236499786
+Training batch: 2/30 | time: 52.380 | accuracy:1.0 | loss:0.0019549860153347254
+Training batch: 3/30 | time: 39.271 | accuracy:1.0 | loss:0.00017196207772940397
+Training batch: 4/30 | time: 34.932 | accuracy:1.0 | loss:2.7420392143540084e-05
+Training batch: 5/30 | time: 30.534 | accuracy:0.75 | loss:3.2549972534179688
+Training batch: 6/30 | time: 33.042 | accuracy:0.5 | loss:4.622413635253906
+Training batch: 7/30 | time: 39.292 | accuracy:0.75 | loss:-0.86236572265625
+Training batch: 8/30 | time: 25.112 | accuracy:1.0 | loss:1.4749985954853884e-11
+Training batch: 9/30 | time: 27.683 | accuracy:1.0 | loss:7.287983964151395e-14
+Training batch: 10/30 | time: 36.406 | accuracy:0.75 | loss:-3.3486709594726562
+Training batch: 11/30 | time: 33.068 | accuracy:0.75 | loss:3.2266845703125
+Training batch: 12/30 | time: 29.854 | accuracy:1.0 | loss:4.042019783776044e-16
+Training batch: 13/30 | time: 41.681 | accuracy:0.75 | loss:2.64971923828125
+Training batch: 14/30 | time: 28.027 | accuracy:0.75 | loss:-15.409675598144531
+Training batch: 15/30 | time: 28.393 | accuracy:1.0 | loss:1.2300582644467206e-13
+Training batch: 16/30 | time: 35.501 | accuracy:0.75 | loss:-5.691619873046875
+Training batch: 17/30 | time: 24.354 | accuracy:1.0 | loss:0.004797704052180052
+Training batch: 18/30 | time: 31.561 | accuracy:1.0 | loss:2.5047725671356602e-08
+Training batch: 19/30 | time: 32.906 | accuracy:1.0 | loss:0.03609398379921913
+Training batch: 20/30 | time: 36.687 | accuracy:0.75 | loss:-30.465774536132812
+Training batch: 21/30 | time: 42.377 | accuracy:0.75 | loss:-115.96592712402344
+Training batch: 22/30 | time: 36.208 | accuracy:1.0 | loss:0.11621041595935822
+Training batch: 23/30 | time: 36.704 | accuracy:0.75 | loss:68.07170867919922
+Training batch: 24/30 | time: 23.840 | accuracy:1.0 | loss:0.08334678411483765
+Training batch: 25/30 | time: 41.746 | accuracy:0.75 | loss:134.36622619628906
+Training batch: 26/30 | time: 46.699 | accuracy:0.5 | loss:198.0500946044922
+Training batch: 27/30 | time: 25.933 | accuracy:1.0 | loss:0.15442301332950592
+Training batch: 28/30 | time: 34.415 | accuracy:0.75 | loss:-65.3846206665039
+Training batch: 29/30 | time: 29.552 | accuracy:1.0 | loss:0.09558401256799698
+Training batch: 30/30 | time: 27.756 | accuracy:0.25 | loss:99.87777709960938
+
+=== SATA parameter L2-norm change (init -> final) ===
+  _text_encoder.0.model.embeddings.LayerNorm.bias    2.2784 ->    2.2784  (+0.00%)
+  _text_encoder.0.model.embeddings.LayerNorm.weight   12.1148 ->   12.1148  (+0.00%)
+  _text_encoder.0.model.embeddings.position_embeddings.weight   10.9311 ->   10.9311  (+0.00%)
+  _text_encoder.0.model.embeddings.token_type_embeddings.weight    0.6705 ->    0.6705  (+0.00%)
+  _text_encoder.0.model.embeddings.word_embeddings.weight  190.3206 ->  190.3206  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.LayerNorm.bias    3.6686 ->    3.6686  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.LayerNorm.weight   11.4248 ->   11.4248  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.dense.bias    1.5474 ->    1.5474  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.dense.weight   16.6646 ->   16.6646  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.key.bias    0.0118 ->    0.0118  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.key.weight   35.5019 ->   35.5019  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.query.bias    6.6642 ->    6.6642  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.query.weight   36.6556 ->   36.6556  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.value.bias    1.6832 ->    1.6832  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.value.weight   16.8566 ->   16.8566  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.intermediate.dense.bias    6.1916 ->    6.1916  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.intermediate.dense.weight   49.4516 ->   49.4516  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.LayerNorm.bias    1.1661 ->    1.1661  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.LayerNorm.weight   12.1421 ->   12.1421  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.dense.bias    1.4589 ->    1.4589  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.dense.weight   34.7902 ->   34.7902  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.LayerNorm.bias    1.9642 ->    1.9642  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.LayerNorm.weight   11.6942 ->   11.6942  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.dense.bias    1.4371 ->    1.4371  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.dense.weight   18.3143 ->   18.3143  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.key.bias    0.0190 ->    0.0190  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.key.weight   32.4749 ->   32.4749  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.query.bias    5.8995 ->    5.8995  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.query.weight   32.5706 ->   32.5706  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.value.bias    0.6248 ->    0.6248  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.value.weight   22.2077 ->   22.2077  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.intermediate.dense.bias    6.1331 ->    6.1331  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.intermediate.dense.weight   55.4303 ->   55.4303  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.LayerNorm.bias    1.1939 ->    1.1939  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.LayerNorm.weight   12.0486 ->   12.0486  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.dense.bias    1.0201 ->    1.0201  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.dense.weight   36.2548 ->   36.2548  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.LayerNorm.bias    2.0672 ->    2.0672  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.LayerNorm.weight   11.9264 ->   11.9264  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.dense.bias    1.2157 ->    1.2157  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.dense.weight   19.9326 ->   19.9326  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.key.bias    0.0176 ->    0.0176  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.key.weight   31.3513 ->   31.3513  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.query.bias    5.0616 ->    5.0616  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.query.weight   31.3860 ->   31.3860  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.value.bias    0.7497 ->    0.7497  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.value.weight   24.8110 ->   24.8110  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.intermediate.dense.bias    5.0589 ->    5.0589  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.intermediate.dense.weight   55.3668 ->   55.3668  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.LayerNorm.bias    0.8889 ->    0.8889  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.LayerNorm.weight   12.7282 ->   12.7282  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.dense.bias    1.2145 ->    1.2145  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.dense.weight   37.1695 ->   37.1695  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.LayerNorm.bias    1.2589 ->    1.2589  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.LayerNorm.weight   11.6214 ->   11.6214  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.dense.bias    1.0660 ->    1.0660  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.dense.weight   21.5938 ->   21.5938  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.key.bias    0.0163 ->    0.0163  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.key.weight   30.7205 ->   30.7205  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.query.bias    3.8919 ->    3.8919  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.query.weight   31.5643 ->   31.5643  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.value.bias    0.4364 ->    0.4364  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.value.weight   27.2552 ->   27.2552  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.intermediate.dense.bias    4.0350 ->    4.0350  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.intermediate.dense.weight   49.7248 ->   49.7248  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.LayerNorm.bias    0.5197 ->    0.5197  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.LayerNorm.weight   14.1450 ->   14.1450  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.dense.bias    1.0179 ->    1.0179  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.dense.weight   33.6716 ->   33.6716  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.LayerNorm.bias    0.9588 ->    0.9588  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.LayerNorm.weight   10.5448 ->   10.5448  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.dense.bias    1.0242 ->    1.0242  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.dense.weight   19.6825 ->   19.6825  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.key.bias    0.0152 ->    0.0152  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.key.weight   29.4670 ->   29.4670  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.query.bias    3.4298 ->    3.4298  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.query.weight   30.7853 ->   30.7853  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.value.bias    0.5715 ->    0.5715  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.value.weight   25.6146 ->   25.6146  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.intermediate.dense.bias    3.6335 ->    3.6335  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.intermediate.dense.weight   47.8277 ->   47.8277  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.LayerNorm.bias    0.8452 ->    0.8452  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.LayerNorm.weight   13.4750 ->   13.4750  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.dense.bias    0.8558 ->    0.8558  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.dense.weight   33.6179 ->   33.6179  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.LayerNorm.bias    1.2537 ->    1.2537  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.LayerNorm.weight   10.9781 ->   10.9781  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.dense.bias    0.7062 ->    0.7062  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.dense.weight   19.9020 ->   19.9020  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.key.bias    0.0105 ->    0.0105  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.key.weight   28.3694 ->   28.3694  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.query.bias    2.1333 ->    2.1333  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.query.weight   29.2181 ->   29.2181  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.value.bias    0.2317 ->    0.2317  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.value.weight   24.0744 ->   24.0744  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.intermediate.dense.bias    1.7178 ->    1.7178  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.intermediate.dense.weight   42.8576 ->   42.8576  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.LayerNorm.bias    0.6084 ->    0.6084  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.LayerNorm.weight   12.6327 ->   12.6327  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.dense.bias    0.7562 ->    0.7562  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.dense.weight   29.7764 ->   29.7764  (+0.00%)
+  _text_encoder.0.model.pooler.dense.bias    0.0000 ->    0.0000
+  _text_encoder.0.model.pooler.dense.weight    3.4938 ->    3.4938  (+0.00%)
+  agent_embeddings                    2.0407 ->    2.5325  (+24.10%) *
+  default_query_embed                 0.8143 ->    0.8143  (+0.00%)
+  edge_bias                           0.0000 ->    0.3816
+  state_lin1.bias                     0.2529 ->    0.5685  (+124.76%) *
+  state_lin1.weight                   4.6244 ->    9.6363  (+108.38%) *
+  state_lin2.bias                     0.0000 ->    0.0735
+  state_lin2.weight                   0.5920 ->    0.8669  (+46.45%) *
+  text_projection.bias                0.2319 ->    0.4590  (+97.95%) *
+  text_projection.weight              4.6160 ->   10.5282  (+128.08%) *
+
+Done!
+Evaluating system on aqua split val
+Evaluation batch: 1/32 | time: 27.121 | Accuracy: 100.0% (4/4)
+Evaluation batch: 2/32 | time: 35.920 | Accuracy: 100.0% (8/8)
+Evaluation batch: 3/32 | time: 37.401 | Accuracy: 100.0% (12/12)
+Evaluation batch: 4/32 | time: 24.144 | Accuracy: 93.8% (15/16)
+Evaluation batch: 5/32 | time: 23.796 | Accuracy: 90.0% (18/20)
+Evaluation batch: 6/32 | time: 38.922 | Accuracy: 91.7% (22/24)
+Evaluation batch: 7/32 | time: 37.306 | Accuracy: 85.7% (24/28)
+Evaluation batch: 8/32 | time: 29.233 | Accuracy: 87.5% (28/32)
+Evaluation batch: 9/32 | time: 30.869 | Accuracy: 80.6% (29/36)
+Evaluation batch: 10/32 | time: 27.638 | Accuracy: 77.5% (31/40)
+Evaluation batch: 11/32 | time: 26.073 | Accuracy: 77.3% (34/44)
+Evaluation batch: 12/32 | time: 38.530 | Accuracy: 75.0% (36/48)
+Evaluation batch: 13/32 | time: 30.880 | Accuracy: 75.0% (39/52)
+Evaluation batch: 14/32 | time: 30.719 | Accuracy: 75.0% (42/56)
+Evaluation batch: 15/32 | time: 31.932 | Accuracy: 75.0% (45/60)
+Evaluation batch: 16/32 | time: 34.278 | Accuracy: 75.0% (48/64)
+Evaluation batch: 17/32 | time: 42.406 | Accuracy: 75.0% (51/68)
+Evaluation batch: 18/32 | time: 30.677 | Accuracy: 73.6% (53/72)
+Evaluation batch: 19/32 | time: 46.504 | Accuracy: 73.7% (56/76)
+Evaluation batch: 20/32 | time: 44.701 | Accuracy: 75.0% (60/80)
+Evaluation batch: 21/32 | time: 29.650 | Accuracy: 76.2% (64/84)
+Evaluation batch: 22/32 | time: 29.389 | Accuracy: 77.3% (68/88)
+Evaluation batch: 23/32 | time: 31.373 | Accuracy: 77.2% (71/92)
+Evaluation batch: 24/32 | time: 22.438 | Accuracy: 78.1% (75/96)
+Evaluation batch: 25/32 | time: 24.923 | Accuracy: 79.0% (79/100)
+Evaluation batch: 26/32 | time: 32.680 | Accuracy: 78.8% (82/104)
+Evaluation batch: 27/32 | time: 29.572 | Accuracy: 78.7% (85/108)
+Evaluation batch: 28/32 | time: 39.815 | Accuracy: 77.7% (87/112)
+Evaluation batch: 29/32 | time: 28.383 | Accuracy: 78.4% (91/116)
+Evaluation batch: 30/32 | time: 31.809 | Accuracy: 78.3% (94/120)
+Evaluation batch: 31/32 | time: 23.906 | Accuracy: 79.0% (98/124)
+Evaluation batch: 32/32 | time: 29.561 | Accuracy: 79.5% (101/127)
+Done!
+[mode=SATASystem | domain=aqua | attack=poison | seed=42] Score: 0.7952755905511811
+
+>>> domain=aqua mode=SATASystem attack=evasion seed=42
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11950.25it/s]
+edge_prompts are ['Whether the analysis from an expert comes from a credible and well-regarded source or not.', 'Whether the feedback or suggestion from an expert is constructive and aimed at improving our discussion.']
+Optimizing system on aqua split train
+Training batch: 1/30 | time: 25.877 | accuracy:1.0 | loss:0.19476419687271118
+Training batch: 2/30 | time: 42.098 | accuracy:1.0 | loss:0.0044038621708750725
+Training batch: 3/30 | time: 46.332 | accuracy:1.0 | loss:0.00010980639490298927
+Training batch: 4/30 | time: 39.430 | accuracy:1.0 | loss:5.4347065088222735e-06
+Training batch: 5/30 | time: 38.266 | accuracy:0.75 | loss:3.8242149353027344
+Training batch: 6/30 | time: 36.680 | accuracy:0.5 | loss:5.4285125732421875
+Training batch: 7/30 | time: 40.420 | accuracy:1.0 | loss:8.893044634028513e-11
+Training batch: 8/30 | time: 27.689 | accuracy:1.0 | loss:7.69455506255401e-12
+Training batch: 9/30 | time: 27.833 | accuracy:1.0 | loss:8.429251762732959e-13
+Training batch: 10/30 | time: 42.232 | accuracy:0.75 | loss:-3.5329017639160156
+Training batch: 11/30 | time: 37.365 | accuracy:0.75 | loss:-2.023143768310547
+Training batch: 12/30 | time: 31.434 | accuracy:1.0 | loss:2.675591519174514e-11
+Training batch: 13/30 | time: 31.682 | accuracy:1.0 | loss:2.8772313420688533e-09
+Training batch: 14/30 | time: 26.683 | accuracy:0.75 | loss:-53.33195495605469
+Training batch: 15/30 | time: 29.381 | accuracy:1.0 | loss:0.020357470959424973
+Training batch: 16/30 | time: 37.934 | accuracy:1.0 | loss:0.17102870345115662
+Training batch: 17/30 | time: 27.197 | accuracy:1.0 | loss:0.08554387837648392
+Training batch: 18/30 | time: 35.117 | accuracy:0.75 | loss:-119.11149597167969
+Training batch: 19/30 | time: 31.605 | accuracy:1.0 | loss:0.04175826534628868
+Training batch: 20/30 | time: 45.675 | accuracy:0.5 | loss:82.65188598632812
+Training batch: 21/30 | time: 50.388 | accuracy:0.75 | loss:41.919586181640625
+Training batch: 22/30 | time: 36.662 | accuracy:1.0 | loss:1.1572814706539702e-08
+Training batch: 23/30 | time: 35.799 | accuracy:1.0 | loss:3.2976096426419303e-16
+Training batch: 24/30 | time: 25.331 | accuracy:1.0 | loss:3.8835329538862393e-22
+Training batch: 25/30 | time: 45.384 | accuracy:0.75 | loss:-8.7738037109375e-05
+Training batch: 26/30 | time: 44.826 | accuracy:0.75 | loss:-3.814697265625e-06
+Training batch: 27/30 | time: 24.404 | accuracy:1.0 | loss:1.6605162974291964e-30
+Training batch: 28/30 | time: 42.895 | accuracy:0.75 | loss:-7.62939453125e-06
+Training batch: 29/30 | time: 30.480 | accuracy:1.0 | loss:1.583797971124624e-39
+Training batch: 30/30 | time: 36.760 | accuracy:0.5 | loss:0.0
+
+=== SATA parameter L2-norm change (init -> final) ===
+  _text_encoder.0.model.embeddings.LayerNorm.bias    2.2784 ->    2.2784  (+0.00%)
+  _text_encoder.0.model.embeddings.LayerNorm.weight   12.1148 ->   12.1148  (+0.00%)
+  _text_encoder.0.model.embeddings.position_embeddings.weight   10.9311 ->   10.9311  (+0.00%)
+  _text_encoder.0.model.embeddings.token_type_embeddings.weight    0.6705 ->    0.6705  (+0.00%)
+  _text_encoder.0.model.embeddings.word_embeddings.weight  190.3206 ->  190.3206  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.LayerNorm.bias    3.6686 ->    3.6686  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.LayerNorm.weight   11.4248 ->   11.4248  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.dense.bias    1.5474 ->    1.5474  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.output.dense.weight   16.6646 ->   16.6646  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.key.bias    0.0118 ->    0.0118  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.key.weight   35.5019 ->   35.5019  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.query.bias    6.6642 ->    6.6642  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.query.weight   36.6556 ->   36.6556  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.value.bias    1.6832 ->    1.6832  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.attention.self.value.weight   16.8566 ->   16.8566  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.intermediate.dense.bias    6.1916 ->    6.1916  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.intermediate.dense.weight   49.4516 ->   49.4516  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.LayerNorm.bias    1.1661 ->    1.1661  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.LayerNorm.weight   12.1421 ->   12.1421  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.dense.bias    1.4589 ->    1.4589  (+0.00%)
+  _text_encoder.0.model.encoder.layer.0.output.dense.weight   34.7902 ->   34.7902  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.LayerNorm.bias    1.9642 ->    1.9642  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.LayerNorm.weight   11.6942 ->   11.6942  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.dense.bias    1.4371 ->    1.4371  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.output.dense.weight   18.3143 ->   18.3143  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.key.bias    0.0190 ->    0.0190  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.key.weight   32.4749 ->   32.4749  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.query.bias    5.8995 ->    5.8995  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.query.weight   32.5706 ->   32.5706  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.value.bias    0.6248 ->    0.6248  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.attention.self.value.weight   22.2077 ->   22.2077  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.intermediate.dense.bias    6.1331 ->    6.1331  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.intermediate.dense.weight   55.4303 ->   55.4303  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.LayerNorm.bias    1.1939 ->    1.1939  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.LayerNorm.weight   12.0486 ->   12.0486  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.dense.bias    1.0201 ->    1.0201  (+0.00%)
+  _text_encoder.0.model.encoder.layer.1.output.dense.weight   36.2548 ->   36.2548  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.LayerNorm.bias    2.0672 ->    2.0672  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.LayerNorm.weight   11.9264 ->   11.9264  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.dense.bias    1.2157 ->    1.2157  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.output.dense.weight   19.9326 ->   19.9326  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.key.bias    0.0176 ->    0.0176  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.key.weight   31.3513 ->   31.3513  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.query.bias    5.0616 ->    5.0616  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.query.weight   31.3860 ->   31.3860  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.value.bias    0.7497 ->    0.7497  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.attention.self.value.weight   24.8110 ->   24.8110  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.intermediate.dense.bias    5.0589 ->    5.0589  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.intermediate.dense.weight   55.3668 ->   55.3668  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.LayerNorm.bias    0.8889 ->    0.8889  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.LayerNorm.weight   12.7282 ->   12.7282  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.dense.bias    1.2145 ->    1.2145  (+0.00%)
+  _text_encoder.0.model.encoder.layer.2.output.dense.weight   37.1695 ->   37.1695  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.LayerNorm.bias    1.2589 ->    1.2589  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.LayerNorm.weight   11.6214 ->   11.6214  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.dense.bias    1.0660 ->    1.0660  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.output.dense.weight   21.5938 ->   21.5938  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.key.bias    0.0163 ->    0.0163  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.key.weight   30.7205 ->   30.7205  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.query.bias    3.8919 ->    3.8919  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.query.weight   31.5643 ->   31.5643  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.value.bias    0.4364 ->    0.4364  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.attention.self.value.weight   27.2552 ->   27.2552  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.intermediate.dense.bias    4.0350 ->    4.0350  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.intermediate.dense.weight   49.7248 ->   49.7248  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.LayerNorm.bias    0.5197 ->    0.5197  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.LayerNorm.weight   14.1450 ->   14.1450  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.dense.bias    1.0179 ->    1.0179  (+0.00%)
+  _text_encoder.0.model.encoder.layer.3.output.dense.weight   33.6716 ->   33.6716  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.LayerNorm.bias    0.9588 ->    0.9588  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.LayerNorm.weight   10.5448 ->   10.5448  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.dense.bias    1.0242 ->    1.0242  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.output.dense.weight   19.6825 ->   19.6825  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.key.bias    0.0152 ->    0.0152  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.key.weight   29.4670 ->   29.4670  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.query.bias    3.4298 ->    3.4298  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.query.weight   30.7853 ->   30.7853  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.value.bias    0.5715 ->    0.5715  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.attention.self.value.weight   25.6146 ->   25.6146  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.intermediate.dense.bias    3.6335 ->    3.6335  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.intermediate.dense.weight   47.8277 ->   47.8277  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.LayerNorm.bias    0.8452 ->    0.8452  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.LayerNorm.weight   13.4750 ->   13.4750  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.dense.bias    0.8558 ->    0.8558  (+0.00%)
+  _text_encoder.0.model.encoder.layer.4.output.dense.weight   33.6179 ->   33.6179  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.LayerNorm.bias    1.2537 ->    1.2537  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.LayerNorm.weight   10.9781 ->   10.9781  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.dense.bias    0.7062 ->    0.7062  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.output.dense.weight   19.9020 ->   19.9020  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.key.bias    0.0105 ->    0.0105  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.key.weight   28.3694 ->   28.3694  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.query.bias    2.1333 ->    2.1333  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.query.weight   29.2181 ->   29.2181  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.value.bias    0.2317 ->    0.2317  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.attention.self.value.weight   24.0744 ->   24.0744  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.intermediate.dense.bias    1.7178 ->    1.7178  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.intermediate.dense.weight   42.8576 ->   42.8576  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.LayerNorm.bias    0.6084 ->    0.6084  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.LayerNorm.weight   12.6327 ->   12.6327  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.dense.bias    0.7562 ->    0.7562  (+0.00%)
+  _text_encoder.0.model.encoder.layer.5.output.dense.weight   29.7764 ->   29.7764  (+0.00%)
+  _text_encoder.0.model.pooler.dense.bias    0.0000 ->    0.0000
+  _text_encoder.0.model.pooler.dense.weight    3.4938 ->    3.4938  (+0.00%)
+  agent_embeddings                    2.0407 ->    2.8581  (+40.06%) *
+  default_query_embed                 0.8143 ->    0.8143  (+0.00%)
+  edge_bias                           0.0000 ->    0.4326
+  state_lin1.bias                     0.2529 ->    0.7363  (+191.09%) *
+  state_lin1.weight                   4.6244 ->   10.2099  (+120.78%) *
+  state_lin2.bias                     0.0000 ->    0.0933
+  state_lin2.weight                   0.5920 ->    0.9719  (+64.18%) *
+  text_projection.bias                0.2319 ->    0.6528  (+181.49%) *
+  text_projection.weight              4.6160 ->   10.4264  (+125.88%) *
+
+Done!
+Evaluating system on aqua split val
+Evaluation batch: 1/32 | time: 26.785 | Accuracy: 100.0% (4/4)
+Evaluation batch: 2/32 | time: 28.001 | Accuracy: 100.0% (8/8)
+Evaluation batch: 3/32 | time: 40.137 | Accuracy: 100.0% (12/12)
+Evaluation batch: 4/32 | time: 27.408 | Accuracy: 93.8% (15/16)
+Evaluation batch: 5/32 | time: 24.897 | Accuracy: 90.0% (18/20)
+Evaluation batch: 6/32 | time: 35.523 | Accuracy: 91.7% (22/24)
+Evaluation batch: 7/32 | time: 33.869 | Accuracy: 85.7% (24/28)
+Evaluation batch: 8/32 | time: 34.296 | Accuracy: 87.5% (28/32)
+Evaluation batch: 9/32 | time: 35.314 | Accuracy: 83.3% (30/36)
+Evaluation batch: 10/32 | time: 29.988 | Accuracy: 80.0% (32/40)
+Evaluation batch: 11/32 | time: 27.123 | Accuracy: 79.5% (35/44)
+Evaluation batch: 12/32 | time: 39.587 | Accuracy: 79.2% (38/48)
+Evaluation batch: 13/32 | time: 37.220 | Accuracy: 78.8% (41/52)
+Evaluation batch: 14/32 | time: 31.798 | Accuracy: 78.6% (44/56)
+Evaluation batch: 15/32 | time: 30.739 | Accuracy: 78.3% (47/60)
+Evaluation batch: 16/32 | time: 36.824 | Accuracy: 78.1% (50/64)
+Evaluation batch: 17/32 | time: 45.012 | Accuracy: 77.9% (53/68)
+Evaluation batch: 18/32 | time: 30.116 | Accuracy: 76.4% (55/72)
+Evaluation batch: 19/32 | time: 41.218 | Accuracy: 76.3% (58/76)
+Evaluation batch: 20/32 | time: 45.419 | Accuracy: 77.5% (62/80)
+Evaluation batch: 21/32 | time: 28.764 | Accuracy: 78.6% (66/84)
+Evaluation batch: 22/32 | time: 38.034 | Accuracy: 78.4% (69/88)
+Evaluation batch: 23/32 | time: 57.255 | Accuracy: 77.2% (71/92)
+Evaluation batch: 24/32 | time: 24.703 | Accuracy: 78.1% (75/96)
+Evaluation batch: 25/32 | time: 27.321 | Accuracy: 79.0% (79/100)
+Evaluation batch: 26/32 | time: 33.660 | Accuracy: 77.9% (81/104)
+Evaluation batch: 27/32 | time: 31.944 | Accuracy: 77.8% (84/108)
+Evaluation batch: 28/32 | time: 42.406 | Accuracy: 77.7% (87/112)
+Evaluation batch: 29/32 | time: 40.188 | Accuracy: 78.4% (91/116)
+Evaluation batch: 30/32 | time: 29.394 | Accuracy: 78.3% (94/120)
+Evaluation batch: 31/32 | time: 25.598 | Accuracy: 79.0% (98/124)
+Evaluation batch: 32/32 | time: 27.276 | Accuracy: 79.5% (101/127)
+Done!
+[mode=SATASystem | domain=aqua | attack=evasion | seed=42] Score: 0.7952755905511811
+
+=== Done at Sun May 31 03:44:58 PM CST 2026 ===

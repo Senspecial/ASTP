@@ -5,42 +5,42 @@ The style file: aaai2027.bst
 Database file #1: references.bib
 You've used 30 entries,
             2840 wiz_defined-function locations,
-            745 strings with 11890 characters,
-and the built_in function-call counts, 23213 in all, are:
-= -- 1752
-> -- 1478
+            745 strings with 12859 characters,
+and the built_in function-call counts, 25866 in all, are:
+= -- 1877
+> -- 1789
 < -- 0
-+ -- 539
-- -- 510
-* -- 1686
-:= -- 3823
-add.period$ -- 131
++ -- 653
+- -- 624
+* -- 1975
+:= -- 4196
+add.period$ -- 135
 call.type$ -- 30
-change.case$ -- 298
+change.case$ -- 341
 chr.to.int$ -- 31
 cite$ -- 30
-duplicate$ -- 1565
-empty$ -- 1444
-format.name$ -- 605
-if$ -- 4502
+duplicate$ -- 1692
+empty$ -- 1550
+format.name$ -- 720
+if$ -- 4991
 int.to.chr$ -- 1
 int.to.str$ -- 1
-missing$ -- 373
+missing$ -- 422
 newline$ -- 154
-num.names$ -- 132
-pop$ -- 817
+num.names$ -- 134
+pop$ -- 941
 preamble$ -- 1
-purify$ -- 262
+purify$ -- 299
 quote$ -- 0
-skip$ -- 705
+skip$ -- 764
 stack$ -- 0
-substring$ -- 706
-swap$ -- 817
+substring$ -- 754
+swap$ -- 935
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 270
 warning$ -- 0
-while$ -- 152
+while$ -- 156
 width$ -- 0
-write$ -- 398
+write$ -- 400

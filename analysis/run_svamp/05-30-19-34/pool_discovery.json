@@ -1,0 +1,29 @@
+{
+  "discovered_pools": {
+    "discovered_1": [
+      "MathematicalAnalyst"
+    ],
+    "discovered_0": [
+      "MathProgrammingExpert",
+      "MathSolver",
+      "Inspector"
+    ]
+  },
+  "hardcoded_pools": {
+    "math": [
+      "MathSolver",
+      "MathematicalAnalyst",
+      "MathProgrammingExpert"
+    ],
+    "verification": [
+      "Inspector"
+    ]
+  },
+  "agreement": 0.3333333333333333,
+  "roles": [
+    "MathematicalAnalyst",
+    "MathProgrammingExpert",
+    "MathSolver",
+    "Inspector"
+  ]
+}

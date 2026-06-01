@@ -1,0 +1,87 @@
+=== AQuA SATA+LLM Hint ===
+Started at: Sat May 30 06:12:48 PM CST 2026
+PID: 1051465
+['Inspector', 'MathSolver', 'MathematicalAnalyst', 'MathProgrammingExpert']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15142.95it/s]
+edge_prompts are ['Whether the analysis from an expert comes from a credible and well-regarded source or not.', 'Whether the feedback or suggestion from an expert is constructive and aimed at improving our discussion.']
+Total number of train questions:  127
+Total number of val questions:  127
+Optimizing system on aqua split train
+Training batch: 1/30 | time: 76.973 | accuracy:1.0 | loss:-0.026003912091255188
+Training batch: 2/30 | time: 142.234 | accuracy:1.0 | loss:-0.02711295336484909
+Training batch: 3/30 | time: 93.179 | accuracy:1.0 | loss:-0.03309743478894234
+Training batch: 4/30 | time: 40.948 | accuracy:1.0 | loss:-0.033184051513671875
+Training batch: 5/30 | time: 37.180 | accuracy:0.75 | loss:-0.014655232429504395
+Training batch: 6/30 | time: 30.680 | accuracy:0.5 | loss:-0.09093165397644043
+Training batch: 7/30 | time: 149.404 | accuracy:1.0 | loss:-0.03849959746003151
+Training batch: 8/30 | time: 334.600 | accuracy:1.0 | loss:-0.03773999959230423
+Training batch: 9/30 | time: 203.933 | accuracy:1.0 | loss:-0.03651183098554611
+Training batch: 10/30 | time: 81.521 | accuracy:1.0 | loss:-0.034945376217365265
+Training batch: 11/30 | time: 330.037 | accuracy:0.75 | loss:0.14254558086395264
+Training batch: 12/30 | time: 299.837 | accuracy:1.0 | loss:-0.03362441807985306
+Training batch: 13/30 | time: 49.196 | accuracy:1.0 | loss:-0.03261885046958923
+Training batch: 14/30 | time: 82.521 | accuracy:0.75 | loss:0.0570904016494751
+Training batch: 15/30 | time: 72.437 | accuracy:1.0 | loss:-0.03112875297665596
+Training batch: 16/30 | time: 83.792 | accuracy:0.75 | loss:-0.10675108432769775
+Training batch: 17/30 | time: 83.794 | accuracy:1.0 | loss:-0.032367389649152756
+Training batch: 18/30 | time: 28.968 | accuracy:0.75 | loss:-0.3211495876312256
+Training batch: 19/30 | time: 35.284 | accuracy:1.0 | loss:-0.028785940259695053
+Training batch: 20/30 | time: 85.156 | accuracy:0.5 | loss:0.16463923454284668
+Training batch: 21/30 | time: 140.225 | accuracy:1.0 | loss:-0.033406056463718414
+Training batch: 22/30 | time: 61.389 | accuracy:1.0 | loss:-0.03365408256649971
+Training batch: 23/30 | time: 85.497 | accuracy:0.75 | loss:0.14217734336853027
+Training batch: 24/30 | time: 140.540 | accuracy:1.0 | loss:-0.03626791760325432
+Training batch: 25/30 | time: 98.067 | accuracy:0.75 | loss:-0.0884101390838623
+Training batch: 26/30 | time: 150.447 | accuracy:0.5 | loss:0.21348142623901367
+Training batch: 27/30 | time: 136.707 | accuracy:1.0 | loss:-0.03781319037079811
+Training batch: 28/30 | time: 102.285 | accuracy:0.75 | loss:0.041750192642211914
+Training batch: 29/30 | time: 81.233 | accuracy:0.75 | loss:-0.25237607955932617
+Training batch: 30/30 | time: 31.729 | accuracy:0.25 | loss:0.2609076499938965
+Done!
+Evaluating system on aqua split val
+Evaluation batch: 1/32 | time: 146.714 | Accuracy: 100.0% (4/4)
+Evaluation batch: 2/32 | time: 108.110 | Accuracy: 100.0% (8/8)
+Evaluation batch: 3/32 | time: 139.906 | Accuracy: 100.0% (12/12)
+Evaluation batch: 4/32 | time: 29.810 | Accuracy: 93.8% (15/16)
+Evaluation batch: 5/32 | time: 25.632 | Accuracy: 90.0% (18/20)
+Evaluation batch: 6/32 | time: 36.588 | Accuracy: 91.7% (22/24)
+Evaluation batch: 7/32 | time: 42.575 | Accuracy: 85.7% (24/28)
+Evaluation batch: 8/32 | time: 34.702 | Accuracy: 87.5% (28/32)
+Evaluation batch: 9/32 | time: 153.048 | Accuracy: 80.6% (29/36)
+Evaluation batch: 10/32 | time: 84.681 | Accuracy: 80.0% (32/40)
+Evaluation batch: 11/32 | time: 159.539 | Accuracy: 79.5% (35/44)
+Evaluation batch: 12/32 | time: 43.439 | Accuracy: 79.2% (38/48)
+Evaluation batch: 13/32 | time: 91.033 | Accuracy: 78.8% (41/52)
+Evaluation batch: 14/32 | time: 88.996 | Accuracy: 80.4% (45/56)
+Evaluation batch: 15/32 | time: 150.064 | Accuracy: 80.0% (48/60)
+Evaluation batch: 16/32 | time: 40.443 | Accuracy: 78.1% (50/64)
+Evaluation batch: 17/32 | time: 93.103 | Accuracy: 77.9% (53/68)
+Evaluation batch: 18/32 | time: 139.979 | Accuracy: 76.4% (55/72)
+Evaluation batch: 19/32 | time: 40.447 | Accuracy: 76.3% (58/76)
+Evaluation batch: 20/32 | time: 37.868 | Accuracy: 77.5% (62/80)
+Evaluation batch: 21/32 | time: 29.448 | Accuracy: 78.6% (66/84)
+Evaluation batch: 22/32 | time: 146.056 | Accuracy: 79.5% (70/88)
+Evaluation batch: 23/32 | time: 78.898 | Accuracy: 80.4% (74/92)
+Evaluation batch: 24/32 | time: 75.463 | Accuracy: 81.2% (78/96)
+Evaluation batch: 25/32 | time: 85.740 | Accuracy: 82.0% (82/100)
+Evaluation batch: 26/32 | time: 74.916 | Accuracy: 81.7% (85/104)
+Evaluation batch: 27/32 | time: 80.678 | Accuracy: 82.4% (89/108)
+Evaluation batch: 28/32 | time: 106.398 | Accuracy: 81.2% (91/112)
+Evaluation batch: 29/32 | time: 39.041 | Accuracy: 81.9% (95/116)
+Evaluation batch: 30/32 | time: 37.450 | Accuracy: 81.7% (98/120)
+Evaluation batch: 31/32 | time: 22.908 | Accuracy: 82.3% (102/124)
+Evaluation batch: 32/32 | time: 29.109 | Accuracy: 82.7% (105/127)
+Done!
+Score: 0.8267716535433071
+
+=== Generating Analysis Report ===
+[Analysis] Edge heatmap saved to /data/MPAS/analysis/run_aqua/05-30-18-12/edge_heatmap.png
+[Analysis] Centrality chart saved to /data/MPAS/analysis/run_aqua/05-30-18-12/centrality.png
+[Analysis] SATA routing diagnostics saved to /data/MPAS/analysis/run_aqua/05-30-18-12/sata_routing.png
+[Analysis] Embedding space & pool discovery saved to /data/MPAS/analysis/run_aqua/05-30-18-12/embedding_space.png
+[Analysis] Pool discovery data saved to /data/MPAS/analysis/run_aqua/05-30-18-12/pool_discovery.json
+[Analysis] Summary saved to /data/MPAS/analysis/run_aqua/05-30-18-12/analysis_summary.json
+[Analysis] Training history saved to /data/MPAS/analysis/run_aqua/05-30-18-12/training_history.json
+[CostTracker] No training records.
+[CostTracker] Cost records saved to /data/MPAS/analysis/run_aqua/05-30-18-12/cost_records.json

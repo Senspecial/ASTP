@@ -1,0 +1,187 @@
+=== GSM8K SATA+LLM Hint ===
+Started at: Sun May 31 01:11:35 PM CST 2026
+PID: 1867379
+['Inspector', 'MathSolver', 'MathematicalAnalyst', 'MathProgrammingExpert']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14650.98it/s]
+edge_prompts are ['Whether the analysis from an expert comes from a credible and well-regarded source or not.', 'Whether the feedback or suggestion from an expert is constructive and aimed at improving our discussion.']
+Total number of train questions:  1187
+Total number of val questions:  132
+Optimizing system on gsm8k split train
+Training batch: 1/200 | time: 24.799 | accuracy:1.0 | loss:-0.013980580493807793
+Training batch: 2/200 | time: 28.033 | accuracy:1.0 | loss:-0.014541421085596085
+Training batch: 3/200 | time: 24.481 | accuracy:1.0 | loss:-0.016643250361084938
+Training batch: 4/200 | time: 23.892 | accuracy:0.75 | loss:-3.6227455139160156
+Training batch: 5/200 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 60.840 | accuracy:1.0 | loss:-0.04067420959472656
+Training batch: 6/200 | time: 58.204 | accuracy:1.0 | loss:-0.05282822996377945
+Training batch: 7/200 | time: 26.519 | accuracy:1.0 | loss:-0.05554024502635002
+Training batch: 8/200 | time: 26.522 | accuracy:1.0 | loss:-0.03369573503732681
+Training batch: 9/200 | time: 27.490 | accuracy:1.0 | loss:-0.025105401873588562
+Training batch: 10/200 | time: 27.494 | accuracy:1.0 | loss:-0.017331399023532867
+Training batch: 11/200 | time: 21.316 | accuracy:1.0 | loss:-0.056107047945261
+Training batch: 12/200 | time: 22.594 | accuracy:0.75 | loss:-0.26937007904052734
+Training batch: 13/200 | time: 22.225 | accuracy:1.0 | loss:-0.04133792221546173
+Training batch: 14/200 | time: 30.935 | accuracy:1.0 | loss:-0.046589870005846024
+Training batch: 15/200 | time: 21.096 | accuracy:1.0 | loss:-0.046056024730205536
+Training batch: 16/200 | time: 32.779 | accuracy:1.0 | loss:-0.053220152854919434
+Training batch: 17/200 | time: 22.587 | accuracy:1.0 | loss:-0.039540015161037445
+Training batch: 18/200 | time: 24.967 | accuracy:1.0 | loss:-0.048210542649030685
+Training batch: 19/200 | time: 24.982 | accuracy:0.75 | loss:3.0434603691101074
+Training batch: 20/200 | time: 23.291 | accuracy:1.0 | loss:-0.04055943340063095
+Training batch: 21/200 | time: 22.618 | accuracy:1.0 | loss:-0.04163694381713867
+Training batch: 22/200 | time: 25.403 | accuracy:1.0 | loss:-0.043980393558740616
+Training batch: 23/200 | time: 31.760 | accuracy:1.0 | loss:-0.044685956090688705
+Training batch: 24/200 | time: 32.439 | accuracy:1.0 | loss:-0.05096456781029701
+Training batch: 25/200 | time: 38.702 | accuracy:0.75 | loss:-0.7544984817504883
+Training batch: 26/200 | time: 33.235 | accuracy:1.0 | loss:-0.05360325798392296
+Training batch: 27/200 | time: 28.181 | accuracy:1.0 | loss:-0.05582914501428604
+Training batch: 28/200 | time: 33.838 | accuracy:0.75 | loss:4.837272644042969
+Training batch: 29/200 | time: 26.026 | accuracy:1.0 | loss:-0.04270949214696884
+Training batch: 30/200 | time: 25.151 | accuracy:1.0 | loss:-0.05259362608194351
+Training batch: 31/200 | time: 29.567 | accuracy:0.75 | loss:-0.23527908325195312
+Training batch: 32/200 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 39.516 | accuracy:1.0 | loss:-0.05438234657049179
+Training batch: 33/200 | time: 35.101 | accuracy:0.5 | loss:-2.1152896881103516
+Training batch: 34/200 | time: 28.658 | accuracy:1.0 | loss:-0.05176166445016861
+Training batch: 35/200 | time: 28.662 | accuracy:1.0 | loss:-0.04946181923151016
+Training batch: 36/200 | time: 24.460 | accuracy:1.0 | loss:-0.047869082540273666
+Training batch: 37/200 | time: 26.625 | accuracy:1.0 | loss:-0.04811219871044159
+Training batch: 38/200 | time: 23.386 | accuracy:1.0 | loss:-0.050115957856178284
+Training batch: 39/200 | time: 26.134 | accuracy:1.0 | loss:-0.05183873698115349
+Training batch: 40/200 | time: 24.850 | accuracy:1.0 | loss:-0.05853736400604248
+Training batch: 41/200 | time: 25.629 | accuracy:1.0 | loss:-0.056698113679885864
+Training batch: 42/200 | time: 29.555 | accuracy:1.0 | loss:-0.05614487826824188
+Training batch: 43/200 | time: 26.177 | accuracy:1.0 | loss:-0.05603588744997978
+Training batch: 44/200 | time: 24.818 | accuracy:1.0 | loss:-0.054665934294462204
+Training batch: 45/200 | time: 23.301 | accuracy:1.0 | loss:-0.05610328167676926
+Training batch: 46/200 | time: 25.748 | accuracy:1.0 | loss:-0.045292455703020096
+Training batch: 47/200 | time: 40.629 | accuracy:1.0 | loss:-0.05447613447904587
+Training batch: 48/200 | time: 22.696 | accuracy:1.0 | loss:-0.05473080277442932
+Training batch: 49/200 | time: 24.107 | accuracy:0.75 | loss:0.035550832748413086
+Training batch: 50/200 | time: 23.848 | accuracy:1.0 | loss:-0.059284988790750504
+Training batch: 51/200 | time: 34.959 | accuracy:1.0 | loss:-0.057414598762989044
+Training batch: 52/200 | time: 28.202 | accuracy:1.0 | loss:-0.05498890578746796
+Training batch: 53/200 | time: 25.336 | accuracy:0.75 | loss:0.5090961456298828
+Training batch: 54/200 | time: 40.162 | accuracy:1.0 | loss:-0.050333842635154724
+Training batch: 55/200 | time: 28.697 | accuracy:1.0 | loss:-0.05831010267138481
+Training batch: 56/200 | time: 30.445 | accuracy:1.0 | loss:-0.05204947665333748
+Training batch: 57/200 | time: 25.058 | accuracy:0.75 | loss:-0.1287233829498291
+Training batch: 58/200 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 27.157 | accuracy:1.0 | loss:-0.05838533863425255
+Training batch: 59/200 | time: 26.292 | accuracy:1.0 | loss:-0.057049211114645004
+Training batch: 60/200 | time: 28.195 | accuracy:1.0 | loss:-0.056111231446266174
+Training batch: 61/200 | time: 25.790 | accuracy:1.0 | loss:-0.05091444030404091
+Training batch: 62/200 | time: 29.891 | accuracy:1.0 | loss:-0.05818663910031319
+Training batch: 63/200 | time: 40.562 | accuracy:1.0 | loss:-0.05569884553551674
+Training batch: 64/200 | time: 24.572 | accuracy:1.0 | loss:-0.05565892904996872
+Training batch: 65/200 | time: 26.761 | accuracy:1.0 | loss:-0.05803690478205681
+Training batch: 66/200 | time: 28.748 | accuracy:1.0 | loss:-0.05728030204772949
+Training batch: 67/200 | time: 26.969 | accuracy:1.0 | loss:-0.05645150691270828
+Training batch: 68/200 | time: 27.717 | accuracy:1.0 | loss:-0.056142814457416534
+Training batch: 69/200 | time: 29.475 | accuracy:0.75 | loss:-0.03838658332824707
+Training batch: 70/200 | time: 37.920 | accuracy:0.75 | loss:0.12931323051452637
+Training batch: 71/200 | time: 29.902 | accuracy:0.75 | loss:0.13773632049560547
+Training batch: 72/200 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 41.283 | accuracy:1.0 | loss:-0.05980894714593887
+Training batch: 73/200 | time: 47.613 | accuracy:1.0 | loss:-0.05865026265382767
+Training batch: 74/200 | time: 23.733 | accuracy:1.0 | loss:-0.05983007699251175
+Training batch: 75/200 | time: 25.740 | accuracy:1.0 | loss:-0.059588175266981125
+Training batch: 76/200 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 41.475 | accuracy:0.75 | loss:0.16776657104492188
+Training batch: 77/200 | time: 69.007 | accuracy:1.0 | loss:-0.05966804549098015
+Training batch: 78/200 | time: 45.901 | accuracy:1.0 | loss:-0.05982562154531479
+Training batch: 79/200 | [GraphTransformer] parse fallback used for 1/4 participating agents
+time: 37.059 | accuracy:1.0 | loss:-0.05840877816081047
+Training batch: 80/200 | time: 37.063 | accuracy:1.0 | loss:-0.058836620301008224
+Training batch: 81/200 | time: 28.338 | accuracy:1.0 | loss:-0.05808216333389282
+Training batch: 82/200 | time: 28.343 | accuracy:1.0 | loss:-0.05809039622545242
+Training batch: 83/200 | time: 26.600 | accuracy:1.0 | loss:-0.0570332407951355
+Training batch: 84/200 | time: 26.602 | accuracy:1.0 | loss:-0.05764486640691757
+Training batch: 85/200 | time: 25.896 | accuracy:1.0 | loss:-0.0575525164604187
+Training batch: 86/200 | time: 26.830 | accuracy:1.0 | loss:-0.05769283324480057
+Training batch: 87/200 | time: 26.109 | accuracy:1.0 | loss:-0.05790762975811958
+Training batch: 88/200 | time: 25.181 | accuracy:1.0 | loss:-0.05680754780769348
+Training batch: 89/200 | time: 24.249 | accuracy:1.0 | loss:-0.057700999081134796
+Training batch: 90/200 | time: 24.254 | accuracy:1.0 | loss:-0.058349862694740295
+Training batch: 91/200 | time: 36.124 | accuracy:1.0 | loss:-0.05854073539376259
+Training batch: 92/200 | time: 36.129 | accuracy:1.0 | loss:-0.05812392383813858
+Training batch: 93/200 | time: 24.497 | accuracy:0.75 | loss:0.3964543342590332
+Training batch: 94/200 | time: 26.780 | accuracy:0.75 | loss:-0.39380812644958496
+Training batch: 95/200 | time: 23.979 | accuracy:0.75 | loss:-1.8820209503173828
+Training batch: 96/200 | time: 23.646 | accuracy:1.0 | loss:-0.057609058916568756
+Training batch: 97/200 | time: 43.848 | accuracy:0.75 | loss:2.6124520301818848
+Training batch: 98/200 | time: 41.897 | accuracy:1.0 | loss:-0.056472912430763245
+Training batch: 99/200 | time: 24.786 | accuracy:1.0 | loss:-0.05243294686079025
+Training batch: 100/200 | time: 24.789 | accuracy:1.0 | loss:-0.05425632745027542
+Training batch: 101/200 | time: 26.075 | accuracy:1.0 | loss:-0.05393865704536438
+Training batch: 102/200 | time: 28.480 | accuracy:1.0 | loss:-0.055673446506261826
+Training batch: 103/200 | time: 27.678 | accuracy:1.0 | loss:-0.05371542647480965
+Training batch: 104/200 | time: 25.276 | accuracy:1.0 | loss:-0.053918398916721344
+Training batch: 105/200 | Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/MPAS/mpma/llm/gpt_chat.py", line 152, in gpt_achat
+    response = await aclient.chat.completions.create(model=model,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/openai/resources/chat/completions/completions.py", line 2714, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/openai/_base_client.py", line 1884, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/openai/_base_client.py", line 1669, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.PermissionDeniedError: Error code: 403 - {'error': {'message': 'Your account balance is insufficient. Please recharge your account to continue using the API. (tid: 2026053105422095823255174485357)', 'type': 'Aihubmix_api_error', 'param': '', 'code': 'insufficient_user_quota'}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/data/MPAS/experiment/run_gsm8k.py", line 331, in <module>
+    asyncio.run(main())
+  File "/usr/lib64/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/asyncio/base_events.py", line 653, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/data/MPAS/experiment/run_gsm8k.py", line 299, in main
+    await evaluator.optimize_system(
+  File "/data/MPAS/experiment/evaluator/gsm8k_evaluator.py", line 351, in optimize_system
+    answers_batch = await state["gather_task"]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/MPAS/mpma/system/system.py", line 435, in arun
+    system_answer = await self.system_answer(task_id, raw_inputs, final_edgelist)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/MPAS/mpma/system/system.py", line 346, in system_answer
+    await self.decision_agent.run(task_id=task_id, raw_inputs=raw_inputs, messages=final_messages)
+  File "/data/MPAS/mpma/system/agent.py", line 213, in run
+    await asyncio.gather(*current_tasks)
+  File "/data/MPAS/mpma/system/operation.py", line 161, in execute
+    output_messages_list = await asyncio.gather(*tasks)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/MPAS/mpma/environment/operations/final_decision.py", line 42, in _execute
+    response = await self.llm.agen(llm_message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/MPAS/mpma/llm/gpt_chat.py", line 196, in agen
+    return await gpt_achat(self.model_name,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 193, in async_wrapped
+    return await copy(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/tenacity/__init__.py", line 414, in exc_check
+    raise retry_exc from fut.exception()
+tenacity.RetryError: RetryError[<Future at 0x7fca6404c910 state=finished raised PermissionDeniedError>]

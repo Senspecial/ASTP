@@ -1,0 +1,23 @@
+{
+  "experiment": "run_humaneval",
+  "record_time": "05-21-11-05",
+  "num_agents": 5,
+  "agent_roles": [
+    "AlgorithmDesigner",
+    "BugFixer",
+    "ProgrammingExpert",
+    "ProjectManager",
+    "TestAnalyst",
+    "FinalDecision"
+  ],
+  "training_snapshots": 0,
+  "eval_samples": 0,
+  "eval_correct": 0,
+  "eval_incorrect": 0,
+  "output_files": [
+    "/data/MPAS/analysis/run_humaneval/05-21-11-05/edge_heatmap.png",
+    "/data/MPAS/analysis/run_humaneval/05-21-11-05/centrality.png",
+    "/data/MPAS/analysis/run_humaneval/05-21-11-05/sata_routing.png",
+    "/data/MPAS/analysis/run_humaneval/05-21-11-05/embedding_space.png"
+  ]
+}

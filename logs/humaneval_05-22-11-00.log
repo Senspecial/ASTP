@@ -1,0 +1,96 @@
+=== HumanEval SATA+LLM Hint ===
+Started at: Fri May 22 11:00:54 AM CST 2026
+PID: 2952167
+['AlgorithmDesigner', 'BugFixer', 'ProgrammingExpert', 'ProjectManager', 'TestAnalyst']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14207.23it/s]
+edge_prompts are ['Whether the analysis from an expert comes from a credible and well-regarded source or not.', 'Whether the feedback or suggestion from an expert is constructive and aimed at improving our discussion.']
+Total number of train questions:  161
+Total number of val questions:  161
+Optimizing system on humaneval split train
+Training batch: 1/30 | time: 78.721 | accuracy:0.75 | loss:-0.1910233497619629
+Training batch: 2/30 | time: 75.920 | accuracy:0.75 | loss:-0.5799832344055176
+Training batch: 3/30 | time: 78.971 | accuracy:0.75 | loss:0.026336193084716797
+Training batch: 4/30 | time: 89.787 | accuracy:0.5 | loss:2.494941234588623
+Training batch: 5/30 | time: 128.523 | accuracy:0.75 | loss:-1.9439818859100342
+Training batch: 6/30 | time: 69.049 | accuracy:1.0 | loss:0.10951544344425201
+Training batch: 7/30 | time: 76.772 | accuracy:1.0 | loss:0.1216927021741867
+Training batch: 8/30 | time: 75.488 | accuracy:0.75 | loss:-0.12113380432128906
+Training batch: 9/30 | time: 80.419 | accuracy:1.0 | loss:0.13150697946548462
+Training batch: 10/30 | time: 80.859 | accuracy:0.5 | loss:0.5390195846557617
+Training batch: 11/30 | time: 135.410 | accuracy:1.0 | loss:0.11264604330062866
+Training batch: 12/30 | time: 133.554 | accuracy:0.75 | loss:-3.1542000770568848
+Training batch: 13/30 | time: 65.994 | accuracy:1.0 | loss:0.16103601455688477
+Training batch: 14/30 | time: 86.610 | accuracy:0.75 | loss:5.069924354553223
+Training batch: 15/30 | time: 66.397 | accuracy:1.0 | loss:0.12995754182338715
+Training batch: 16/30 | time: 100.493 | accuracy:0.5 | loss:-10.34628963470459
+Training batch: 17/30 | time: 93.820 | accuracy:0.75 | loss:-16.899425506591797
+Training batch: 18/30 | time: 79.119 | accuracy:1.0 | loss:0.13899631798267365
+Training batch: 19/30 | time: 68.166 | accuracy:1.0 | loss:0.13175159692764282
+Training batch: 20/30 | time: 125.314 | accuracy:0.5 | loss:-10.41502571105957
+Training batch: 21/30 | time: 84.164 | accuracy:1.0 | loss:0.14685043692588806
+Training batch: 22/30 | time: 97.005 | accuracy:1.0 | loss:0.17242982983589172
+Training batch: 23/30 | time: 59.270 | accuracy:1.0 | loss:0.14009876549243927
+Training batch: 24/30 | time: 68.378 | accuracy:0.75 | loss:15.441880226135254
+Training batch: 25/30 | time: 72.050 | accuracy:0.75 | loss:-29.709877014160156
+Training batch: 26/30 | time: 80.664 | accuracy:1.0 | loss:0.15670371055603027
+Training batch: 27/30 | time: 62.935 | accuracy:1.0 | loss:0.15518634021282196
+Training batch: 28/30 | time: 74.062 | accuracy:0.75 | loss:-28.44586181640625
+Training batch: 29/30 | time: 110.837 | accuracy:0.5 | loss:-8.937614440917969
+Training batch: 30/30 | time: 81.077 | accuracy:1.0 | loss:0.17839477956295013
+Done!
+Evaluating system on humaneval split val
+Evaluation batch: 1/41 | time: 73.607 | Accuracy: 100.0% (4/4)
+Evaluation batch: 2/41 | time: 73.234 | Accuracy: 75.0% (6/8)
+Evaluation batch: 3/41 | time: 67.282 | Accuracy: 83.3% (10/12)
+Evaluation batch: 4/41 | time: 93.740 | Accuracy: 75.0% (12/16)
+Evaluation batch: 5/41 | time: 77.030 | Accuracy: 80.0% (16/20)
+Evaluation batch: 6/41 | time: 67.875 | Accuracy: 79.2% (19/24)
+Evaluation batch: 7/41 | time: 90.724 | Accuracy: 78.6% (22/28)
+Evaluation batch: 8/41 | time: 75.443 | Accuracy: 78.1% (25/32)
+Evaluation batch: 9/41 | time: 91.317 | Accuracy: 77.8% (28/36)
+Evaluation batch: 10/41 | time: 71.734 | Accuracy: 80.0% (32/40)
+Evaluation batch: 11/41 | time: 84.938 | Accuracy: 79.5% (35/44)
+Evaluation batch: 12/41 | time: 75.849 | Accuracy: 81.2% (39/48)
+Evaluation batch: 13/41 | time: 70.329 | Accuracy: 82.7% (43/52)
+Evaluation batch: 14/41 | time: 79.151 | Accuracy: 83.9% (47/56)
+Evaluation batch: 15/41 | time: 75.019 | Accuracy: 83.3% (50/60)
+Evaluation batch: 16/41 | time: 94.113 | Accuracy: 84.4% (54/64)
+Evaluation batch: 17/41 | time: 81.218 | Accuracy: 85.3% (58/68)
+Evaluation batch: 18/41 | time: 95.102 | Accuracy: 86.1% (62/72)
+Evaluation batch: 19/41 | time: 61.465 | Accuracy: 86.8% (66/76)
+Evaluation batch: 20/41 | time: 68.953 | Accuracy: 87.5% (70/80)
+Evaluation batch: 21/41 | time: 114.612 | Accuracy: 88.1% (74/84)
+Evaluation batch: 22/41 | time: 78.442 | Accuracy: 87.5% (77/88)
+Evaluation batch: 23/41 | time: 92.152 | Accuracy: 85.9% (79/92)
+Evaluation batch: 24/41 | time: 78.152 | Accuracy: 85.4% (82/96)
+Evaluation batch: 25/41 | time: 102.868 | Accuracy: 85.0% (85/100)
+Evaluation batch: 26/41 | time: 87.945 | Accuracy: 85.6% (89/104)
+Evaluation batch: 27/41 | time: 262.381 | Accuracy: 86.1% (93/108)
+Evaluation batch: 28/41 | time: 229.372 | Accuracy: 85.7% (96/112)
+Evaluation batch: 29/41 | time: 170.461 | Accuracy: 86.2% (100/116)
+Evaluation batch: 30/41 | time: 212.756 | Accuracy: 85.8% (103/120)
+Evaluation batch: 31/41 | time: 63.080 | Accuracy: 86.3% (107/124)
+Evaluation batch: 32/41 | time: 71.487 | Accuracy: 86.7% (111/128)
+Evaluation batch: 33/41 | time: 66.082 | Accuracy: 87.1% (115/132)
+Evaluation batch: 34/41 | time: 79.580 | Accuracy: 87.5% (119/136)
+Evaluation batch: 35/41 | time: 59.226 | Accuracy: 87.1% (122/140)
+Evaluation batch: 36/41 | time: 65.860 | Accuracy: 86.8% (125/144)
+Evaluation batch: 37/41 | time: 61.988 | Accuracy: 87.2% (129/148)
+Evaluation batch: 38/41 | time: 104.529 | Accuracy: 87.5% (133/152)
+Evaluation batch: 39/41 | time: 68.704 | Accuracy: 87.8% (137/156)
+Evaluation batch: 40/41 | time: 61.695 | Accuracy: 87.5% (140/160)
+Evaluation batch: 41/41 | time: 44.444 | Accuracy: 87.6% (141/161)
+Done!
+Score: 0.8757763975155279
+
+=== Generating Analysis Report ===
+[Analysis] Edge heatmap saved to /data/MPAS/analysis/run_humaneval/05-22-11-00/edge_heatmap.png
+[Analysis] Centrality chart saved to /data/MPAS/analysis/run_humaneval/05-22-11-00/centrality.png
+[Analysis] SATA routing diagnostics saved to /data/MPAS/analysis/run_humaneval/05-22-11-00/sata_routing.png
+[Analysis] Embedding space & pool discovery saved to /data/MPAS/analysis/run_humaneval/05-22-11-00/embedding_space.png
+[Analysis] Pool discovery data saved to /data/MPAS/analysis/run_humaneval/05-22-11-00/pool_discovery.json
+[Analysis] Summary saved to /data/MPAS/analysis/run_humaneval/05-22-11-00/analysis_summary.json
+[Analysis] Training history saved to /data/MPAS/analysis/run_humaneval/05-22-11-00/training_history.json
+[CostTracker] No training records.
+[CostTracker] Cost records saved to /data/MPAS/analysis/run_humaneval/05-22-11-00/cost_records.json

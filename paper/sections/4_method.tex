@@ -1,7 +1,8 @@
 \section{Method}
 \label{sec:method}
 
-\Cref{fig:method_overview} summarizes \samas{} from the input query to final decision. Given a query $x$, role-specialized agents first produce state embeddings over a fixed candidate communication space. \sata{} then activates a sparse topology from the current states, the communication protocol routes and aggregates messages along the active topology, and outcome-guided optimization updates the routing policy from final task feedback together with sparsity and balance regularization.
+\paragraph{Motivation.}
+\samas{} addresses the two limitations of template-driven collaboration raised in \Cref{sec:intro}. \emph{(i)~Static topology.} The graph cannot be fixed from the query alone, since reasoning evolves across rounds; \samas{} re-activates a sparse subgraph each round from the current states $\mathbf{H}^{(t)}$ (\Cref{sec:sata}). \emph{(ii)~Predefined propagation.} Prior protocols bind each receiver to predetermined upstream outputs; we route messages along the active topology, so each receiver aggregates only from its activated in-neighbors (\Cref{sec:aggregation}). Both decisions are discrete and only the trajectory is rewarded, so $\pi_\theta$ is optimized as a routing policy under task-outcome feedback (\Cref{sec:training}). \Cref{fig:method_overview} walks through the full pipeline: role-specialized agents first produce state embeddings over a fixed candidate space; \samas{} then activates a sparse topology from the current states, propagates intermediate thoughts along the activated edges, and feeds the final task outcome back as a learning signal for the policy.
 
 \begin{figure*}[t]
     \centering
@@ -36,13 +37,11 @@ which is used to parameterize stochastic structural decisions during training. D
 Specifically, \sata{} selects a small set of high-confidence route edges with noisy Top-$K$ selection:
 \begin{equation}
 \label{eq:topk}
-\begin{aligned}
     \cE_{\mathrm{route}}^{(t)}
-    &= \topK_{e \in \Omega_{\mathrm{r}}}
-    \big(u_\theta^{(t)}(e;x) + g_e;\, \K\big),\\
-    g_e &\sim \operatorname{Gumbel}(0, \tau).
-\end{aligned}
+    = \topK_{e \in \Omega_{\mathrm{r}}}
+    \big(u_\theta^{(t)}(e;x) + g_e\big),
 \end{equation}
+where $g_e\stackrel{\text{i.i.d.}}{\sim}\operatorname{Gumbel}(0,\tau)$ is independent noise added to each candidate-edge utility.
 If deterministic readout channels are used for the final decision operation, the executed edge set is
 \begin{equation}
 \label{eq:active_graph}

@@ -1,0 +1,24 @@
+{
+  "experiment": "run_gsm8k",
+  "record_time": "05-31-12-25",
+  "num_agents": 4,
+  "agent_roles": [
+    "Inspector",
+    "MathSolver",
+    "MathematicalAnalyst",
+    "MathProgrammingExpert",
+    "FinalDecision"
+  ],
+  "training_snapshots": 50,
+  "eval_samples": 132,
+  "eval_correct": 125,
+  "eval_incorrect": 7,
+  "output_files": [
+    "/data/MPAS/analysis/run_gsm8k/05-31-12-25/edge_heatmap.png",
+    "/data/MPAS/analysis/run_gsm8k/05-31-12-25/centrality.png",
+    "/data/MPAS/analysis/run_gsm8k/05-31-12-25/topology_evolution.png",
+    "/data/MPAS/analysis/run_gsm8k/05-31-12-25/correct_vs_incorrect.png",
+    "/data/MPAS/analysis/run_gsm8k/05-31-12-25/sata_routing.png",
+    "/data/MPAS/analysis/run_gsm8k/05-31-12-25/embedding_space.png"
+  ]
+}

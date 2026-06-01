@@ -1,0 +1,34 @@
+{
+  "discovered_pools": {
+    "discovered_0": [
+      "ProgrammingExpert",
+      "ProjectManager",
+      "BugFixer"
+    ],
+    "discovered_1": [
+      "TestAnalyst",
+      "AlgorithmDesigner"
+    ]
+  },
+  "hardcoded_pools": {
+    "design": [
+      "AlgorithmDesigner",
+      "ProjectManager"
+    ],
+    "implementation": [
+      "ProgrammingExpert",
+      "BugFixer"
+    ],
+    "testing": [
+      "TestAnalyst"
+    ]
+  },
+  "agreement": 0.6,
+  "roles": [
+    "ProgrammingExpert",
+    "ProjectManager",
+    "BugFixer",
+    "TestAnalyst",
+    "AlgorithmDesigner"
+  ]
+}

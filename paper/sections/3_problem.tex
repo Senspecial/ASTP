@@ -1,81 +1,63 @@
 \section{Problem Formulation}
 \label{sec:problem}
 
-We formulate LLM-based multi-agent collaboration as a topology-constrained communication problem. Given a query, a set of role-specialized agents, and a candidate communication space, the goal is to activate a sparse executable topology, propagate messages along the active channels, and improve the structural routing policy from downstream task feedback. We first define the candidate communication space, then specify the communication protocol, and finally state the structure optimization problem.
+We formulate multi-agent collaboration as a routing problem on a candidate communication topology. Given a query, a set of role-specialized agents, and a fixed set of candidate communication channels, the system must (i) activate a sparse subgraph at each round, (ii) propagate messages along the active channels, and (iii) improve the structural routing policy from downstream task feedback alone.
 
-\subsection{Candidate Communication Space}
-\label{sec:mas_communication_topology}
+\subsection{Candidate Multi-Agent Topology}
+\label{sec:mas_setup}
 
-Let $\cD$ be a dataset of query--answer pairs $(x,y)$, where $x$ is the task query and $y$ is the gold answer. A MAS consists of role-specialized LLM agents $\cA=\{a_1,\ldots,a_N\}$. Each agent $a_i$ is specified by a role prompt and acts as a black-box reasoning operator. During round $t$, it maintains a thought state $\vh_i^{(t)}\in\mathcal{H}$, where $\mathcal{H}$ denotes the space of natural-language intermediate reasoning traces. We denote the collection of current agent states by $\mathbf{H}^{(t)}=\{\vh_i^{(t)}\}_{i=1}^{N}$.
+Let $\cD$ be a dataset of query--answer pairs $(x,y)$. A multi-agent system consists of $N$ role-specialized agents $\cA=\{a_1,\ldots,a_N\}$. Each agent $a_i$ is specified by a role prompt and acts as a black-box reasoning operator: during round $t$ it maintains a textual thought state $\vh_i^{(t)}$, and we write $\mathbf{H}^{(t)}=\{\vh_i^{(t)}\}_{i=1}^{N}$ for the collection of round-$t$ states. A separate decision operator $a_d\notin\cA$ consumes the final agent states and emits the system answer $\hat{y}$.
 
-Given $\cA$, we construct a directed candidate communication space rather than generating a new agent graph from scratch. The agent-to-agent candidate channels are
+Rather than generating a new agent graph from scratch, we fix a directed candidate communication space over $\cA$:
 \begin{equation}
-\label{eq:candidate_agent_edges}
+\label{eq:candidate_space}
     \Omega_{\mathrm{agent}}
     =\{a_j\rightarrow a_i \mid a_i,a_j\in\cA,\; i\neq j\}.
 \end{equation}
-We optionally include readout channels $\cE_{\mathrm{readout}}$ to a final decision operation $a_d$, yielding $\Omega=\Omega_{\mathrm{agent}}\cup\cE_{\mathrm{readout}}$. An edge $e=(a_j\rightarrow a_i)\in\Omega$ denotes an information-access channel from sender $a_j$ to receiver $a_i$: when activated, $a_i$ may condition on the thought of $a_j$; when inactive, that thought is excluded from $a_i$'s update context. Thus, topology is not merely a descriptive relation among agents, but an executable set of potential reasoning dependencies.
+An edge $e=(a_j\rightarrow a_i)\in\Omega_{\mathrm{agent}}$ is an information-access channel: when activated, $a_i$ may condition on the thought of $a_j$; when inactive, that thought is excluded from $a_i$'s update context. Topology is therefore not merely a descriptive relation among agents, but an executable set of potential reasoning dependencies.
 
-\subsection{Communication Protocol}
-\label{sec:mas_collaboration_protocol}
+\subsection{Communication Pipeline}
+\label{sec:mas_communication}
 
-Given a query $x$, the MAS runs for $\T$ communication rounds. At round $t$, an active edge set $\cE^{(t)}\subseteq\Omega$ induces an active graph $\cG^{(t)}=(\cA,\cE^{(t)})$. For each receiver $a_i$, the active in-neighbors are
+At each round $t$, an active edge set $\cE^{(t)}\subseteq\Omega_{\mathrm{agent}}$ defines a communication subgraph $\cG^{(t)}=(\cA,\cE^{(t)})$ over which intermediate thoughts propagate. The active in-neighbors of receiver $a_i$ are
 \begin{equation}
-\label{eq:problem_active_neighbors}
-    \cN_i^{(t)}=\{a_j\in\cA:(a_j\rightarrow a_i)\in\cE^{(t)}\}.
+\label{eq:active_in_neighbors}
+    \cN_i^{(t)}=\{a_j\in\cA \mid (a_j\rightarrow a_i)\in\cE^{(t)}\}.
 \end{equation}
-Only these neighbors are allowed to provide external thoughts to $a_i$ in the current round. Thus, the active topology determines not only which edges exist, but also which intermediate reasoning traces can enter each receiver's context.
+Only these in-neighbors expose their thoughts to $a_i$ in the current round, so the active topology determines which intermediate reasoning traces enter each receiver's context.
 
-We define the communication protocol as the round-level mapping
+Each receiver then fuses the query, its previous thought, and the thoughts of its active in-neighbors into a single reasoning step:
 \begin{equation}
-\label{eq:protocol_mapping}
-    \Pi:(x,\mathbf{H}^{(t)},\cG^{(t)})\rightarrow \mathbf{H}^{(t+1)},
-\end{equation}
-which consists of message construction, aggregation, and state update. For each active edge $a_j\rightarrow a_i$, the sender state is converted into a receiver-specific message
-\begin{equation}
-\label{eq:problem_edge_message}
-    \mathbf{m}_{j\rightarrow i}^{(t)}
-    =\operatorname{Msg}_{j\rightarrow i}\big(x,\vh_j^{(t)},\vh_i^{(t)}\big),
-    \qquad a_j\in\cN_i^{(t)} .
-\end{equation}
-The incoming message set for receiver $a_i$ is therefore
-\begin{equation}
-\label{eq:problem_message_set}
-    \mathcal{M}_i^{(t)}=
-    \{\mathbf{m}_{j\rightarrow i}^{(t)}\mid a_j\in\cN_i^{(t)}\}.
-\end{equation}
-These messages are aggregated into an agent-specific context,
-\begin{equation}
-\label{eq:problem_message_aggregation}
-    \tilde{\vh}_i^{(t)}
-    =\operatorname{Agg}_i\big(x,\vh_i^{(t)},\mathcal{M}_i^{(t)};\cG^{(t)}\big),
-\end{equation}
-and the receiver updates its thought state by conditioning on the query, its previous state, and the aggregated context:
-\begin{equation}
-\label{eq:topology_constrained_update}
+\label{eq:llm_update}
     \vh_i^{(t+1)}
-    =\operatorname{Update}_i\big(x,\vh_i^{(t)},\tilde{\vh}_i^{(t)}\big).
+    = a_i\!\Big(x,\; \vh_i^{(t)},\; \{\vh_j^{(t)}\}_{a_j\in\cN_i^{(t)}}\Big).
 \end{equation}
-If $\cN_i^{(t)}=\emptyset$, then $\mathcal{M}_i^{(t)}=\emptyset$ and $a_i$ performs a self-conditioned update without external messages. After $\T$ rounds, the decision operation synthesizes the final states and produces $\hat{y}=a_d(x,\{\vh_i^{(\T)}\}_{i=1}^{N})$. This protocol abstracts message propagation as topology-aligned communication: messages are constructed only along active edges, aggregated per receiver, and propagated to the next round through updated agent states.
+Here message construction, aggregation, and state update are jointly performed by $a_i$; \Cref{sec:method} instantiates them as separate operators. If $\cN_i^{(t)}=\emptyset$, the receiver performs a self-conditioned update.
 
-\subsection{Outcome-Guided Routing Optimization Problem}
-\label{sec:mas_structure_optimization}
-
-The remaining problem is to choose which communication structure should be active during collaboration. Instead of using a fixed chain, debate, tree, or fully connected topology, we learn a structural routing policy $\pi_\theta$ that selects a sparse active subgraph conditioned on the query and the current reasoning states:
+After $\T$ rounds, the decision operator $a_d$ aggregates the final agent states into the system answer:
 \begin{equation}
-\label{eq:active_edge_set_problem}
-    \cE_{\mathrm{route}}^{(t)} \sim \pi_\theta\big(\cdot \mid x,\mathbf{H}^{(t)},\Omega_{\mathrm{agent}}\big),
-    \qquad \cE_{\mathrm{route}}^{(t)}\subseteq\Omega_{\mathrm{agent}} .
+\label{eq:final_decision}
+    \hat{y} = a_d\!\big(x,\,\{\vh_i^{(\T)}\}_{i=1}^{N}\big).
 \end{equation}
-Readout channels, when used, are handled separately as stable final-decision access. Conditioning on $\mathbf{H}^{(t)}$ allows the topology to react to emerging partial solutions, mistakes, and complementary expertise during reasoning, rather than being fixed before interaction begins.
 
-The active route set should be both useful and economical. We use $C(\cE_{\mathrm{route}}^{(t)})$ to denote the communication cost of the stochastic route set at round $t$; in the simplest case, it is the number of activated route edges. Given the final prediction $\hat{y}$, the system receives task-level feedback $\cR(x,y)=\operatorname{Eval}(\hat{y},y)$, e.g., exact-match correctness for reasoning benchmarks. Since no edge-level labels or intermediate reasoning supervision are available, MAS structure optimization is written as
+\paragraph{Remark (Synchronous propagation).}
+Unlike sequentialized formulations~\citep{zhang2025gdesigner} that derive an execution order from the topology and require each agent to wait until all its in-neighbors have produced outputs, our pipeline activates and propagates synchronously per round: information flow follows the current active edge set $\cE^{(t)}$ rather than a topology-induced partial order.
+
+\subsection{Optimization Objective}
+\label{sec:optimization_objective}
+
+We formulate sparse topology learning as a sequential decision problem with trajectory-level feedback. At each round, the routing policy $\pi_\theta$ samples a sparse subgraph $\cE_{\mathrm{route}}^{(t)}$ of the candidate space $\Omega_{\mathrm{agent}}$ conditioned on the query $x$ and current states $\mathbf{H}^{(t)}$; the $\T$-round samples form a communication trajectory $\tau$ that yields the final answer $\hat{y}$.
+
+Since no edge-level supervision is available, $\pi_\theta$ must be learned from a scalar task reward that evaluates each trajectory as a whole, naturally framing the problem as reinforcement learning.
+
+\paragraph{Definition (Sparse Topology Routing).}
+Given a dataset $\cD$, a candidate communication space $\Omega_{\mathrm{agent}}$, and a task evaluator $\operatorname{Eval}(\cdot,\cdot)\in\R$, learn $\pi_\theta$ that maximizes the expected return
 \begin{equation}
 \label{eq:objective}
-    \max_{\theta}\;
-    \E_{(x,y)\sim\cD,\{\cE_{\mathrm{route}}^{(t)}\}\sim\pi_\theta}
-    \left[
-        \cR(x,y)-\lambda\sum_{t=1}^{\T}C(\cE_{\mathrm{route}}^{(t)})
-    \right].
+    \mathcal{J}(\theta)
+    =\E_{(x,y)\sim\cD,\,\tau\sim\pi_\theta}
+    \!\left[\,\operatorname{Eval}\!\big(\hat{y},y\big)\,\right],
 \end{equation}
-This objective captures effectiveness, cost-efficiency, and state adaptiveness. Because LLM reasoning is black-box and edge activation is discrete, the routing policy must be learned from sampled communication trajectories and delayed final feedback. This formulation motivates \sata{} for state-aware sparse activation, an access-constrained propagation protocol for executable information flow, and outcome-guided routing optimization for learning communication structures from downstream outcomes.
+while keeping the activated topology sparse and balanced across receivers.
+
+The objective targets three desiderata: \emph{task accuracy} from $\operatorname{Eval}(\hat{y},y)$, \emph{topology sparsity} to keep activations selective, and \emph{load balance} to prevent routing collapse onto a few receivers. We realize the latter two as differentiable regularizers and optimize $\pi_\theta$ by REINFORCE-style updates (see~\Cref{sec:method}).
