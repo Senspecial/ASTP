@@ -2,7 +2,7 @@
 \label{sec:method}
 
 \paragraph{Motivation.}
-\samas{} addresses the two limitations of template-driven collaboration raised in \Cref{sec:intro}. \emph{(i)~Static topology.} The graph cannot be fixed from the query alone, since reasoning evolves across rounds; \samas{} re-activates a sparse subgraph each round from the current states $\mathbf{H}^{(t)}$ (\Cref{sec:sata}). \emph{(ii)~Predefined propagation.} Prior protocols bind each receiver to predetermined upstream outputs; we route messages along the active topology, so each receiver aggregates only from its activated in-neighbors (\Cref{sec:aggregation}). Both decisions are discrete and only the trajectory is rewarded, so $\pi_\theta$ is optimized as a routing policy under task-outcome feedback (\Cref{sec:training}). \Cref{fig:method_overview} walks through the full pipeline: role-specialized agents first produce state embeddings over a fixed candidate space; \samas{} then activates a sparse topology from the current states, propagates intermediate thoughts along the activated edges, and feeds the final task outcome back as a learning signal for the policy.
+\samas{} addresses the two limitations of template-driven collaboration raised in \Cref{sec:intro}. \emph{(i)~Static topology.} The graph cannot be fixed from the query alone, since reasoning evolves across rounds; \samas{} re-activates a sparse subgraph each round from the current states $\mathbf{H}^{(t)}$ (\Cref{sec:sata}). \emph{(ii)~Predefined propagation.} Prior protocols bind each receiver to predetermined upstream outputs; we route messages along the active topology, so each receiver aggregates only from its activated in-neighbors (\Cref{sec:aggregation}). Both decisions are discrete and only the trajectory is rewarded, so $\pi_\theta$ is optimized as a routing policy under task-outcome feedback (\Cref{sec:training}).
 
 \begin{figure*}[t]
     \centering
@@ -15,9 +15,9 @@
 \label{sec:state_aware_topology_activation}
 \label{sec:sata}
 
-The first component, State-Aware Topology Activation (\sata{}), converts the candidate communication space into a sparse round-level topology. Instead of generating a new multi-agent graph from scratch, \sata{} decides which existing agent-to-agent channels should be opened under the current query and the evolving thought states. Given the route candidate set $\Omega_{\mathrm{r}}$, it scores each candidate edge, maps the score to an activation probability, and realizes a hard sparse topology for subsequent communication.
+The first component, State-Aware Topology Activation (\sata{}), converts the candidate communication space into a sparse round-level topology. \sata{} decides which existing agent-to-agent channels should be opened under the current query and the evolving thought states.
 
-At communication round $t$, let $\mathbf{H}^{(t)}=\{\vh_i^{(t)}\}_{i=1}^{N}$ denote the current agent states. For each directed edge $e=(a_j\rightarrow a_i)\in\Omega_{\mathrm{r}}$, \sata{} computes a state-aware structural utility:
+At communication round $t$, let $\mathbf{H}^{(t)}=\{\vh_i^{(t)}\}_{i=1}^{N}$ denote the current agent states, and let $\Omega_{\mathrm{r}}\subseteq\Omega_{\mathrm{agent}}$ be the route candidate set of agent-to-agent edges eligible for activation. For each directed edge $e=(a_j\rightarrow a_i)\in\Omega_{\mathrm{r}}$, \sata{} computes a state-aware structural utility:
 \begin{equation}
 \label{eq:edge_score}
     u_\theta^{(t)}(e;x)
@@ -32,7 +32,7 @@ The utility induces an activation probability
     p_\theta(e\mid x,\mathbf{H}^{(t)})
     =\sigma\big(u_\theta^{(t)}(e;x)\big),
 \end{equation}
-which is used to parameterize stochastic structural decisions during training. During communication, however, \sata{} does not treat these probabilities as dense attention weights. It projects them into a sparse active topology so that message propagation follows selected channels rather than all possible edges.
+which drives the stochastic routing policy during training. At communication time, however, \sata{} projects these probabilities into a sparse active topology rather than using them as dense attention weights, so messages follow only selected channels.
 
 Specifically, \sata{} selects a small set of high-confidence route edges with noisy Top-$K$ selection:
 \begin{equation}
@@ -54,7 +54,7 @@ To avoid routing collapse, \sata{} updates the receiver-side pressure term $\rho
 \label{eq:balance}
     \rho_i \leftarrow \rho_i + \gamma \cdot \operatorname{sgn}(\bar{f} - f_i).
 \end{equation}
-This feedback makes under-used agents easier to reach and over-used agents less attractive, encouraging diverse participation while preserving the same score--select--communicate procedure.
+This feedback makes under-used agents easier to reach and over-used agents less attractive, encouraging diverse participation.
 
 \subsection{Topology-Aligned Communication Protocol}
 \label{sec:access_constrained_propagation}
@@ -63,12 +63,7 @@ This feedback makes under-used agents easier to reach and over-used agents less 
 After \sata{} activates $\cG^{(t)}=(\cA,\cE^{(t)})$, the communication protocol specifies how messages are generated, aggregated, and propagated along this active topology. The goal is to replace a fixed temporal or sequential dependency chain with topology-aligned communication: at each round, a receiver incorporates messages only from its currently active in-neighbors.
 
 \paragraph{Active in-neighbor set.}
-For each receiver $a_i$, the active topology defines
-\begin{equation}
-\label{eq:active_neighbors}
-    \cN_i^{(t)}=\{a_j\in\cA \mid (a_j\rightarrow a_i)\in\cE^{(t)}\}.
-\end{equation}
-The corresponding admissible sender states are
+For each receiver $a_i$, the active topology $\cE^{(t)}$ determines its active in-neighbors $\cN_i^{(t)}$ (\Cref{eq:active_in_neighbors}), whose states form the admissible sender set
 \begin{equation}
 \label{eq:admissible_information}
     \mathcal{I}_i^{(t)}=\{\vh_j^{(t)}\mid a_j\in\cN_i^{(t)}\}.
@@ -121,7 +116,7 @@ These updated states are propagated to the next round and become the input to th
 \end{equation}
 In this way, topology-aligned communication relaxes fixed speaking orders and predefined upstream dependencies while still preserving explicit control over which thoughts are aggregated by each agent.
 
-\subsection{Outcome-Guided Routing Optimization}
+\subsection{Well-Conditioned Routing Optimization}
 \label{sec:outcome_guided_routing_optimization}
 \label{sec:training}
 

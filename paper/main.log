@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2026.4.29)  1 JUN 2026 17:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2026.4.29)  1 JUN 2026 18:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -482,7 +482,7 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 5.0pt on input line 41.
 
-Underfull \hbox (badness 2856) in paragraph at lines 79--80
+Underfull \hbox (badness 2856) in paragraph at lines 74--75
  \T1/ntxtlf/b/n/10 Mes-sage gen-er-a-tion. \T1/ntxtlf/m/n/10 Each ac-tive edge 
 pro-duces a
  []
@@ -493,12 +493,12 @@ Underfull \hbox (badness 1521) in paragraph at lines 19--20
 ainst
  []
 
-[6]
-<figures/Figure3.png, id=41, 557.4426pt x 239.4546pt>
+<figures/Figure3.png, id=38, 557.4426pt x 239.4546pt>
 File: figures/Figure3.png Graphic file (type png)
 <use figures/Figure3.png>
 Package pdftex.def Info: figures/Figure3.png  used on input line 88.
 (pdftex.def)             Requested size: 480.59395pt x 206.44212pt.
+[6]
 <figures/Figure4.png, id=42, 257.5221pt x 134.6631pt>
 File: figures/Figure4.png Graphic file (type png)
 <use figures/Figure4.png>
@@ -527,34 +527,31 @@ Underfull \hbox (badness 1097) in paragraph at lines 77--80
  []
 
 [9 <./figures/Figure6a.png> <./figures/Figure6b.png>])
-(./sections/A_appendix.tex) [10] (./main.aux)
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
- ) 
+(./sections/A_appendix.tex) [10] (./main.aux) ) 
 Here is how much of TeX's memory you used:
- 9670 strings out of 477950
- 169342 string characters out of 5838504
+ 9668 strings out of 477950
+ 169295 string characters out of 5838504
  1883388 words of memory out of 6000000
- 29688 multiletter control sequences out of 15000+600000
+ 29686 multiletter control sequences out of 15000+600000
  549708 words of font info for 57 fonts, out of 8000000 for 9000
  34 hyphenation exceptions out of 8191
  69i,11n,117p,1568b,360s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
-r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/shar
-e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texl
-ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/tex
-mf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
-blic/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
-fonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
-cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols
-/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/tex-gyre/qtmr.pfb
-></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/share/t
-exlive/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/share/texlive/texmf-d
-ist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on main.pdf (10 pages, 1746050 bytes).
+</usr/share/texlive/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+r10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texlive/te
+xmf-dist/fonts/type1/public/tex-gyre/qtmr.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/newtx/ztmb.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/newtx/ztmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmri
+.pfb>
+Output written on main.pdf (10 pages, 1745322 bytes).
 PDF statistics:
  129 PDF objects out of 1000 (max. 8388607)
  72 compressed objects within 1 object stream
