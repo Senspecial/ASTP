@@ -1,32 +1,32 @@
 \section{Problem Formulation}
 \label{sec:problem}
 
-We formulate multi-agent collaboration as a routing problem on a candidate communication topology. Given a query, a set of role-specialized agents, and a fixed set of candidate communication channels, the system must (i) activate a sparse subgraph at each round, (ii) propagate messages along the active channels, and (iii) improve the structural routing policy from downstream task feedback alone.
+We cast multi-agent collaboration as state-aware routing over a candidate communication space, propagating intermediate thoughts along the activated channels. Given a query and role-specialized agents, a routing policy selects an active edge set $\cE^{(t)}$ each round, and a decision operator reads out the final answer after $\T$ rounds.
 
-\subsection{Candidate Multi-Agent Topology}
+\subsection{Dynamic Multi-Agent Graph}
 \label{sec:mas_setup}
 
-Let $\cD$ be a dataset of query--answer pairs $(x,y)$. A multi-agent system consists of $N$ role-specialized agents $\cA=\{a_1,\ldots,a_N\}$. Each agent $a_i$ is specified by a role prompt and acts as a black-box reasoning operator: during round $t$ it maintains a textual thought state $\vh_i^{(t)}$, and we write $\mathbf{H}^{(t)}=\{\vh_i^{(t)}\}_{i=1}^{N}$ for the collection of round-$t$ states. A separate decision operator $a_d\notin\cA$ consumes the final agent states and emits the system answer $\hat{y}$.
+Let $\cD$ be a dataset of query--answer pairs $(x,y)$. A multi-agent system consists of $N$ role-specialized agents $\cA=\{a_1,\ldots,a_N\}$. Each agent $a_i$ is specified by a role prompt and acts as a black-box reasoning operator. During round $t$ it maintains a textual thought state $\vh_i^{(t)}$, and we write $\mathbf{H}^{(t)}=\{\vh_i^{(t)}\}_{i=1}^{N}$ for the collection of round-$t$ states. A separate decision operator $a_d\notin\cA$ consumes the final agent states and emits the system answer $\hat{y}$.
 
-Rather than generating a new agent graph from scratch, we fix a directed candidate communication space over $\cA$:
+We fix a directed candidate communication space over $\cA$:
 \begin{equation}
 \label{eq:candidate_space}
     \Omega_{\mathrm{agent}}
     =\{a_j\rightarrow a_i \mid a_i,a_j\in\cA,\; i\neq j\}.
 \end{equation}
-An edge $e=(a_j\rightarrow a_i)\in\Omega_{\mathrm{agent}}$ is an information-access channel: when activated, $a_i$ may condition on the thought of $a_j$; when inactive, that thought is excluded from $a_i$'s update context. Topology is therefore not merely a descriptive relation among agents, but an executable set of potential reasoning dependencies.
+An edge $e=(a_j\rightarrow a_i)\in\Omega_{\mathrm{agent}}$ is an information-access channel. When activated, $a_i$ may condition on the thought of $a_j$, and when inactive, that thought is excluded from $a_i$'s update context. Topology is therefore not merely a descriptive relation among agents, but an executable set of potential reasoning dependencies.
 
-\subsection{Communication Pipeline}
-\label{sec:mas_communication}
-
-At each round $t$, an active edge set $\cE^{(t)}\subseteq\Omega_{\mathrm{agent}}$ defines a communication subgraph $\cG^{(t)}=(\cA,\cE^{(t)})$ over which intermediate thoughts propagate. The active in-neighbors of receiver $a_i$ are
+At each round $t$, a sparse subset of these channels is activated from the current states $\mathbf{H}^{(t)}$, yielding an active edge set $\cE^{(t)}\subseteq\Omega_{\mathrm{agent}}$ and the induced communication subgraph $\cG^{(t)}=(\cA,\cE^{(t)})$. The active in-neighbors of a receiver $a_i$ are
 \begin{equation}
 \label{eq:active_in_neighbors}
     \cN_i^{(t)}=\{a_j\in\cA \mid (a_j\rightarrow a_i)\in\cE^{(t)}\}.
 \end{equation}
-Only these in-neighbors expose their thoughts to $a_i$ in the current round, so the active topology determines which intermediate reasoning traces enter each receiver's context.
+Because $\cE^{(t)}$ is re-derived every round, the graph is dynamic. Only the current in-neighbors expose their thoughts to $a_i$, so the active topology determines which intermediate reasoning traces enter each receiver's context.
 
-Each receiver then fuses the query, its previous thought, and the thoughts of its active in-neighbors into a single reasoning step:
+\subsection{Communication Pipeline}
+\label{sec:mas_communication}
+
+Given the active subgraph $\cG^{(t)}$, each receiver fuses the query, its previous thought, and the thoughts of its active in-neighbors into a single reasoning step:
 \begin{equation}
 \label{eq:llm_update}
     \vh_i^{(t+1)}
@@ -41,23 +41,21 @@ After $\T$ rounds, the decision operator $a_d$ aggregates the final agent states
 \end{equation}
 
 \paragraph{Remark (Synchronous propagation).}
-Unlike sequentialized formulations~\citep{zhang2025gdesigner} that derive an execution order from the topology and require each agent to wait until all its in-neighbors have produced outputs, our pipeline activates and propagates synchronously per round: information flow follows the current active edge set $\cE^{(t)}$ rather than a topology-induced partial order.
+Unlike sequentialized formulations~\citep{zhang2025gdesigner} that derive an execution order from the topology and require each agent to wait until all its in-neighbors have produced outputs, we assume synchronous per-round activation and propagation, so information flow follows the current active edge set $\cE^{(t)}$ rather than a topology-induced partial order.
 
 \subsection{Optimization Objective}
 \label{sec:optimization_objective}
 
-We formulate sparse topology learning as a sequential decision problem with trajectory-level feedback. At each round, the routing policy $\pi_\theta$ samples a sparse subgraph $\cE_{\mathrm{route}}^{(t)}$ of the candidate space $\Omega_{\mathrm{agent}}$ conditioned on the query $x$ and current states $\mathbf{H}^{(t)}$; the $\T$-round samples form a communication trajectory $\tau$ that yields the final answer $\hat{y}$.
+We formulate sparse topology learning as a sequential decision problem with trajectory-level feedback. Over $\T$ rounds, the active edge sets sampled by the routing policy $\pi_\theta$ form a communication trajectory $\tau$ that yields the final answer $\hat{y}$.
 
 Since no edge-level supervision is available, $\pi_\theta$ must be learned from a scalar task reward that evaluates each trajectory as a whole, naturally framing the problem as reinforcement learning.
 
-\paragraph{Definition (Sparse Topology Routing).}
-Given a dataset $\cD$, a candidate communication space $\Omega_{\mathrm{agent}}$, and a task evaluator $\operatorname{Eval}(\cdot,\cdot)\in\R$, learn $\pi_\theta$ that maximizes the expected return
+\paragraph{Definition (State-Aware Sparse Routing).}
+Given a dataset $\cD$, a candidate communication space $\Omega_{\mathrm{agent}}$, and a task evaluator $\operatorname{Eval}(\cdot,\cdot)\in\R$, we seek a routing policy $\pi_\theta$ that, conditioned on the query $x$ and the current states $\mathbf{H}^{(t)}$, activates a sparse active edge set $\cE^{(t)}\subseteq\Omega_{\mathrm{agent}}$ at each round to maximize the expected task return
 \begin{equation}
 \label{eq:objective}
     \mathcal{J}(\theta)
     =\E_{(x,y)\sim\cD,\,\tau\sim\pi_\theta}
     \!\left[\,\operatorname{Eval}\!\big(\hat{y},y\big)\,\right],
 \end{equation}
-while keeping the activated topology sparse and balanced across receivers.
-
-The objective targets three desiderata: \emph{task accuracy} from $\operatorname{Eval}(\hat{y},y)$, \emph{topology sparsity} to keep activations selective, and \emph{load balance} to prevent routing collapse onto a few receivers. We realize the latter two as differentiable regularizers and optimize $\pi_\theta$ by REINFORCE-style updates (see~\Cref{sec:method}).
+while keeping the activated topology sparse and load-balanced across receivers.
