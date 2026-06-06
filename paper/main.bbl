@@ -1,4 +1,4 @@
-\begin{thebibliography}{30}
+\begin{thebibliography}{27}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Chan et~al.(2024)}]{chan2023chateval}
@@ -50,12 +50,6 @@ Du, Y.; Li, S.; Torralba, A.; Tenenbaum, J.~B.; and Mordatch, I. 2024.
   2024}, Proceedings of Machine Learning Research, 11733--11763. {PMLR} /
   OpenReview.net.
 
-\bibitem[{Fedus, Zoph, and Shazeer(2022)}]{fedus2022switch}
-Fedus, W.; Zoph, B.; and Shazeer, N. 2022.
-\newblock Switch Transformers: Scaling to Trillion Parameter Models with Simple
-  and Efficient Sparsity.
-\newblock \emph{J. Mach. Learn. Res.}, 23: 120:1--120:39.
-
 \bibitem[{Gilmer et~al.(2017)Gilmer, Schoenholz, Riley, Vinyals, and
   Dahl}]{gilmer2017neural}
 Gilmer, J.; Schoenholz, S.~S.; Riley, P.~F.; Vinyals, O.; and Dahl, G.~E. 2017.
@@ -86,15 +80,6 @@ Leong, H.~Y.; Li, Y.; Wu, Y.; Ouyang, W.; Zhu, W.; Gao, J.; and Han, W. 2025.
 \newblock In \emph{Proceedings of the 2025 Conference on Empirical Methods in
   Natural Language Processing: Industry Track}. Association for Computational
   Linguistics.
-
-\bibitem[{Lepikhin et~al.(2021)Lepikhin, Lee, Xu, Chen, Firat, Huang, Krikun,
-  Shazeer, and Chen}]{lepikhin2021gshard}
-Lepikhin, D.; Lee, H.; Xu, Y.; Chen, D.; Firat, O.; Huang, Y.; Krikun, M.;
-  Shazeer, N.; and Chen, Z. 2021.
-\newblock GShard: Scaling Giant Models with Conditional Computation and
-  Automatic Sharding.
-\newblock In \emph{9th International Conference on Learning Representations,
-  {ICLR} 2021, Virtual Event, Austria, May 3-7, 2021}. OpenReview.net.
 
 \bibitem[{Li et~al.(2023)Li, Hammoud, Itani, Khizbullin, and
   Ghanem}]{li2023camel}
@@ -157,14 +142,6 @@ Roy, S.; and Roth, D. 2015.
   of the 2015 Conference on Empirical Methods in Natural Language Processing,
   {EMNLP} 2015, Lisbon, Portugal, September 17-21, 2015}, 1743--1752. The
   Association for Computational Linguistics.
-
-\bibitem[{Shazeer et~al.(2017)Shazeer, Mirhoseini, Maziarz, Davis, Le, Hinton,
-  and Dean}]{shazeer2017outrageously}
-Shazeer, N.; Mirhoseini, A.; Maziarz, K.; Davis, A.; Le, Q.; Hinton, G.; and
-  Dean, J. 2017.
-\newblock Outrageously Large Neural Networks: The Sparsely-Gated
-  Mixture-of-Experts Layer.
-\newblock In \emph{International Conference on Learning Representations}.
 
 \bibitem[{Shen et~al.(2025)Shen, Liu, Dai, Wang, Miao, Tan, Pan, and
   Wang}]{shen2025eiblearner}

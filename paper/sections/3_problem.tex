@@ -50,7 +50,7 @@ We formulate sparse topology learning as a sequential decision problem with traj
 
 Since no edge-level supervision is available, $\pi_\theta$ must be learned from a scalar task reward that evaluates each trajectory as a whole, naturally framing the problem as reinforcement learning.
 
-\paragraph{Definition (State-Aware Sparse Routing).}
+\paragraph{Definition.}
 Given a dataset $\cD$, a candidate communication space $\Omega_{\mathrm{agent}}$, and a task evaluator $\operatorname{Eval}(\cdot,\cdot)\in\R$, we seek a routing policy $\pi_\theta$ that, conditioned on the query $x$ and the current states $\mathbf{H}^{(t)}$, activates a sparse active edge set $\cE^{(t)}\subseteq\Omega_{\mathrm{agent}}$ at each round to maximize the expected task return
 \begin{equation}
 \label{eq:objective}

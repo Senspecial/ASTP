@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2026.4.29)  4 JUN 2026 21:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2026.4.29)  6 JUN 2026 12:14
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -471,13 +471,8 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 10.95pt on input line 6.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 10.95pt on input line 6.
-
-Underfull \hbox (badness 2809) in paragraph at lines 54--55
- \T1/ntxtlf/b/n/10 Def-i-ni-tion (State-Aware Sparse Rout-ing). \T1/ntxtlf/m/n/
-10 Given a
- []
-
-) (./sections/4_method.tex [3]
+)
+(./sections/4_method.tex [3]
 <figures/Figure2.png, id=30, 977.616pt x 517.497pt>
 File: figures/Figure2.png Graphic file (type png)
 <use figures/Figure2.png>
@@ -493,7 +488,7 @@ Underfull \hbox (badness 2856) in paragraph at lines 74--75
 pro-duces a
  []
 
-[4] [5 <./figures/Figure2.png>]) (./sections/5_experiments.tex
+[4]) (./sections/5_experiments.tex [5 <./figures/Figure2.png>]
 Underfull \hbox (badness 1521) in paragraph at lines 19--20
  \T1/ntxtlf/b/n/10 Base-lines and Setup. \T1/ntxtlf/m/n/10 We com-pare SAMAS ag
 ainst
@@ -515,6 +510,9 @@ File: figures/Figure5.png Graphic file (type png)
 <use figures/Figure5.png>
 Package pdftex.def Info: figures/Figure5.png  used on input line 115.
 (pdftex.def)             Requested size: 239.39438pt x 131.90445pt.
+
+Underfull \vbox (badness 6220) has occurred while \output is active []
+
 <figures/Figure6a.png, id=44, 257.5221pt x 131.0496pt>
 File: figures/Figure6a.png Graphic file (type png)
 <use figures/Figure6a.png>
@@ -525,9 +523,10 @@ File: figures/Figure6b.png Graphic file (type png)
 <use figures/Figure6b.png>
 Package pdftex.def Info: figures/Figure6b.png  used on input line 134.
 (pdftex.def)             Requested size: 247.88887pt x 126.15012pt.
-) (./sections/6_conclusion.tex [7]) [8 <./figures/Figure3.png> <./figures/Figur
-e4.png> <./figures/Figure5.png>] (./main.bbl
-Underfull \hbox (badness 1097) in paragraph at lines 77--80
+)
+(./sections/6_conclusion.tex [7]) [8 <./figures/Figure3.png> <./figures/Figure4
+.png> <./figures/Figure5.png>] (./main.bbl
+Underfull \hbox (badness 1097) in paragraph at lines 71--74
 \T1/ntxtlf/m/n/10 for A Multi-Agent Col-lab-o-ra-tive Frame-work.  \T1/ntxtlf/m
 /it/10 CoRR\T1/ntxtlf/m/n/10 ,
  []
@@ -535,13 +534,13 @@ Underfull \hbox (badness 1097) in paragraph at lines 77--80
 [9 <./figures/Figure6a.png> <./figures/Figure6b.png>])
 (./sections/A_appendix.tex) [10] (./main.aux) ) 
 Here is how much of TeX's memory you used:
- 9668 strings out of 477950
- 169295 string characters out of 5838504
- 1883388 words of memory out of 6000000
- 29686 multiletter control sequences out of 15000+600000
+ 9659 strings out of 477950
+ 169055 string characters out of 5838504
+ 1882388 words of memory out of 6000000
+ 29677 multiletter control sequences out of 15000+600000
  549708 words of font info for 57 fonts, out of 8000000 for 9000
  34 hyphenation exceptions out of 8191
- 69i,11n,117p,1568b,360s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 69i,11n,117p,1581b,360s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/f
 onts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/t
 ype1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
@@ -557,7 +556,7 @@ xmf-dist/fonts/type1/public/tex-gyre/qtmr.pfb></usr/share/texlive/texmf-dist/fo
 nts/type1/public/newtx/ztmb.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
 ic/newtx/ztmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmri
 .pfb>
-Output written on main.pdf (10 pages, 1745140 bytes).
+Output written on main.pdf (10 pages, 1744072 bytes).
 PDF statistics:
  129 PDF objects out of 1000 (max. 8388607)
  72 compressed objects within 1 object stream
